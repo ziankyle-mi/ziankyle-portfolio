@@ -3,9 +3,13 @@
 .work-title a,.email,footer a,.tools>button {display:inline-flex;align-items:center;gap:12px;min-height:44px}
 .work-title a,.medium {color:var(--muted)}
 .gallery {grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5.5vw,112px) 2.4vw}
-.project {width:100%;display:block;text-align:left}
-.cover {display:block;position:relative;overflow:hidden;container-type:inline-size;aspect-ratio:8/5;background:#eeeae3}
-.cover img {display:block;width:100%;height:100%;object-fit:cover}
+.project {width:100%;display:block;text-align:left;-webkit-tap-highlight-color:transparent}
+.cover {display:block;position:relative;overflow:hidden;container-type:inline-size;aspect-ratio:8/5;background:#eeeae3;transform:translateZ(0);transition:transform 200ms var(--ease)}
+.cover img {display:block;width:100%;height:100%;object-fit:cover;transition:transform 360ms var(--ease)}
+.gallery .project:is(:hover,:focus-visible) .cover img {transform:scale(1.024)}
+.gallery .project:active .cover {transform:scale(.986);transition-duration:90ms}
+.gallery .project .caption {transition:opacity 180ms var(--ease)}
+.gallery .project:active .caption {opacity:.78}
 .still-cover {display:flex;align-items:center;justify-content:center;gap:5%;background:#cdd5cb}
 .lowstream-cover {background:#191b1e}
 .still-cover img {height:88%;width:auto;object-fit:contain;border-radius:1.6cqw}
@@ -22,9 +26,17 @@
 #work .arrow,.email .arrow {transform:rotate(-45deg);margin-right:5px;transition:transform 200ms var(--ease)}
 #work :is(button,a):is(:hover,:focus-visible) .arrow,.email:hover .arrow {transform:translate(3px,-3px) rotate(-45deg)}
 .more {margin-top:clamp(60px,8vw,150px)}
-.more :is(a,button) {display:grid;grid-template-columns:1fr 1fr auto;align-items:center;padding:1.5em 0;border-top:1px solid color-mix(in srgb,currentColor 24%,transparent)}
-.more :is(a,button)>span:first-child {margin:0;font-size:clamp(24px,2.25vw,54px);letter-spacing:-.045em}
-.more :is(a,button)>span:nth-child(2) {color:var(--muted);font-size:clamp(16px,1.3vw,26px);padding-left:2vw}
+.more :is(a,button) {display:grid;grid-template-columns:1fr 1fr auto;align-items:center;padding:1.5em 0;border-top:1px solid color-mix(in srgb,currentColor 24%,transparent);transition:border-color 180ms var(--ease),opacity 140ms var(--ease)}
+.more :is(a,button)>span:first-child {margin:0;font-size:clamp(24px,2.25vw,54px);letter-spacing:-.045em;transition:transform 220ms var(--ease)}
+.more :is(a,button)>span:nth-child(2) {color:var(--muted);font-size:clamp(16px,1.3vw,26px);padding-left:2vw;transition:color 180ms var(--ease)}
+.more :is(a,button):is(:hover,:focus-visible) {border-top-color:color-mix(in srgb,currentColor 62%,transparent)}
+.more :is(a,button):is(:hover,:focus-visible)>span:first-child {transform:translateX(6px)}
+.more :is(a,button):is(:hover,:focus-visible)>span:nth-child(2) {color:var(--ink)}
+.more :is(a,button):active {opacity:.72}
+.more :is(a,button):active>span:first-child {transform:translateX(3px) translateY(1px);transition-duration:80ms}
+@media (prefers-reduced-motion: reduce) {
+  .cover,.cover img,.gallery .project .caption,.more :is(a,button),.more :is(a,button)>span {transition:none !important;transform:none !important}
+}
 #experience,#education,#testimonials,#about {display:grid;grid-template-columns:minmax(0,32vw) minmax(0,1fr);gap:2.5vw 6vw}
 .roles article+article {margin-top:2em;padding-top:2em;border-top:1px solid color-mix(in srgb,currentColor 20%,transparent)}
 .roles h3 {margin:0 0 .45em;font-size:clamp(23px,2vw,42px);font-weight:500;letter-spacing:-.04em}

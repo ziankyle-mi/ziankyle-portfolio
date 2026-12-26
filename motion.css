@@ -48,18 +48,18 @@ SOFTWARE.
     --tw-exit-translate-y: -8px;
     animation: exit 180ms var(--ease) forwards;
   }
-  dialog[open] {
+  dialog[open]:not([data-motion]) {
     --tw-enter-opacity: 0;
     animation: enter 180ms var(--ease);
   }
-  dialog[open] > :is(.viewer, .sheet-wrap) {
+  dialog[open]:not([data-motion]) > :is(.viewer, .sheet-wrap) {
     --tw-enter-opacity: .2;
     --tw-enter-translate-y: 16px;
     --tw-enter-scale: .99;
     transform-origin: 50% 20vh;
     animation: enter 240ms var(--ease);
   }
-  dialog[open][data-closing] {
+  dialog[open][data-closing]:not([data-motion]) {
     --tw-exit-opacity: 0;
     --tw-exit-translate-y: 8px;
     animation: exit 150ms var(--ease) forwards;
