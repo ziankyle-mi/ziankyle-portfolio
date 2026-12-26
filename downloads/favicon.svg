@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <style>
+    .ink{stroke:#161614}
+    .dot{fill:#d94b24}
+    @media(prefers-color-scheme:dark){.ink{stroke:#f3f1ea}.dot{fill:#ff734c}}
+  </style>
+  <path class="ink" d="M32 10V40M19 28L32 41L45 28" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path class="ink" d="M12 44V52H52V44" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <rect class="dot" x="28.5" y="48.5" width="7" height="7" rx="1"/>
+</svg>

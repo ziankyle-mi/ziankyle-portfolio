@@ -1,0 +1,27 @@
+# OS & editor
+.DS_Store
+Thumbs.db
+.env*
+
+# Build & dependencies
+node_modules/
+dist/
+build/
+.venv/
+
+# Agent scaffolding
+.agents/
+.agent/
+.claude/
+.gemini/
+
+# Local mockups, references & unused legacy assets
+mockups/
+references/
+art.js
+zk.svg
+images/bg-*.webp
+images/fg-*.webp
+images/train-*.webp
+images/portrait-about.webp
+images/testimonial-*.png

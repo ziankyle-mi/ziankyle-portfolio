@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144">
+  <style>
+    .ink{fill:#161614}
+    .dot{fill:#d94b24}
+    @media(prefers-color-scheme:dark){.ink{fill:#f3f1ea}.dot{fill:#ff734c}}
+  </style>
+  <g transform="translate(2 18)">
+    <path class="ink" d="M17 5C42 6 63 14 81 36Q87 44 98 37Q111 28 121 40L139 44L122 48C107 51 102 68 75 68C49 68 23 89 0 68C19 74 40 61 55 56Q51 21 17 5Z"/>
+    <path class="ink" d="M75 18Q95 3 121 1Q102 8 94 30L88 32Z"/>
+    <path class="ink" d="M3 80C41 95 66 58 103 80C64 72 32 112 3 80Z"/>
+    <path class="ink" d="M19 99C49 101 64 75 94 93C66 88 46 117 19 99Z"/>
+    <circle class="dot" cx="122" cy="96" r="8"/>
+  </g>
+</svg>

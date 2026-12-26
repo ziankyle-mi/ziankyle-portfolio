@@ -1,0 +1,86 @@
+/*! Enter and exit presets from tw-animate-css 1.5.0
+ * https://github.com/Wombosvideo/tw-animate-css
+MIT License
+
+Copyright (c) 2025 Wombosvideo
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+@keyframes enter {
+  from {
+    opacity: var(--tw-enter-opacity,1);
+    transform: translate3d(var(--tw-enter-translate-x,0), var(--tw-enter-translate-y,0), 0) scale3d(var(--tw-enter-scale,1), var(--tw-enter-scale,1), var(--tw-enter-scale,1)) rotate(var(--tw-enter-rotate,0));
+    filter: blur(var(--tw-enter-blur));
+  }
+}
+@keyframes exit {
+  to {
+    opacity: var(--tw-exit-opacity,1);
+    transform: translate3d(var(--tw-exit-translate-x,0), var(--tw-exit-translate-y,0), 0) scale3d(var(--tw-exit-scale,1), var(--tw-exit-scale,1), var(--tw-exit-scale,1)) rotate(var(--tw-exit-rotate,0));
+    filter: blur(var(--tw-exit-blur));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.arriving main {
+    --tw-enter-opacity: .4;
+    --tw-enter-translate-y: 10px;
+    animation: enter 240ms var(--ease);
+  }
+  html.leaving main {
+    --tw-exit-opacity: .5;
+    --tw-exit-translate-y: -8px;
+    animation: exit 180ms var(--ease) forwards;
+  }
+  dialog[open] {
+    --tw-enter-opacity: 0;
+    animation: enter 180ms var(--ease);
+  }
+  dialog[open] > :is(.viewer, .sheet-wrap) {
+    --tw-enter-opacity: .2;
+    --tw-enter-translate-y: 16px;
+    --tw-enter-scale: .99;
+    transform-origin: 50% 20vh;
+    animation: enter 240ms var(--ease);
+  }
+  dialog[open][data-closing] {
+    --tw-exit-opacity: 0;
+    --tw-exit-translate-y: 8px;
+    animation: exit 150ms var(--ease) forwards;
+  }
+  .reveal {
+    --tw-enter-opacity: .25;
+    --tw-enter-translate-y: 8px;
+    animation: enter 200ms var(--ease);
+  }
+  .viewer .reveal {
+    --tw-enter-translate-y: 0px;
+    --tw-enter-translate-x: var(--page-shift);
+  }
+  #notes.reveal {
+    --tw-enter-opacity: 0;
+    --tw-enter-translate-y: 14px;
+    animation-duration: 250ms;
+  }
+  .list.reveal {
+    --tw-enter-opacity: .55;
+    --tw-enter-translate-y: 5px;
+    animation-duration: 180ms;
+  }
+}

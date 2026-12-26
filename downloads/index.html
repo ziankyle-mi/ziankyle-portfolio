@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Downloads — Ziankyle</title>
+<meta name="description" content="Free apps and web tools by Ziankyle. No ads.">
+<meta property="og:title" content="Downloads — Ziankyle">
+<meta property="og:description" content="Free apps and web tools. No ads.">
+<meta property="og:image" content="images/lowfreq.webp">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=23">
+<link rel="stylesheet" href="../motion.css?v=1">
+<script>document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'paper':'void');if(sessionStorage.getItem('zk-curtain')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('zk-curtain');document.documentElement.classList.add('zk-entering')}</script>
+<script src="horizon.js?v=2" defer></script>
+<script type="module" src="app.js?v=9"></script>
+<script type="module" src="../transition.js?v=3"></script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-down" viewBox="0 0 256 256"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></symbol>
+  <symbol id="i-out" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></symbol>
+</svg>
+
+<header>
+  <a class="brand" href="../" aria-label="Ziankyle portfolio" data-tip="Portfolio">
+    <svg viewBox="0 0 140 108" fill="currentColor" aria-hidden="true">
+      <path d="M17 5C42 6 63 14 81 36Q87 44 98 37Q111 28 121 40L139 44L122 48C107 51 102 68 75 68C49 68 23 89 0 68C19 74 40 61 55 56Q51 21 17 5Z"/>
+      <path d="M75 18Q95 3 121 1Q102 8 94 30L88 32Z"/>
+      <path d="M3 80C41 95 66 58 103 80C64 72 32 112 3 80Z"/>
+      <path d="M19 99C49 101 64 75 94 93C66 88 46 117 19 99Z"/>
+    </svg>
+    <span>Downloads</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#index">Projects</a>
+    <a href="#notes">Guide</a>
+    <a class="hide-sm" href="../">Portfolio</a>
+    <button id="theme" type="button" aria-label="Switch to light" data-tip="Paper / Void"></button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="title">
+    <canvas id="horizon" aria-hidden="true"></canvas>
+    <div class="hero-copy">
+      <h1 id="title">Downloads</h1>
+      <p>Free apps and web tools. No ads.</p>
+    </div>
+  </section>
+
+  <section id="index" data-view="gallery" aria-labelledby="index-title">
+    <div class="index-head">
+      <h2 id="index-title">Projects</h2>
+      <div class="controls">
+        <div class="filter" role="group" aria-label="Filter by platform">
+          <button type="button" data-filter="all" aria-pressed="true">All <sup>07</sup></button>
+          <button type="button" data-filter="android" aria-pressed="false">Android <sup>04</sup></button>
+          <button type="button" data-filter="desktop" aria-pressed="false">Desktop <sup>02</sup></button>
+          <button type="button" data-filter="web" aria-pressed="false">Web <sup>01</sup></button>
+        </div>
+        <div class="view-switch" role="group" aria-label="Layout view">
+          <button type="button" data-view-btn="gallery" aria-pressed="true">Gallery</button>
+          <button type="button" data-view-btn="list" aria-pressed="false">List</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cols" aria-hidden="true">
+      <span>No.</span><span>App</span><span>Platform</span><span>Version</span><span>Size</span><span></span>
+    </div>
+
+    <div class="list">
+    <article class="app" id="lowfreq" data-platform="android">
+      <button class="poster poster-lowfreq" type="button" aria-label="Details for lowfreq">
+        <span class="poster-top"><span>№ 01</span><span>Music player</span></span>
+        <span class="poster-title">lowfreq</span>
+        <img class="poster-phone" src="images/lowfreq-home.webp" width="1080" height="2400" alt="">
+      </button>
+      <div class="row">
+        <span class="no">01</span>
+        <button class="name" type="button" aria-expanded="false" aria-controls="lowfreq-panel">
+          <strong>lowfreq</strong>
+          <span>Android music player</span>
+        </button>
+        <span class="metas"><span class="meta platform">Android</span>
+        <span class="meta version">1.2.0</span>
+        <span class="meta size">3.7 MB</span></span>
+        <a class="get" href="files/lowfreq-1.2.0.apk" download>Download<svg aria-hidden="true"><use href="#i-down"/></svg></a>
+      </div>
+      <div class="panel" id="lowfreq-panel" inert>
+        <div class="panel-inner">
+          <figure class="shot phones lowfreq">
+            <img src="images/lowfreq-home.webp" width="1080" height="2400" alt="lowfreq home screen with a featured track and Quick picks in dark mode">
+            <img src="images/lowfreq-themes.webp" width="1080" height="2400" alt="lowfreq theme settings with the light paper theme selected">
+          </figure>
+          <div class="notes">
+            <div class="story">
+              <p class="lead">Music with synced lyrics, even offline.</p>
+              <h3>Why I built it</h3>
+              <p class="why">Streaming apps are fine until the signal drops or the screen fills up with podcasts and feeds. I already knew what I wanted to play, so I built a simple player that keeps my songs, lyrics, and playlists right on my phone. Same experience in airplane mode.</p>
+            </div>
+            <div class="details">
+              <h3>Features</h3>
+              <ul class="features">
+                <li>Keeps playing with the screen locked</li>
+                <li>Save songs and lyrics to listen offline</li>
+                <li>Tap any lyric line to jump straight to it</li>
+                <li>Suggests what to play next from your recent listens</li>
+              </ul>
+              <p class="note-line">Updating from an older version? Uninstall the old app first.</p>
+              <p class="links">
+                <a class="get" href="files/lowfreq-1.2.0.apk" download>Download<svg aria-hidden="true"><use href="#i-down"/></svg></a>
+                <a href="https://lowfreq-mi.pages.dev/">Website<svg aria-hidden="true"><use href="#i-out"/></svg></a>
+                <a href="https://github.com/ziankyle-mi/lowfreq">GitHub<svg aria-hidden="true"><use href="#i-out"/></svg></a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="app" id="still" data-platform="android">
+      <button class="poster poster-still" type="button" aria-label="Details for still.">
+        <span class="poster-top"><span>№ 02</span><span>Launcher</span></span>
+        <span class="poster-title">still.</span>
+        <img class="poster-phone" src="images/still-home.webp" width="1080" height="2400" alt="" loading="lazy">
+      </button>
+      <div class="row">
+        <span class="no">02</span>
+        <button class="name" type="button" aria-expanded="false" aria-controls="still-panel">
+          <strong>still.</strong>
+          <span>Minimal Android launcher</span>
+        </button>
+        <span class="metas"><span class="meta platform">Android</span>
+        <span class="meta version">1.0.9</span>
+        <span class="meta size">2.1 MB</span></span>
+        <a class="get" href="files/still-launcher-v1.0.9.apk" download>Download<svg aria-hidden="true"><use href="#i-down"/></svg></a>
+      </div>
+      <div class="panel" id="still-panel" inert>
+        <div class="panel-inner">
+          <figure class="shot phones">
+            <img src="images/still-home.webp" width="1080" height="2400" alt="still. home screen with a clock and five pinned apps" loading="lazy">
+            <img src="images/still-apps.webp" width="1080" height="2400" alt="still. app drawer with an A to Z rail on the right" loading="lazy">
+          </figure>
+          <div class="notes">
+            <div class="story">
+              <p class="lead">A quiet home screen with a pause before distracting apps.</p>
+              <h3>Why I built it</h3>
+              <p class="why">I wanted my camera and messages one tap away, while apps I open out of habit felt too easy to tap. Adding a 3 or 5 second pause before they open gives me a moment to change my mind without locking down the whole phone.</p>
+            </div>
+            <div class="details">
+              <h3>Features</h3>
+              <ul class="features">
+                <li>Hold any app to add a 3 or 5 second pause before it opens</li>
+                <li>Slide along the A to Z edge in the app drawer to find apps fast</li>
+                <li>Offline search that also works as a quick calculator</li>
+                <li>Rename, hide, or mute apps when you want fewer distractions</li>
+              </ul>
+              <ul class="editions">
+                <li>
+                  <div><strong>Standard</strong><span>Clean home screen and focus tools.</span></div>
+                  <a class="get" href="files/still-launcher-v1.0.9.apk" download>Download<svg aria-hidden="true"><use href="#i-down"/></svg></a>
+                </li>
+                <li>
+                  <div><strong>Full</strong><span>Adds notification blocking and snooze.</span></div>
+                  <a class="get" href="files/still-launcher-v1.0.9-full.apk" download>Download<svg aria-hidden="true"><use href="#i-down"/></svg></a>
+                </li>
+              </ul>
+              <p class="note-line">Updating from an older version? Back up your settings inside the app first.</p>
+              <p class="links">
+                <a href="https://github.com/ziankyle-mi/still-launcher">GitHub<svg aria-hidden="true"><use href="#i-out"/></svg></a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="app" id="lowstream" data-platform="android">
+      <button class="poster poster-lowstream" type="button" aria-label="Details for lowstream">
+        <span class="poster-top"><span>№ 03</span><span>Video player</span></span>
+        <span class="poster-title">lowstream<i class="poster-dot" aria-hidden="true"></i></span>
+        <img class="poster-phone" src="images/lowstream-feed-dark.jpg" width="720" height="1600" alt="" loading="lazy">
+      </button>
+      <div class="row">
+        <span class="no">03</span>
+        <button class="name" type="button" aria-expanded="false" aria-controls="lowstream-panel">
+          <strong>lowstream</strong>
+          <span>Ad-free video player</span>
+        </button>
+        <span class="metas"><span class="meta platform">Android</span>
+        <span class="meta version">0.1.0</span>
+        <span class="meta size none">—</span></span>
+        <span class="soon">Coming soon</span>
+      </div>
+      <div class="panel" id="lowstream-panel" inert>
+        <div class="panel-inner">
+          <figure class="shot phones quad">
+            <img src="images/lowstream-feed-light.jpg" width="720" height="1600" alt="lowstream feed in the light theme" loading="lazy">
+            <img src="images/lowstream-feed-dark.jpg" width="720" height="1600" alt="lowstream feed in the dark theme" loading="lazy">
+            <img src="images/lowstream-search.webp" width="370" height="822" alt="lowstream search screen without an account" loading="lazy">
+            <img src="images/lowstream-audio.webp" width="360" height="800" alt="lowstream audio player screen" loading="lazy">
+          </figure>
+          <div class="notes">
+            <div class="story">
+              <p class="lead">Watch YouTube without ads.</p>
+              <h3>Why I built it</h3>
+              <p class="why">Watching a ten-minute video shouldn’t mean sitting through mid-roll ads, sponsor reads, and Shorts pushed on every swipe. I built lowstream so I could watch videos or listen in the background without the noise.</p>
+            </div>
+            <div class="details">
+              <h3>Features</h3>
+              <ul class="features">
+                <li>Blocks ads and skips sponsored parts automatically</li>
+                <li>Save videos or audio to watch offline</li>
+                <li>Keeps playing in the background or in a small floating window</li>
+                <li>Plays the original audio instead of auto-dubbed tracks</li>
+              </ul>
+              <p class="note-line">Download coming soon.</p>
+              <p class="links">
+                <a href="https://github.com/ziankyle-mi/lowstream" target="_blank" rel="noopener">GitHub<svg aria-hidden="true"><use href="#i-out"/></svg></a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="app" id="tryingtoreadagain" data-platform="desktop">
+      <button class="poster poster-reader" type="button" aria-label="Details for tryingtoreadagain">
+        <span class="poster-top"><span>№ 04</span><span>Book reader</span></span>
+        <span class="poster-title">tryingto<br>readagain</span>
+        <img class="poster-window" src="images/library.webp" width="1500" height="945" alt="" loading="lazy">
+      </button>
+      <div class="row">
+        <span class="no">04</span>
+        <button class="name" type="button" aria-expanded="false" aria-controls="reader-panel">
+          <strong>tryingtoreadagain</strong>
+          <span>Offline book reader</span>
+        </button>
+        <span class="metas"><span class="meta platform">macOS · Windows</span>
+        <span class="meta version">1.0.0</span>
+        <span class="meta size none">—</span></span>
+        <a class="get" href="https://tryingtoreadagain.pages.dev/" target="_blank" rel="noopener">Download<svg aria-hidden="true"><use href="#i-out"/></svg></a>
+      </div>
+      <div class="panel" id="reader-panel" inert>
+        <div class="panel-inner">
+          <figure class="shot desktop">
+            <img class="on-paper" src="images/library.webp" width="1500" height="945" alt="tryingtoreadagain library showing book covers" loading="lazy">
+            <img class="on-void" src="images/readerNight.webp" width="1500" height="945" alt="tryingtoreadagain two-page spread in the dark theme" loading="lazy">
+          </figure>
+          <div class="notes">
+            <div class="story">
+              <p class="lead">Read the books already on your laptop.</p>
+              <h3>Why I built it</h3>
+              <p class="why">I read a lot of novels and got picky about margins, spacing, and how a page feels after an hour. Most desktop readers feel cluttered or push a store, so I built one where I can open my own files, hide every button, and just read.</p>
+            </div>
+            <div class="details">
+              <h3>Features</h3>
+              <ul class="features">
+                <li>Opens EPUB and PDF files straight from your folders</li>
+                <li>Shows your library as a shelf of book covers</li>
+                <li>Two-page reading spread with a dark theme for night</li>
+                <li>Focus mode hides every button while you read</li>
+              </ul>
+              <p class="note-line">Requires macOS 13 or later, or Windows 10 or 11.</p>
+              <p class="links">
+                <a class="get" href="https://tryingtoreadagain.pages.dev/" target="_blank" rel="noopener">Download<svg aria-hidden="true"><use href="#i-out"/></svg></a>
+                <a href="https://github.com/ziankyle-mi/tryingtoreadagain">GitHub<svg aria-hidden="true"><use href="#i-out"/></svg></a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="app" id="hackaph" data-platform="web">
+      <button class="poster poster-hackaph" type="button" aria-label="Details for HackaPH">
+        <span class="poster-top"><span>№ 05</span><span>Hackathon index</span></span>
+        <span class="poster-title">HackaPH</span>
+        <img class="poster-window" src="images/hackaph.webp" width="1200" height="900" alt="" loading="lazy">
+      </button>
+      <div class="row">
+        <span class="no">05</span>
+        <button class="name" type="button" aria-expanded="false" aria-controls="hackaph-panel">
+          <strong>HackaPH</strong>
+          <span>PH &amp; global hackathon index</span>
+        </button>
+        <span class="metas"><span class="meta platform">Web</span>
+        <span class="meta version">Live</span>
+        <span class="meta size none">—</span></span>
+        <a class="get" href="https://hackaph.pages.dev/" target="_blank" rel="noopener">Visit<svg aria-hidden="true"><use href="#i-out"/></svg></a>
+      </div>
+      <div class="panel" id="hackaph-panel" inert>
+        <div class="panel-inner">
+          <figure class="shot desktop">
+            <img src="images/hackaph.webp" width="1200" height="900" alt="HackaPH listing Philippines and international hackathons with closing-soon deadlines" loading="lazy">
+          </figure>
+          <div class="notes">
+            <div class="story">
+              <p class="lead">Find your next hackathon in the Philippines or abroad.</p>
+              <h3>Why I built it</h3>
+              <p class="why">Hackathon announcements are scattered across Facebook pages, Discord servers, Luma links, and org calendars. I built HackaPH so you can check what’s closing soon and what’s coming up next in one quiet page without digging through five feeds.</p>
+            </div>
+            <div class="details">
+              <h3>Features</h3>
+              <ul class="features">
+                <li>Switch between Philippines and International competitions in one toggle</li>
+                <li>Highlights closing-soon deadlines ahead of upcoming events</li>
+                <li>Automated Python scrapers refresh listings daily via GitHub Actions</li>
+                <li>No account, no ads, runs straight in the browser</li>
+              </ul>
+              <p class="note-line">Opens straight in your browser. Nothing to download or install.</p>
+              <p class="links">
+                <a class="get" href="https://hackaph.pages.dev/" target="_blank" rel="noopener">Visit<svg aria-hidden="true"><use href="#i-out"/></svg></a>
+                <a href="https://github.com/ziankyle-mi/HackaPH" target="_blank" rel="noopener">GitHub<svg aria-hidden="true"><use href="#i-out"/></svg></a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="app" id="lowindex" data-platform="android">
+      <button class="poster poster-lowindex" type="button" aria-label="Details for lowindex">
+        <span class="poster-top"><span>№ 06</span><span>Encyclopedia</span></span>
+        <span class="poster-title">lowindex</span>
+        <img class="poster-phone" src="images/lowindex-phone.png" width="390" height="862" alt="" loading="lazy">
+      </button>
+      <div class="row">
+        <span class="no">06</span>
+        <button class="name" type="button" aria-expanded="false" aria-controls="lowindex-panel">
+          <strong>lowindex</strong>
+          <span>Offline encyclopedia</span>
+        </button>
+        <span class="metas"><span class="meta platform">Android</span>
+        <span class="meta version">1.0.0</span>
+        <span class="meta size">23 MB</span></span>
+        <a class="get" href="files/lowindex-v1.0.0.apk" download>Download<svg aria-hidden="true"><use href="#i-down"/></svg></a>
+      </div>
+      <div class="panel" id="lowindex-panel" inert>
+        <div class="panel-inner">
+          <figure class="shot desktop">
+            <img src="images/lowindex-preview.png" width="1780" height="1004" alt="lowindex screens showing offline index, brief view, full text jump, and archival paper theme" loading="lazy">
+          </figure>
+          <div class="notes">
+            <div class="story">
+              <p class="lead">An offline encyclopedia you can read anywhere.</p>
+              <h3>Why I built it</h3>
+              <p class="why">I wanted a way to look things up on a plane or without signal, without ads, slow images, or AI summaries getting things wrong. I built lowindex so over a thousand core Wikipedia articles sit right on my phone in plain, readable text.</p>
+            </div>
+            <div class="details">
+              <h3>Features</h3>
+              <ul class="features">
+                <li>1,012 core articles built in for offline reading</li>
+                <li>Fast search across titles and full text with no internet</li>
+                <li>Saves new topics when you are online so you can read them offline later</li>
+                <li>Clean reading layout with light paper and dark modes</li>
+              </ul>
+              <p class="links">
+                <a class="get" href="files/lowindex-v1.0.0.apk" download>Download<svg aria-hidden="true"><use href="#i-down"/></svg></a>
+                <a href="https://github.com/ziankyle-mi/lowindex" target="_blank" rel="noopener">GitHub<svg aria-hidden="true"><use href="#i-out"/></svg></a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="app" id="flowstate" data-platform="desktop">
+      <button class="poster poster-flowstate" type="button" aria-label="Details for FlowState">
+        <span class="poster-top"><span>№ 07</span><span>Focus timer</span></span>
+        <span class="poster-title">FlowState</span>
+        <img class="poster-phone" src="images/flowstate.png?v=5" width="760" height="1040" alt="" loading="lazy">
+      </button>
+      <div class="row">
+        <span class="no">07</span>
+        <button class="name" type="button" aria-expanded="false" aria-controls="flowstate-panel">
+          <strong>FlowState</strong>
+          <span>Pomodoro &amp; task desktop app</span>
+        </button>
+        <span class="metas"><span class="meta platform">Desktop · ZIP</span>
+        <span class="meta version">Archive</span>
+        <span class="meta size">393 KB</span></span>
+        <a class="get" href="files/flowstate-source.zip" download>Download<svg aria-hidden="true"><use href="#i-down"/></svg></a>
+      </div>
+      <div class="panel" id="flowstate-panel" inert>
+        <div class="panel-inner">
+          <figure class="shot phones flowstate">
+            <img src="images/flowstate.png?v=5" width="760" height="1040" alt="FlowState compact desktop window in dark mode with 25:00 timer and checklist" loading="lazy">
+            <img src="images/flowstate-light.png?v=4" width="760" height="1040" alt="FlowState compact desktop window in light mode with 25:00 timer and checklist" loading="lazy">
+          </figure>
+          <div class="notes">
+            <div class="story">
+              <p class="lead">My first project: a quiet focus timer and task list.</p>
+              <h3>Why I built it</h3>
+              <p class="why">FlowState was the first app I ever put on GitHub. I wanted a plain desktop timer paired with a short task list so I could study without opening five browser tabs. It is an older build now, so I keep the full codebase here as a zip archive.</p>
+            </div>
+            <div class="details">
+              <h3>Features</h3>
+              <ul class="features">
+                <li>Customizable Pomodoro focus and break timer</li>
+                <li>Simple task list right beside the clock</li>
+                <li>Distraction-free desktop layout</li>
+                <li>Full original source code bundled in one zip</li>
+              </ul>
+              <p class="note-line">Archived source zip from my first project.</p>
+              <p class="links">
+                <a class="get" href="files/flowstate-source.zip" download>Download ZIP<svg aria-hidden="true"><use href="#i-down"/></svg></a>
+                <a href="https://github.com/ziankyle-mi/flowstate" target="_blank" rel="noopener">GitHub<svg aria-hidden="true"><use href="#i-out"/></svg></a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+    </div>
+
+    <p class="empty" hidden>No apps for this platform yet.</p>
+  </section>
+
+  <section id="notes" aria-labelledby="notes-title">
+    <h2 id="notes-title">Using these</h2>
+    <dl class="guide">
+      <dt>Android apps</dt>
+      <dd>Tap Download, open the file when it finishes, and tap Install.</dd>
+      <dt>If Android asks</dt>
+      <dd>Since these aren’t on the Play Store, your phone may ask you to allow browser installs once.</dd>
+      <dt>Web apps</dt>
+      <dd>Tap Visit to open them straight in your browser. Nothing to download or install.</dd>
+      <dt>Source zips</dt>
+      <dd>Older archived projects like FlowState download as a zipped codebase instead of an installer.</dd>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <a href="../">Ziankyle</a>
+  <div>
+    <a href="https://github.com/ziankyle-mi">GitHub</a>
+    <a href="mailto:ziankyle.mi@gmail.com">Email</a>
+    <a href="#title">Back to top</a>
+  </div>
+</footer>
+
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-wrap">
+    <div class="sheet-bar">
+      <button id="sheet-close" type="button" autofocus>← Projects</button>
+      <span id="sheet-title"></span>
+    </div>
+    <div id="sheet-body"></div>
+  </div>
+</dialog>
+</html>
