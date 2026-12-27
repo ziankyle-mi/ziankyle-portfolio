@@ -15,12 +15,16 @@ button{background:none;cursor:pointer;border:none;padding:0;font:inherit}
 .landscape,.landscape .scene-stage,.landscape::after{position:absolute;inset:0;width:100%;height:100%}
 .landscape{z-index:-1;overflow:hidden;container-type:size}
 /* Keep the pole to the right of the heading as the scene crops on phones. */
-.landscape .scene-stage{
-  --scene-width:max(100%,159.78cqh);
+.landscape .scene-stage,.landscape .sea{
+  --scene-width:max(100cqw,159.78cqh);
   display:block;
   width:var(--scene-width);
   left:clamp(100% - var(--scene-width),90% - 138cqh,0px)
 }
+/* The water occupies rows 800–900 of the bottom-aligned 1585 × 992 painting. */
+.landscape .sea{position:absolute;bottom:calc(var(--scene-width) * 92 / 1585);height:calc(var(--scene-width) * 100 / 1585);opacity:0;transition:opacity .24s linear}
+.landscape[data-sea] .sea{opacity:1}
+.landscape[data-sea] .glints{display:none}
 /* Pass the active lighting through to all the SVG use instances. */
 [data-scene="lastlight"] .landscape{--lastlight:1}
 [data-scene="bluehour"] .landscape{--bluehour:1}
@@ -41,7 +45,90 @@ button{background:none;cursor:pointer;border:none;padding:0;font:inherit}
   [data-scene="mist"] .coast-motion{--silhouette:#232728;--glint:#eff1e0;--shine:.4}
   [data-scene="lastlight"] .coast-motion{--silhouette:#18151e;--glint:#ffceab;--shine:.62}
   [data-scene="bluehour"] .coast-motion{--silhouette:#081527;--glint:#b6d5ff;--shine:.44}
-  .landscape[data-paused] .coast-motion *{animation-play-state:paused}
+  .landscape[data-paused] .coast-motion *,.landscape[data-paused]::before{animation-play-state:paused}
+  /* A broad, cool penumbra moves across the light without dimming the type. */
+  .landscape::before{
+    content:"";position:absolute;inset:0;z-index:1;
+    background:radial-gradient(ellipse 49% 46% at 47% 81%,#253854 5%,#253854ba 40%,transparent 98%),
+               radial-gradient(ellipse 28% 32% at 65% 64%,#283d58a8,transparent);
+    opacity:.145;animation:cloud-shade 36s linear -8s infinite
+  }
+  [data-scene="lastlight"] .landscape::before{opacity:.11}
+  [data-scene="mist"] .landscape::before{opacity:.065}
+  [data-scene="bluehour"] .landscape::before{opacity:.04}
+  @keyframes cloud-shade{
+    0%{transform:translate(100%,-8%)}
+    82%,100%{transform:translate(-105%,6%)}
+  }
+  /* Three 8.6s grass cycles per gust sequence. Scale the sag about the
+     chord between the anchors so birds and wires move as one. */
+  .wire-span{transform-origin:144px 752px;animation:cable 25.8s ease-in-out infinite}
+  .wire-return{transform-origin:1437px 336px;animation:return-cable 25.8s ease-in-out infinite}
+  @keyframes cable{
+    0%,26%,65%,98%,100%{transform:none}
+    12%{transform:matrix(1,.01305,0,1.045,0,0)}
+    16%,82%{transform:matrix(1,-.00348,0,.988,0,0)}
+    20%,89%{transform:matrix(1,.00232,0,1.008,0,0)}
+    78%{transform:matrix(1,.00986,0,1.034,0,0)}
+  }
+  @keyframes return-cable{
+    0%,25%,65%,97%,100%{transform:none}
+    11%,77%{transform:skewY(.9deg)}
+    16%,82%{transform:skewY(-.24deg)}
+  }
+  .perch{color:var(--silhouette);fill:currentColor;--arrival:0s}
+  .companion{--arrival:2.7s}
+  .swallow{animation:alight 43s linear var(--arrival) infinite both}
+  .swallow .flight{transform-origin:0 -8px;animation:fold 43s ease-in-out var(--arrival) infinite both}
+  .swallow .feet{animation:feet 43s linear var(--arrival) infinite both}
+  .swallow .head{transform-origin:-4px -9px;animation:look 6.7s ease-in-out var(--arrival) infinite}
+  .swallow .upstroke,.swallow .downstroke{transform-origin:0 -8px;animation:beat .31s ease-in-out infinite alternate}
+  .swallow .downstroke{animation-delay:-.055s}
+  .companion .flight use{animation-duration:.274s}
+  @keyframes alight{
+    0%{transform:translate(600px,-186px) scale(.54);opacity:0}
+    2%{transform:translate(458px,-143px) scale(.66);opacity:1}
+    6%{transform:translate(174px,-83px) scale(.82) rotate(-15deg)}
+    9%{transform:translate(33px,-12px) rotate(7deg)}
+    10.3%{transform:translate(4px,-4px) rotate(19deg)}
+    10.9%,12%,34%{transform:none}
+    11.25%,34.7%{transform:scale(1.05,.83)}
+    35.4%{transform:translate(-9px,-18px) rotate(25deg)}
+    38%{transform:translate(-110px,-81px) scale(.89) rotate(13deg);opacity:1}
+    42%{transform:translate(-319px,-124px) scale(.49);opacity:.8}
+    44%,100%{transform:translate(-434px,-148px) scale(.28);opacity:0}
+  }
+  @keyframes fold{
+    0%,10.6%,35.2%,100%{transform:scaleY(1)}
+    11.6%,34.6%{transform:scaleY(0)}
+  }
+  @keyframes feet{0%,9%,35.4%,100%{opacity:0}10.6%,34.8%{opacity:1}}
+  @keyframes look{0%,36%,49%,100%{transform:none}41%,44%{transform:rotate(-24deg)}}
+  @keyframes beat{from{transform:scaleY(.92)}to{transform:scaleY(-.72)}}
+  .drift{fill:#607440;animation:fall 25.8s linear 2s infinite both}
+  .drift.late{fill:#a28b47;animation-delay:19.2s;translate:-42px 40px}
+  [data-scene="bluehour"] .drift{fill:#142d39}
+  [data-scene="lastlight"] .drift{fill:#514130}
+  [data-scene="mist"] .drift{fill:#415248}
+  .leaf{animation:tumble 2.7s ease-in-out infinite}
+  .late .leaf{animation-duration:2.1s}
+  @keyframes fall{
+    0%{transform:translate(1510px,671px);opacity:0}
+    2%{transform:translate(1481px,674px);opacity:.9}
+    6%{transform:translate(1425px,712px)}
+    9%{transform:translate(1362px,729px)}
+    13%{transform:translate(1304px,718px)}
+    17%{transform:translate(1262px,756px)}
+    22%{transform:translate(1182px,802px);opacity:.82}
+    26%{transform:translate(1145px,855px);opacity:.6}
+    29%,100%{transform:translate(1113px,890px);opacity:0}
+  }
+  @keyframes tumble{
+    0%,100%{transform:rotate(-22deg) scaleY(.8)}
+    28%{transform:rotate(28deg) scaleY(.13)}
+    56%{transform:rotate(70deg) scaleY(-.85)}
+    80%{transform:rotate(18deg) scaleY(-.2)}
+  }
   .railing{stroke:var(--silhouette)}
   /* The first frame matches the original painting. Both ends of the loop are off stage. */
   .train{animation:crossing 50s linear -14s infinite}
@@ -68,14 +155,6 @@ button{background:none;cursor:pointer;border:none;padding:0;font:inherit}
     53%{transform:skewX(1.9deg)}
     78%{transform:skewX(-.8deg)}
   }
-  .swell{animation:swell 8s ease-in-out infinite;transform-origin:0 820px}
-  .swell.far{animation-duration:10.5s;animation-delay:-4s;opacity:.54}
-  .swell.near{animation-delay:-1s;opacity:.68}
-  @keyframes swell{
-    0%,100%{transform:translate(-3px,.7px) scaleY(.97)}
-    45%{transform:translate(4px,-1.1px) scaleY(1.09)}
-    68%{transform:translate(1px,.2px) scaleY(1.03)}
-  }
   .glints{stroke:var(--glint);stroke-width:1.6;opacity:var(--shine)}
   .glints path{animation:glimmer 3.8s ease-in-out infinite}
   .glints path:nth-child(2){animation-duration:4.3s;animation-delay:-1.2s}
@@ -87,8 +166,8 @@ button{background:none;cursor:pointer;border:none;padding:0;font:inherit}
     48%{opacity:.26}
     65%,100%{opacity:0;transform:translateX(-5px)}
   }
-  .sky{animation:passage 37s linear 1s infinite both}
-  .flock{fill:var(--silhouette);opacity:.72;animation:glide 37s ease-in-out 1s infinite both}
+  .sky{animation:passage 43s linear 20s infinite both}
+  .flock{fill:var(--silhouette);opacity:.72;animation:glide 43s ease-in-out 20s infinite both}
   @keyframes passage{
     0%{transform:translate(1610px,var(--flight-offset,0px))}
     53%,100%{transform:translate(-145px,var(--flight-offset,0px))}
