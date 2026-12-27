@@ -33,6 +33,7 @@ export function wireVideos(scope) {
       muteBtn.setAttribute('aria-label', video.muted ? 'Unmute video' : 'Mute video')
     }
 
+    if (video.dataset.poster && !video.poster) video.poster = video.dataset.poster
     video.preload = 'metadata'
     video.muted = true
     video.onplay = () => {

@@ -1,5 +1,4 @@
-import { stopVideos, wireVideos } from './showcase.js?v=1'
-import { animate, stagger } from './vendor/motion.mjs'
+import { stopVideos, wireVideos } from './showcase.js?v=2'
 
 const projects = [...document.querySelectorAll('.project')]
 const viewer = document.querySelector('dialog')
@@ -13,8 +12,34 @@ const springMorph = { type: 'spring', visualDuration: 0.38, bounce: 0.04 }
 const springSettle = { type: 'spring', visualDuration: 0.34, bounce: 0.03 }
 const easeOut = [0.22, 1, 0.36, 1]
 
+let motionMod = null
+let motionPromise = null
+function loadMotion() {
+  if (motionMod) return Promise.resolve(motionMod)
+  if (!motionPromise) {
+    motionPromise = import('./vendor/motion.mjs')
+      .then(mod => (motionMod = mod))
+      .catch(() => null)
+  }
+  return motionPromise
+}
+
+// Warm Motion on first hover or keyboard focus of any project card/row.
+const workSection = document.getElementById('work')
+if (workSection) {
+  const warmMotion = event => {
+    if (!event.target.closest('.project')) return
+    loadMotion()
+    workSection.removeEventListener('pointerover', warmMotion)
+    workSection.removeEventListener('focusin', warmMotion)
+  }
+  workSection.addEventListener('pointerover', warmMotion, { passive: true })
+  workSection.addEventListener('focusin', warmMotion)
+}
+
 let current = 0
 let closing = false
+let openSeq = 0
 let activeAnims = []
 
 function stopActive() {
@@ -78,20 +103,26 @@ function getDescBlocks() {
   ].filter(Boolean)
 }
 
-function showProject(index, direction = 0) {
+async function showProject(index, direction = 0) {
   if (closing) return
+  const seq = ++openSeq
   stopActive()
 
   const wasOpen = viewer.open
   const origin = !wasOpen ? getOriginCover(index) : null
+  const canAnimate = !reduceMotion.matches && !document.hidden
+  const motion = canAnimate ? (motionMod || await loadMotion()) : null
+  if (seq !== openSeq || closing) return
+
   const renderedCover = renderProject(index)
 
   if (!wasOpen) {
     viewer.showModal()
   }
 
-  if (reduceMotion.matches || document.hidden) return
+  if (!canAnimate || !motion) return
 
+  const { animate, stagger } = motion
   const blocks = getDescBlocks()
 
   if (!wasOpen) {
@@ -148,14 +179,17 @@ function showProject(index, direction = 0) {
 
 async function closeProject() {
   if (!viewer.open || closing) return
+  ++openSeq
   stopActive()
   stopVideos(preview)
 
-  if (reduceMotion.matches || document.hidden) {
+  const motion = (!reduceMotion.matches && !document.hidden) ? (motionMod || await loadMotion()) : null
+  if (!motion) {
     viewer.close()
     return
   }
 
+  const { animate } = motion
   closing = true
   const cover = preview.querySelector('.cover')
   const origin = getOriginCover(current)

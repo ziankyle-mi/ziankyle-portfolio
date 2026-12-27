@@ -14,25 +14,21 @@
 <meta name="twitter:description" content="Computer science student and AI-native developer at De La Salle Araneta University. Selected web applications, mobile apps, and software projects.">
 <meta name="twitter:image" content="images/bluehour.webp">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
-<link rel="stylesheet" href="style.css?v=24">
-<link rel="stylesheet" href="work.css?v=23">
+<link rel="preload" href="fonts/inter-medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=25">
+<link rel="stylesheet" href="work.css?v=24">
 <link rel="stylesheet" href="motion.css?v=2">
 <script>if(sessionStorage.getItem('zk-curtain')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('zk-curtain');document.documentElement.classList.add('zk-entering')}</script>
-<script src="scenes.js?v=6"></script>
+<script src="scenes.js?v=7"></script>
 <script type="module" src="coast.js?v=2"></script>
-<script type="module" src="sea.js?v=2"></script>
-<script type="module" src="work.js?v=15"></script>
-<script type="module" src="transition.js?v=2"></script>
+<script type="module" src="sea.js?v=3"></script>
+<script type="module" src="work.js?v=16"></script>
+<script type="module" src="transition.js?v=3"></script>
 <main>
   <section id="home" aria-label="Introduction">
     <div class="landscape" role="img" aria-label="A train crosses a bridge over the sea. Small birds rest on swaying wires.">
       <svg class="scene-stage" viewBox="0 0 1585 992" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-        <g id="coast">
-          <image class="mist" href="images/mist.webp?v=3" width="1585" height="992" preserveAspectRatio="none"/>
-          <image class="lastlight" href="images/lastlight.webp?v=3" width="1585" height="992" preserveAspectRatio="none"/>
-          <image class="bluehour" href="images/bluehour.webp?v=3" width="1585" height="992" preserveAspectRatio="none"/>
-          <image class="daylight" href="images/daylight.webp?v=3" width="1585" height="992" preserveAspectRatio="none"/>
-        </g>
+        <g id="coast"></g>
         <defs>
           <!-- Reuse the active painting for the moving layers, in the same coordinates in every light. -->
           <clipPath id="carriages">
@@ -167,7 +163,7 @@
           </g>
         </g>
       </svg>
-      <canvas class="sea" width="2378" height="150" aria-hidden="true"></canvas>
+      <canvas class="sea" width="1" height="1" aria-hidden="true"></canvas>
       <svg class="scene-stage" viewBox="0 0 1585 992" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
         <g class="coast-motion">
           <g class="drift"><use class="leaf" href="#leaf"/></g>
@@ -175,6 +171,7 @@
         </g>
       </svg>
     </div>
+    <script>window.__mountCoast&&window.__mountCoast()</script>
     <header>
       <a class="mark" href="#home" aria-label="Ziankyle home" data-tip="Home" data-tip-pos="bottom" data-tip-align="start">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 108" fill="currentColor" aria-hidden="true">
@@ -238,7 +235,7 @@
       <article>
         <button class="project" aria-haspopup="dialog" aria-label="Read the LostLink case study">
           <span class="cover">
-            <img src="images/lostlink.webp" alt="" loading="lazy">
+            <img src="images/lostlink.webp" alt="" width="1440" height="900" loading="lazy" decoding="async">
           </span>
           <span class="caption">LostLink<span class="read">Case study<span class="arrow"></span></span></span>
           <span class="medium">Thesis · Campus lost and found</span>
@@ -257,18 +254,18 @@
       <article>
         <button class="project" aria-haspopup="dialog" aria-label="Read the lowfreq case study">
           <span class="cover">
-            <img src="images/lowfreq.webp" alt="" loading="lazy">
+            <img src="images/lowfreq.webp" alt="" width="1440" height="900" loading="lazy" decoding="async">
           </span>
           <span class="caption">lowfreq<span class="read">Case study<span class="arrow"></span></span></span>
           <span class="medium">Android music player</span>
         </button>
         <div hidden>
           <span class="cover still-cover showcase">
-            <img src="downloads/images/lowfreq-home.webp" alt="lowfreq home screen in dark mode" width="1080" height="2400" loading="lazy">
+            <img src="downloads/images/lowfreq-home.webp" alt="lowfreq home screen in dark mode" width="1080" height="2400" loading="lazy" decoding="async">
             <span class="video-stage">
-              <video src="media/lowfreq-showcase.mp4" poster="media/lowfreq-poster.webp" width="1080" height="1920" playsinline muted loop preload="none" aria-label="lowfreq music player, tapping a synced lyric to jump to that part of a song"></video>
+              <video src="media/lowfreq-showcase.mp4" data-poster="media/lowfreq-poster.webp" width="1080" height="1920" playsinline muted loop preload="none" aria-label="lowfreq music player, tapping a synced lyric to jump to that part of a song"></video>
             </span>
-            <img src="downloads/images/lowfreq-themes.webp" alt="lowfreq theme settings" width="1080" height="2400" loading="lazy">
+            <img src="downloads/images/lowfreq-themes.webp" alt="lowfreq theme settings" width="1080" height="2400" loading="lazy" decoding="async">
           </span>
           <p class="role">Personal project · Android</p>
           <p class="lead">I wanted to keep my music and synced lyrics available in airplane mode.</p>
@@ -283,7 +280,7 @@
       <article>
         <button class="project" aria-haspopup="dialog" aria-label="Read the tryingtoreadagain case study">
           <span class="cover">
-            <img src="images/library.webp" data-detail="images/reading.webp" data-night="images/readerNight.webp" alt="" loading="lazy">
+            <img src="images/library.webp" data-detail="images/reading.webp" data-night="images/readerNight.webp" alt="" width="1500" height="945" loading="lazy" decoding="async">
           </span>
           <span class="caption">tryingtoreadagain<span class="read">Case study<span class="arrow"></span></span></span>
           <span class="medium">Desktop EPUB &amp; PDF reader</span>
@@ -302,7 +299,7 @@
       <article>
         <button class="project" aria-haspopup="dialog" aria-label="Read the LARP case study">
           <span class="cover">
-            <img src="images/larp.webp" alt="" loading="lazy">
+            <img src="images/larp.webp" alt="" width="1500" height="938" loading="lazy" decoding="async">
           </span>
           <span class="caption">LARP<span class="read">Case study<span class="arrow"></span></span></span>
           <span class="medium">Hackathon · Offline AI workspace</span>
@@ -325,7 +322,7 @@
         </button>
         <div hidden>
           <span class="cover">
-            <img src="images/access.webp" alt="" loading="lazy">
+            <img src="images/access.webp" alt="" width="1440" height="900" loading="lazy" decoding="async">
           </span>
           <p class="role">Client project · Web development</p>
           <p class="lead">A student reviewing a flashcard should be able to check the page it came from.</p>
@@ -342,7 +339,7 @@
         <div hidden>
           <span class="cover saving">
             <span aria-hidden="true">PleaseSave</span>
-            <img src="images/saving.webp" alt="" loading="lazy">
+            <img src="images/saving.webp" alt="" width="425" height="1197" loading="lazy" decoding="async">
           </span>
           <p class="role">Personal project · Web app</p>
           <p class="lead">If I set aside ₱50 of my daily allowance, when can I afford a ₱7,000 upgrade?</p>
@@ -358,7 +355,7 @@
         </button>
         <div hidden>
           <span class="cover">
-            <img src="images/img2ascii.webp" alt="img2ascii split-pane interface converting a photo into Braille ASCII art" width="1344" height="756" loading="lazy">
+            <img src="images/img2ascii.webp" alt="img2ascii split-pane interface converting a photo into Braille ASCII art" width="1344" height="756" loading="lazy" decoding="async">
           </span>
           <p class="role">Personal project · Web tool</p>
           <p class="lead">Put an image in, get ASCII out—without uploading it anywhere.</p>
@@ -374,7 +371,7 @@
         </button>
         <div hidden>
           <span class="cover">
-            <img src="images/aliw.webp" alt="ALIW library management portal emblem for De La Salle Araneta University" width="1600" height="1000" loading="lazy">
+            <img src="images/aliw.webp" alt="ALIW library management portal emblem for De La Salle Araneta University" width="1600" height="1000" loading="lazy" decoding="async">
           </span>
           <p class="role">Campus project · DLSAU</p>
           <p class="lead">Borrowing a campus library book shouldn’t mean filling out paper slips at the counter.</p>
@@ -390,18 +387,18 @@
         </button>
         <div hidden>
           <span class="cover still-cover showcase lowstream-cover">
-            <img src="images/lowstream-light.webp" alt="lowstream video feed in light theme" width="720" height="1600" loading="lazy">
+            <img src="images/lowstream-light.webp" alt="lowstream video feed in light theme" width="720" height="1600" loading="lazy" decoding="async">
             <span class="video-stage light">
-              <video src="media/lowstream-showcase.mp4" poster="media/lowstream-poster.webp" width="1080" height="1920" playsinline muted loop preload="none" aria-label="lowstream video player, switching to audio and bookmarking a timestamp"></video>
+              <video src="media/lowstream-showcase.mp4" data-poster="media/lowstream-poster.webp" width="1080" height="1920" playsinline muted loop preload="none" aria-label="lowstream video player, switching to audio and bookmarking a timestamp"></video>
             </span>
-            <img src="images/lowstream-dark.webp" alt="lowstream video feed in dark theme" width="720" height="1600" loading="lazy">
+            <img src="images/lowstream-dark.webp" alt="lowstream video feed in dark theme" width="720" height="1600" loading="lazy" decoding="async">
           </span>
           <p class="role">Personal project · Android</p>
           <p class="lead">Watch YouTube without mid-roll ads, sponsor reads, or a Shorts feed.</p>
           <p>Watching a ten-minute video shouldn’t mean sitting through ads, auto-dubbed audio tracks, and Shorts pushed on every swipe. I built lowstream as a quiet Android client with zero Google account, zero analytics, and an on-device feed you actually control.</p>
           <p>It plays streams through Media3 with k-anonymous SponsorBlock skipping, defaults to the video’s original audio, keeps playing in the background or Picture-in-Picture, and muxes separate HD video and audio tracks locally for offline viewing.</p>
           <p class="stack">Kotlin · Jetpack Compose · Media3 · SQLite</p>
-          <a href="downloads/#lowstream">Download APK</a>
+          <a href="downloads/#lowstream">View in Downloads</a>
           <a href="https://github.com/ziankyle-mi/lowstream">GitHub</a>
         </div>
       </article>
@@ -411,11 +408,11 @@
         </button>
         <div hidden>
           <span class="cover still-cover showcase">
-            <img src="images/still-home.webp" alt="Home screen with a clock and five pinned apps" width="1080" height="2400" loading="lazy">
+            <img src="images/still-home.webp" alt="Home screen with a clock and five pinned apps" width="1080" height="2400" loading="lazy" decoding="async">
             <span class="video-stage">
-              <video src="media/still-showcase.mp4" poster="media/still-poster.webp" width="1080" height="1920" playsinline muted loop preload="none" aria-label="still. Android launcher showcase video"></video>
+              <video src="media/still-showcase.mp4" data-poster="media/still-poster.webp" width="1080" height="1920" playsinline muted loop preload="none" aria-label="still. Android launcher showcase video"></video>
             </span>
-            <img src="images/still-apps.webp" alt="App drawer with an alphabetical index on the right" width="1080" height="2400" loading="lazy">
+            <img src="images/still-apps.webp" alt="App drawer with an alphabetical index on the right" width="1080" height="2400" loading="lazy" decoding="async">
           </span>
           <p class="role">Personal project · Android launcher</p>
           <p class="lead">I want my camera one tap away. For apps I open out of habit, one tap feels a little too easy.</p>
@@ -428,13 +425,65 @@
         </div>
       </article>
       <article>
+        <button class="project" aria-haspopup="dialog" aria-label="Read the HackaPH case study">
+          <span class="caption">HackaPH</span><span class="medium">Hackathon index</span><span class="arrow"></span>
+        </button>
+        <div hidden>
+          <span class="cover">
+            <img src="downloads/images/hackaph.webp" alt="HackaPH listing Philippines and international hackathons with closing-soon deadlines" width="1200" height="900" loading="lazy" decoding="async">
+          </span>
+          <p class="role">Personal project · Web app</p>
+          <p class="lead">Find your next hackathon in the Philippines or abroad without digging through five feeds.</p>
+          <p>Hackathon announcements usually end up scattered across Facebook pages, Discord servers, Luma links and org calendars. I built HackaPH as one quiet index that highlights closing-soon deadlines ahead of upcoming events.</p>
+          <p>Automated Python scrapers refresh Philippines and international listings daily through GitHub Actions, so checking what’s open takes one glance with no account or ads.</p>
+          <p class="stack">HTML · CSS · JavaScript · Python · GitHub Actions</p>
+          <a href="https://hackaph.pages.dev/">Visit site</a>
+          <a href="downloads/#hackaph">View in Downloads</a>
+          <a href="https://github.com/ziankyle-mi/HackaPH">GitHub</a>
+        </div>
+      </article>
+      <article>
+        <button class="project" aria-haspopup="dialog" aria-label="Read the lowindex case study">
+          <span class="caption">lowindex</span><span class="medium">Offline Android encyclopedia</span><span class="arrow"></span>
+        </button>
+        <div hidden>
+          <span class="cover">
+            <img src="downloads/images/lowindex-preview.webp" alt="lowindex screens showing offline index, brief view, full text jump, and archival paper theme" width="1780" height="1004" loading="lazy" decoding="async">
+          </span>
+          <p class="role">Personal project · Android</p>
+          <p class="lead">Look things up on a plane or without signal—no ads, slow images, or AI summaries.</p>
+          <p>I wanted a quiet way to read core reference articles offline without fighting pop-ups or flaky mobile data. I built lowindex to bundle 1,012 core Wikipedia articles right on the phone in plain, readable text.</p>
+          <p>Full-text search works completely offline, new topics can be saved when you’re back online, and the reader switches cleanly between archival paper and dark mode.</p>
+          <p class="stack">Kotlin · Jetpack Compose · SQLite</p>
+          <a href="downloads/#lowindex">Download APK</a>
+          <a href="https://github.com/ziankyle-mi/lowindex">GitHub</a>
+        </div>
+      </article>
+      <article>
+        <button class="project" aria-haspopup="dialog" aria-label="Read the Afterhours case study">
+          <span class="caption">Afterhours</span><span class="medium">Pixel art study timer</span><span class="arrow"></span>
+        </button>
+        <div hidden>
+          <span class="cover">
+            <img src="downloads/images/afterhours.webp" alt="Afterhours set to 25 minutes beside a rainy Tokyo window, a desk lamp and a sleeping cat" width="1440" height="900" loading="lazy" decoding="async">
+          </span>
+          <p class="role">Personal project · Web app</p>
+          <p class="lead">Study by a rainy window, take the last train or grow a tiny garden.</p>
+          <p>Start a 25-minute session or tap the clock to set your own pace. Three pixel art scenes follow your local daylight with optional rain, train and garden sounds, and switching scenes keeps the timer running.</p>
+          <p>Your notebook, preferences and focus history stay saved in the browser, or you can download the self-contained zip to open it offline anytime.</p>
+          <p class="stack">HTML · CSS · JavaScript · Web Audio</p>
+          <a href="https://ziankyle-mi.github.io/afterhours-site/">Visit site</a>
+          <a href="downloads/#afterhours">Download ZIP</a>
+        </div>
+      </article>
+      <article>
         <button class="project" aria-haspopup="dialog" aria-label="Read the FlowState case study">
           <span class="caption">FlowState</span><span class="medium">Desktop focus timer</span><span class="arrow"></span>
         </button>
         <div hidden>
           <span class="cover still-cover" style="background:#e8e6df">
-            <img src="images/flowstate.png?v=5" alt="FlowState compact desktop window in dark mode with 25:00 focus timer and checklist" width="760" height="1040" loading="lazy">
-            <img src="images/flowstate-light.png?v=4" alt="FlowState compact desktop window in light mode with 25:00 focus timer and checklist" width="760" height="1040" loading="lazy">
+            <img src="images/flowstate.webp" alt="FlowState compact desktop window in dark mode with 25:00 focus timer and checklist" width="760" height="1040" loading="lazy" decoding="async">
+            <img src="images/flowstate-light.webp" alt="FlowState compact desktop window in light mode with 25:00 focus timer and checklist" width="760" height="1040" loading="lazy" decoding="async">
           </span>
           <p class="role">First project · Desktop</p>
           <p class="lead">My first project on GitHub: a focus timer and task list in one quiet window.</p>
@@ -516,7 +565,7 @@
     <h2 id="education-title">Education</h2>
     <div class="roles">
       <article>
-        <img src="images/dlsau.webp?v=2" alt="" loading="lazy">
+        <img src="images/dlsau.webp?v=2" alt="" width="240" height="236" loading="lazy" decoding="async">
         <div>
           <h3>De La Salle Araneta University</h3>
           <p>BS Computer Science</p>
@@ -525,7 +574,7 @@
         <span class="period"><time datetime="2023">2023</time> – Present</span>
       </article>
       <article>
-        <img src="images/taal.webp?v=2" alt="" loading="lazy">
+        <img src="images/taal.webp?v=2" alt="" width="447" height="447" loading="lazy" decoding="async">
         <div>
           <h3>Taal High School</h3>
           <p>High School Diploma</p>
@@ -534,14 +583,14 @@
         <span class="period"><time datetime="2017">2017</time> – <time datetime="2023">2023</time></span>
       </article>
       <article>
-        <img src="images/mueller.webp?v=4" alt="" loading="lazy">
+        <img src="images/mueller.webp?v=4" alt="" width="240" height="240" loading="lazy" decoding="async">
         <div>
           <h3>Mueller College</h3>
           <p>Rothwell, Queensland, Australia</p>
         </div>
       </article>
       <article>
-        <img src="images/moreton.webp?v=4" alt="" loading="lazy">
+        <img src="images/moreton.webp?v=4" alt="" width="240" height="192" loading="lazy" decoding="async">
         <div>
           <h3>Moreton Downs State School</h3>
           <p>Deception Bay, Queensland, Australia</p>
@@ -577,7 +626,7 @@
   <section id="about" aria-labelledby="about-title">
     <h2 id="about-title">About</h2>
     <div class="profile">
-      <img src="images/ziankyle.webp" alt="Portrait of Ziankyle" width="1140" height="1424" loading="lazy">
+      <img src="images/ziankyle.webp" alt="Portrait of Ziankyle" width="1140" height="1424" loading="lazy" decoding="async">
     </div>
     <div class="bio">
       <p>I’m Ziankyle, a third-year CS student at De La Salle Araneta University. I build products using AI, focusing on design, structure, and shipping things that work.</p>
