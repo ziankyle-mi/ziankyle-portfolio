@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#0b0b0c">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="preload" href="../fonts/inter-medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=29">
+<link rel="stylesheet" href="style.css?v=30">
 <link rel="stylesheet" href="../motion.css?v=1">
 <script>document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'paper':'void');if(sessionStorage.getItem('zk-curtain')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('zk-curtain');document.documentElement.classList.add('zk-entering')}</script>
 <script src="horizon.js?v=3" defer></script>
@@ -54,8 +54,8 @@
       <h2 id="index-title">Projects</h2>
       <div class="controls">
         <div class="filter" role="group" aria-label="Filter by platform">
-          <button type="button" data-filter="all" aria-pressed="true">All <sup>08</sup></button>
-          <button type="button" data-filter="android" aria-pressed="false">Android <sup>04</sup></button>
+          <button type="button" data-filter="all" aria-pressed="true">All <sup>09</sup></button>
+          <button type="button" data-filter="android" aria-pressed="false">Android <sup>05</sup></button>
           <button type="button" data-filter="desktop" aria-pressed="false">Desktop <sup>02</sup></button>
           <button type="button" data-filter="web" aria-pressed="false">Web <sup>02</sup></button>
         </div>
@@ -465,6 +465,54 @@
                 <li>A notebook, settings and focus time saved in your browser</li>
               </ul>
               <p class="note-line">To use it offline, unzip the download and open Afterhours.html in your browser.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="app" id="cartman" data-platform="android">
+      <button class="poster poster-cartman" type="button" aria-label="Details for Cartman">
+        <span class="poster-top"><span>№ 09</span><span>Price scanner</span></span>
+        <span class="poster-title">Cartman<i class="poster-dot poster-dot-cartman" aria-hidden="true"></i></span>
+        <img class="poster-icon" src="images/cartman-icon.webp" width="512" height="512" alt="" loading="lazy" decoding="async">
+      </button>
+      <div class="row">
+        <span class="no">09</span>
+        <button class="name" type="button" aria-expanded="false" aria-controls="cartman-panel">
+          <strong>Cartman</strong>
+          <span>Offline price scanner</span>
+        </button>
+        <span class="metas"><span class="meta platform">Android</span>
+        <span class="meta version">1.1.0</span>
+        <span class="meta size">62.5 MB</span></span>
+        <a class="get" href="https://github.com/ziankyle-mi/cartman/releases/download/v1.1.0/cartman-v1.1.0.apk" download>Download<svg aria-hidden="true"><use href="#i-down"/></svg></a>
+      </div>
+      <div class="panel" id="cartman-panel" inert>
+        <div class="panel-inner">
+          <figure class="shot desktop">
+            <img src="images/cartman-preview.webp" width="1600" height="1000" alt="Cartman offline grocery price scanner graphic" loading="lazy" decoding="async">
+          </figure>
+          <div class="notes">
+            <div class="story">
+              <p class="lead">Scan shelf price tags and track your grocery total offline.</p>
+              <h3>Why I built it</h3>
+              <p class="why">Shopping with one hand on a basket and no signal in the aisle makes typing prices into a calculator app tedious. I built Cartman so I can point at a shelf tag, lock onto the main price, and tap once to add it to a running total before reaching checkout.</p>
+            </div>
+            <div class="details">
+              <h3>Features</h3>
+              <ul class="features">
+                <li>Locks onto the main shelf price on-device without internet</li>
+                <li>Saves a small crop of each price tag so you know what is in the cart</li>
+                <li>One-handed controls with a quantity stepper and quick undo toast</li>
+                <li>Optional budget cap, manual keypad fallback, and local trip history</li>
+              </ul>
+              <p class="note-line">Hosted on GitHub Releases. Tap Download to get the latest Android APK.</p>
+              <p class="links">
+                <a class="get" href="https://github.com/ziankyle-mi/cartman/releases/download/v1.1.0/cartman-v1.1.0.apk" download>Download<svg aria-hidden="true"><use href="#i-down"/></svg></a>
+                <a href="https://github.com/ziankyle-mi/cartman/releases/latest" target="_blank" rel="noopener">Releases<svg aria-hidden="true"><use href="#i-out"/></svg></a>
+                <a href="https://github.com/ziankyle-mi/cartman" target="_blank" rel="noopener">GitHub<svg aria-hidden="true"><use href="#i-out"/></svg></a>
+              </p>
             </div>
           </div>
         </div>

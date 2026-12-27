@@ -134,6 +134,13 @@ h2{font-size:clamp(40px,4.6vw,96px);line-height:1;letter-spacing:-.065em;font-we
 .poster-flowstate .poster-title{position:absolute;left:22px;top:15%;font-size:clamp(32px,3vw,46px)}
 .poster-flowstate .poster-phone{position:absolute;right:8%;top:35%;width:52%;height:auto;border-radius:12px;border:1px solid #ffffff1c;box-shadow:0 12px 32px #0000004d;z-index:1}
 
+/* 09 Cartman — warm ivory card + official obsidian scanner mark */
+.poster-cartman{background:#f9f7f0;color:#131416}
+.poster-cartman .poster-top{color:#6c6a64}
+.poster-cartman .poster-title{position:absolute;left:22px;top:15%;font-size:clamp(32px,3vw,46px)}
+.poster-dot-cartman{background:#24c068}
+.poster-cartman .poster-icon{position:absolute;right:9%;bottom:9%;width:48%;height:auto;border-radius:22%;border:1px solid #0e101324;box-shadow:0 14px 32px #0e101326;z-index:1}
+
 [data-view="gallery"] .row{
   display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;
   min-height:0;padding:14px 0 0;column-gap:16px
