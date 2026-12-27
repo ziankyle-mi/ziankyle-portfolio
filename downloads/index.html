@@ -9,11 +9,11 @@
 <meta property="og:image" content="images/lowfreq.webp">
 <meta name="theme-color" content="#0b0b0c">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=23">
+<link rel="stylesheet" href="style.css?v=24">
 <link rel="stylesheet" href="../motion.css?v=1">
 <script>document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'paper':'void');if(sessionStorage.getItem('zk-curtain')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('zk-curtain');document.documentElement.classList.add('zk-entering')}</script>
 <script src="horizon.js?v=2" defer></script>
-<script type="module" src="app.js?v=9"></script>
+<script type="module" src="app.js?v=10"></script>
 <script type="module" src="../transition.js?v=3"></script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -138,8 +138,13 @@
       </div>
       <div class="panel" id="still-panel" inert>
         <div class="panel-inner">
-          <figure class="shot phones">
+          <figure class="shot phones still-media">
             <img src="images/still-home.webp" width="1080" height="2400" alt="still. home screen with a clock and five pinned apps" loading="lazy">
+            <div class="video-stage">
+              <video src="../media/still-showcase.mp4" poster="../media/still-poster.webp" width="1080" height="1920" playsinline muted loop preload="none" aria-label="still. launcher showcase video"></video>
+              <button class="vid-toggle" type="button" data-vid-play aria-label="Pause video" aria-pressed="false"></button>
+              <button class="vid-mute" type="button" data-vid-mute aria-label="Unmute video" aria-pressed="false">Sound</button>
+            </div>
             <img src="images/still-apps.webp" width="1080" height="2400" alt="still. app drawer with an A to Z rail on the right" loading="lazy">
           </figure>
           <div class="notes">

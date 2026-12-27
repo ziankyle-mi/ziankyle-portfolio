@@ -43,17 +43,83 @@ function getOriginCover(index) {
   return { cover, rect }
 }
 
+function stopVideos(root) {
+  for (const video of root.querySelectorAll('video')) {
+    video.pause()
+    video.muted = true
+    video.currentTime = 0
+  }
+}
+
+function wireVideos(root) {
+  for (const stage of root.querySelectorAll('.video-stage')) {
+    const video = stage.querySelector('video')
+    const playBtn = stage.querySelector('[data-vid-play]')
+    const muteBtn = stage.querySelector('[data-vid-mute]')
+    if (!video) continue
+
+    const sync = () => {
+      const paused = video.paused
+      stage.classList.toggle('is-paused', paused)
+      if (playBtn) {
+        playBtn.setAttribute('aria-pressed', String(paused))
+        playBtn.setAttribute('aria-label', paused ? 'Play video' : 'Pause video')
+      }
+      if (muteBtn) {
+        const unmuted = !video.muted
+        muteBtn.setAttribute('aria-pressed', String(unmuted))
+        muteBtn.setAttribute('aria-label', unmuted ? 'Mute video' : 'Unmute video')
+        muteBtn.textContent = unmuted ? 'Sound on' : 'Sound'
+      }
+    }
+
+    video.preload = 'metadata'
+    video.muted = true
+    video.addEventListener('play', sync)
+    video.addEventListener('pause', sync)
+    video.addEventListener('volumechange', sync)
+
+    if (playBtn) {
+      playBtn.onclick = e => {
+        e.stopPropagation()
+        if (video.paused) video.play().catch(() => {})
+        else video.pause()
+      }
+    }
+    if (muteBtn) {
+      muteBtn.onclick = e => {
+        e.stopPropagation()
+        video.muted = !video.muted
+        if (!video.muted && video.paused) video.play().catch(() => {})
+        sync()
+      }
+    }
+
+    if (reduceMotion.matches) {
+      sync()
+    } else {
+      const p = video.play()
+      if (p && p.catch) p.catch(sync)
+      sync()
+    }
+  }
+}
+
 function renderProject(index) {
+  stopVideos(preview)
   current = (index + projects.length) % projects.length
   const button = projects[current]
   const details = button.nextElementSibling.cloneNode(true)
   const cover = button.closest('article').querySelector('.cover').cloneNode(true)
   const image = cover.querySelector('img')
   for (const shot of cover.querySelectorAll('img')) shot.loading = 'eager'
-  if (!image.alt) image.alt = button.querySelector('.medium').textContent + ' preview'
-  const night = document.documentElement.dataset.scene === 'bluehour'
-  if (image.dataset.detail) image.src = night && image.dataset.night ? image.dataset.night : image.dataset.detail
+  if (image) {
+    if (!image.alt) image.alt = button.querySelector('.medium').textContent + ' preview'
+    const night = document.documentElement.dataset.scene === 'bluehour'
+    if (image.dataset.detail) image.src = night && image.dataset.night ? image.dataset.night : image.dataset.detail
+  }
   preview.replaceChildren(cover)
+  wireVideos(preview)
   viewer.querySelector('#project-title').textContent = button.querySelector('.caption').firstChild.textContent
   viewer.querySelector('#project-role').replaceChildren(details.querySelector('.role'))
   details.querySelector('.lead').id = 'project-lead'
@@ -144,6 +210,7 @@ function showProject(index, direction = 0) {
 async function closeProject() {
   if (!viewer.open || closing) return
   stopActive()
+  stopVideos(preview)
 
   if (reduceMotion.matches || document.hidden) {
     viewer.close()

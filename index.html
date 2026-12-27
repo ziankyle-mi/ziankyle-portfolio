@@ -15,11 +15,11 @@
 <meta name="twitter:image" content="images/bluehour.webp">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
 <link rel="stylesheet" href="style.css?v=19">
-<link rel="stylesheet" href="work.css?v=19">
+<link rel="stylesheet" href="work.css?v=20">
 <link rel="stylesheet" href="motion.css?v=2">
 <script>if(sessionStorage.getItem('zk-curtain')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('zk-curtain');document.documentElement.classList.add('zk-entering')}</script>
 <script src="scenes.js?v=5"></script>
-<script type="module" src="work.js?v=12"></script>
+<script type="module" src="work.js?v=13"></script>
 <script type="module" src="transition.js?v=2"></script>
 <main>
   <section id="home" aria-label="Introduction">
@@ -269,8 +269,13 @@
           <span class="caption">still.</span><span class="medium">Android launcher</span><span class="arrow"></span>
         </button>
         <div hidden>
-          <span class="cover still-cover">
+          <span class="cover still-cover still-demo">
             <img src="images/still-home.webp" alt="Home screen with a clock and five pinned apps" width="1080" height="2400" loading="lazy">
+            <span class="video-stage">
+              <video src="media/still-showcase.mp4" poster="media/still-poster.webp" width="1080" height="1920" playsinline muted loop preload="none" aria-label="still. Android launcher showcase video"></video>
+              <button class="vid-toggle" type="button" data-vid-play aria-label="Pause video" aria-pressed="false"></button>
+              <button class="vid-mute" type="button" data-vid-mute aria-label="Unmute video" aria-pressed="false">Sound</button>
+            </span>
             <img src="images/still-apps.webp" alt="App drawer with an alphabetical index on the right" width="1080" height="2400" loading="lazy">
           </span>
           <p class="role">Personal project · Android launcher</p>
@@ -278,6 +283,7 @@
           <p>That’s why I added a pause to the launcher. I can long-press an app and give myself three or five seconds to change my mind each time I tap it. Everything else opens as usual.</p>
           <p>Keeping fewer apps on Home meant I’d use the app drawer more often. I put the alphabet along the right edge so I could slide straight to a letter. Search works offline and checks both the original name and any nickname I’ve given an app.</p>
           <p class="stack">Kotlin · Jetpack Compose</p>
+          <a href="downloads/#still">Download APK</a>
           <a href="https://github.com/ziankyle-mi/still-launcher">GitHub</a>
           <a href="https://github.com/ziankyle-mi/still-launcher/releases/latest">Latest release</a>
         </div>

@@ -18,6 +18,7 @@ build/
 # Local mockups, references & unused legacy assets
 mockups/
 references/
+video/
 art.js
 zk.svg
 images/bg-*.webp

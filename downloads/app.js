@@ -35,6 +35,7 @@ function animateCards() {
 
 // Gallery / List toggle.
 function setView(view) {
+  stopVideos(indexSection)
   indexSection.dataset.view = view
   document.querySelectorAll('[data-view-btn]').forEach(b => b.setAttribute('aria-pressed', b.dataset.viewBtn === view))
 }
@@ -51,18 +52,85 @@ document.querySelectorAll('[data-view-btn]').forEach(button => button.onclick = 
 let activeOrigin = null
 let closing = false
 
+function stopVideos(scope) {
+  for (const video of scope.querySelectorAll('video')) {
+    video.pause()
+    video.muted = true
+    video.currentTime = 0
+  }
+}
+
+function wireVideos(scope) {
+  for (const stage of scope.querySelectorAll('.video-stage')) {
+    const video = stage.querySelector('video')
+    const playBtn = stage.querySelector('[data-vid-play]')
+    const muteBtn = stage.querySelector('[data-vid-mute]')
+    if (!video) continue
+
+    const sync = () => {
+      const paused = video.paused
+      stage.classList.toggle('is-paused', paused)
+      if (playBtn) {
+        playBtn.setAttribute('aria-pressed', String(paused))
+        playBtn.setAttribute('aria-label', paused ? 'Play video' : 'Pause video')
+      }
+      if (muteBtn) {
+        const unmuted = !video.muted
+        muteBtn.setAttribute('aria-pressed', String(unmuted))
+        muteBtn.setAttribute('aria-label', unmuted ? 'Mute video' : 'Unmute video')
+        muteBtn.textContent = unmuted ? 'Sound on' : 'Sound'
+      }
+    }
+
+    video.preload = 'metadata'
+    video.muted = true
+    if (!stage.dataset.wired) {
+      stage.dataset.wired = '1'
+      video.addEventListener('play', sync)
+      video.addEventListener('pause', sync)
+      video.addEventListener('volumechange', sync)
+    }
+
+    if (playBtn) {
+      playBtn.onclick = e => {
+        e.stopPropagation()
+        if (video.paused) video.play().catch(() => {})
+        else video.pause()
+      }
+    }
+    if (muteBtn) {
+      muteBtn.onclick = e => {
+        e.stopPropagation()
+        video.muted = !video.muted
+        if (!video.muted && video.paused) video.play().catch(() => {})
+        sync()
+      }
+    }
+
+    if (reduceMotion.matches) {
+      sync()
+    } else {
+      const p = video.play()
+      if (p && p.catch) p.catch(sync)
+      sync()
+    }
+  }
+}
+
 function openDetail(app, trigger) {
   if (indexSection.dataset.view === 'gallery') {
     const poster = app.querySelector('.poster')
     const fromRect = (trigger?.closest('.poster') || poster)?.getBoundingClientRect()
     activeOrigin = poster
 
+    stopVideos(sheetBody)
     const clone = app.querySelector('.panel-inner').cloneNode(true)
     sheetTitle.textContent = app.querySelector('.name strong').textContent
     sheetBody.replaceChildren(clone)
     closing = false
     if (!sheet.open) sheet.showModal()
     sheet.scrollTop = 0
+    wireVideos(sheetBody)
 
     if (reduceMotion.matches) return
 
@@ -102,6 +170,7 @@ function openDetail(app, trigger) {
 
 async function closeSheet() {
   if (!sheet.open || closing) return
+  stopVideos(sheetBody)
   if (reduceMotion.matches) {
     sheet.close()
     return
@@ -141,9 +210,14 @@ function toggle(app, open = !app.classList.contains('open')) {
   app.classList.toggle('open', open)
   app.querySelector('.name').setAttribute('aria-expanded', open)
   app.querySelector('.panel').inert = !open
-  if (open && !reduceMotion.matches) {
-    const inner = app.querySelector('.panel-inner')
-    animate(inner, { opacity: [0.25, 1], y: [12, 0] }, { duration: 0.28, ease: easeOut })
+  if (open) {
+    wireVideos(app.querySelector('.panel'))
+    if (!reduceMotion.matches) {
+      const inner = app.querySelector('.panel-inner')
+      animate(inner, { opacity: [0.25, 1], y: [12, 0] }, { duration: 0.28, ease: easeOut })
+    }
+  } else {
+    stopVideos(app.querySelector('.panel'))
   }
 }
 
