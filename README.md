@@ -5,7 +5,7 @@ Personal portfolio and app downloads hub built with plain HTML, CSS, and ES modu
 ## Structure
 
 - `index.html`, `style.css`, `work.css`, `work.js`, `scenes.js` — portfolio, time-of-day hero scenes, case-study dialog, and testimonials.
-- `downloads/` — app hub (`lowfreq`, `still.`, `lowstream`, `tryingtoreadagain`, `HackaPH`, `lowindex`, `FlowState`) with Gallery/List views, halftone dot horizon (`horizon.js`), and Motion spring transitions.
+- `downloads/` — app hub (`lowfreq`, `still.`, `lowstream`, `tryingtoreadagain`, `HackaPH`, `lowindex`, `FlowState`, `Afterhours`) with Gallery/List views, halftone dot horizon (`horizon.js`), and Motion spring transitions.
 - `interactions.js`, `transition.js`, `motion.css` — shared dialog, reveal, and page-curtain helpers.
 - `vendor/motion.mjs` — locally vendored Motion (MIT) so animations load without a CDN.
 - `fonts/`, `images/`, `Ziankyle_Piangco_Resume.pdf`, `_headers` — static assets and Cloudflare Pages headers.

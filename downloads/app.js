@@ -1,5 +1,4 @@
 import { stopVideos, wireVideos } from '../showcase.js?v=1'
-import { animate, stagger } from '../vendor/motion.mjs'
 
 const root = document.documentElement
 const themeButton = document.getElementById('theme')
@@ -7,13 +6,31 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)')
 const spring = { type: 'spring', visualDuration: 0.42, bounce: 0.06 }
 const easeOut = [0.22, 1, 0.36, 1]
 
-function setTheme(theme) {
+let motionMod = null
+let motionPromise = null
+
+function loadMotion() {
+  if (motionMod) return Promise.resolve(motionMod)
+  if (!motionPromise) {
+    motionPromise = import('../vendor/motion.mjs').then(mod => (motionMod = mod))
+  }
+  return motionPromise
+}
+
+function hydrateVideos(scope) {
+  for (const video of scope.querySelectorAll('video[data-poster]')) {
+    if (!video.poster) video.poster = video.dataset.poster
+  }
+  wireVideos(scope)
+}
+
+function setTheme(theme, notify = true) {
   root.dataset.theme = theme
   themeButton.setAttribute('aria-label', theme === 'void' ? 'Switch to light' : 'Switch to dark')
   document.querySelector('meta[name="theme-color"]').content = theme === 'void' ? '#0b0b0c' : '#f7f6f2'
-  document.dispatchEvent(new Event('themechange'))
+  if (notify) document.dispatchEvent(new Event('themechange'))
 }
-setTheme(root.dataset.theme)
+setTheme(root.dataset.theme, false)
 themeButton.onclick = () => {
   const next = root.dataset.theme === 'void' ? 'paper' : 'void'
   localStorage.setItem('theme', next)
@@ -27,10 +44,24 @@ const sheetTitle = document.getElementById('sheet-title')
 const sheetBody = document.getElementById('sheet-body')
 const apps = [...document.querySelectorAll('.app')]
 
-function animateCards() {
+// Defer loading 135 KB vendor/motion.mjs until first interaction with project controls.
+const interactiveSelector = '.poster, .name, [data-view-btn], [data-filter]'
+function warmMotion(event) {
+  if (reduceMotion.matches || !event.target.closest(interactiveSelector)) return
+  loadMotion()
+  indexSection.removeEventListener('pointerover', warmMotion)
+  indexSection.removeEventListener('focusin', warmMotion)
+  indexSection.removeEventListener('click', warmMotion, true)
+}
+indexSection.addEventListener('pointerover', warmMotion, { passive: true })
+indexSection.addEventListener('focusin', warmMotion)
+indexSection.addEventListener('click', warmMotion, { capture: true })
+
+async function animateCards() {
   if (reduceMotion.matches) return
   const visible = apps.filter(a => !a.hidden)
   if (!visible.length) return
+  const { animate, stagger } = motionMod || await loadMotion()
   animate(visible, { opacity: [0, 1], y: [18, 0] }, { duration: 0.32, delay: stagger(0.035), ease: easeOut })
 }
 
@@ -52,12 +83,17 @@ document.querySelectorAll('[data-view-btn]').forEach(button => button.onclick = 
 
 let activeOrigin = null
 let closing = false
+let openSeq = 0
 
-function openDetail(app, trigger) {
+async function openDetail(app, trigger) {
   if (indexSection.dataset.view === 'gallery') {
     const poster = app.querySelector('.poster')
     const fromRect = (trigger?.closest('.poster') || poster)?.getBoundingClientRect()
     activeOrigin = poster
+    const seq = ++openSeq
+
+    const motion = reduceMotion.matches ? null : (motionMod || await loadMotion())
+    if (seq !== openSeq) return
 
     stopVideos(sheetBody)
     const clone = app.querySelector('.panel-inner').cloneNode(true)
@@ -66,9 +102,10 @@ function openDetail(app, trigger) {
     closing = false
     if (!sheet.open) sheet.showModal()
     sheet.scrollTop = 0
-    wireVideos(sheetBody)
+    hydrateVideos(sheetBody)
 
-    if (reduceMotion.matches) return
+    if (!motion) return
+    const { animate, stagger } = motion
 
     const shot = clone.querySelector('.shot')
     const blocks = [...clone.querySelectorAll('.story > *, .details > *')]
@@ -112,6 +149,7 @@ async function closeSheet() {
     return
   }
   closing = true
+  const { animate } = motionMod || await loadMotion()
   const shot = sheetBody.querySelector('.shot')
   const notes = sheetBody.querySelector('.notes')
   const anims = [
@@ -142,13 +180,15 @@ async function closeSheet() {
 }
 
 // Expand a row in List view.
-function toggle(app, open = !app.classList.contains('open')) {
+async function toggle(app, open = !app.classList.contains('open')) {
   app.classList.toggle('open', open)
   app.querySelector('.name').setAttribute('aria-expanded', open)
   app.querySelector('.panel').inert = !open
   if (open) {
-    wireVideos(app.querySelector('.panel'))
+    hydrateVideos(app.querySelector('.panel'))
     if (!reduceMotion.matches) {
+      const { animate } = motionMod || await loadMotion()
+      if (!app.classList.contains('open')) return
       const inner = app.querySelector('.panel-inner')
       animate(inner, { opacity: [0.25, 1], y: [12, 0] }, { duration: 0.28, ease: easeOut })
     }
