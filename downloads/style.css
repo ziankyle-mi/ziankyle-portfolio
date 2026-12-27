@@ -98,7 +98,7 @@ h2{font-size:clamp(40px,4.6vw,96px);line-height:1;letter-spacing:-.065em;font-we
 .poster-still{background:#f2f0ea;color:#161614}
 .poster-still .poster-top{color:#5e5b53}
 .poster-still .poster-title{position:absolute;left:22px;top:24%;font-size:clamp(44px,4.2vw,66px)}
-.poster-still .poster-phone{position:absolute;right:8%;bottom:-14%;width:48%;height:auto;border-radius:14px;border:1px solid #0000001f;box-shadow:0 12px 32px #00000024;z-index:1}
+.poster-still .poster-phone{position:absolute;right:8%;top:20%;width:46%;height:auto;border-radius:14px;border:1px solid #0000001f;box-shadow:0 12px 32px #00000024;z-index:1}
 
 /* 03 lowstream — void slate + accent dot + dark feed */
 .poster-lowstream{background:#111214;color:#eceae3}
@@ -173,8 +173,8 @@ html:has(dialog[open]){overflow:hidden}
 .afterhours + .notes .links{margin:-.6em 0 1.5em}
 #sheet-body .shot.desktop img{width:auto;height:auto;max-width:min(1040px,86vw);max-height:100%;object-fit:contain;border-radius:12px;border:1px solid var(--rule);box-shadow:0 16px 40px #00000024}
 #sheet-body .shot.phones{aspect-ratio:auto;height:min(80dvh,780px);padding:clamp(18px,3vh,36px) var(--edge);gap:clamp(16px,2.4vw,32px)}
-#sheet-body .shot.phones.flowstate{height:min(68dvh,560px);align-items:center}
-#sheet-body .shot.phones.flowstate img{height:100%;max-height:520px;box-shadow:0 14px 36px #00000028}
+.shot.phones.flowstate,#sheet-body .shot.phones.flowstate{height:min(68dvh,560px);align-items:center}
+.shot.phones.flowstate img,#sheet-body .shot.phones.flowstate img{width:auto;height:auto;max-height:min(100%,520px);max-width:calc((100% - 24px)/2);min-width:0;box-shadow:0 14px 36px #00000028}
 #sheet-body .notes{max-width:none;padding:0 var(--edge);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px clamp(32px,5vw,96px);align-items:start}
 
 /* Expanding panel */
@@ -265,6 +265,7 @@ footer a{display:flex;align-items:center;min-height:44px}
 @media(min-width:641px){
   .shot.phones.showcase{max-height:80vw}
   .shot.phones.showcase:has(img:nth-of-type(4)){max-height:54vw}
+  #sheet-body .shot.phones.showcase:has(img:nth-of-type(4)){height:min(56dvh,490px)}
 }
 @media(max-width:640px){
   :root{--edge:6vw}
@@ -279,6 +280,8 @@ footer a{display:flex;align-items:center;min-height:44px}
   .get{justify-self:start;margin-top:6px}
   .panel-inner{padding-left:0}
   .shot.phones,#sheet-body .shot.phones{height:min(68dvh,520px);padding:16px}
+  .shot.phones.flowstate,#sheet-body .shot.phones.flowstate{height:auto;padding:20px 16px;gap:12px}
+  .shot.phones.flowstate img,#sheet-body .shot.phones.flowstate img{max-width:calc((100% - 12px)/2);max-height:none}
   .shot.phones.showcase,#sheet-body .shot.phones.showcase{
     --rail-height:min(68dvh,520px,145vw);
     height:var(--rail-height);justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none;
