@@ -1,4 +1,4 @@
-import { stopVideos, wireVideos } from './showcase.js?v=2'
+import { stopVideos, wireVideos } from './showcase.js?v=3'
 
 const projects = [...document.querySelectorAll('.project')]
 const viewer = document.querySelector('dialog')

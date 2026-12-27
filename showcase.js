@@ -23,14 +23,18 @@ export function wireVideos(scope) {
     const video = stage.querySelector('video')
     if (!stage.querySelector('[data-vid-play]')) stage.append(videoControls.content.cloneNode(true))
     const playBtn = stage.querySelector('[data-vid-play]')
+    const silent = stage.hasAttribute('data-silent')
     const muteBtn = stage.querySelector('[data-vid-mute]')
+    if (silent && muteBtn) muteBtn.remove()
 
     const sync = () => {
       stage.classList.toggle('is-paused', video.paused)
       playBtn.setAttribute('aria-pressed', String(video.paused))
       playBtn.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video')
-      muteBtn.setAttribute('aria-pressed', String(!video.muted))
-      muteBtn.setAttribute('aria-label', video.muted ? 'Unmute video' : 'Mute video')
+      if (!silent && muteBtn) {
+        muteBtn.setAttribute('aria-pressed', String(!video.muted))
+        muteBtn.setAttribute('aria-label', video.muted ? 'Unmute video' : 'Mute video')
+      }
     }
 
     if (video.dataset.poster && !video.poster) video.poster = video.dataset.poster
@@ -49,10 +53,12 @@ export function wireVideos(scope) {
       if (video.paused) video.play().catch(sync)
       else video.pause()
     }
-    muteBtn.onclick = () => {
-      video.muted = !video.muted
-      if (!video.muted && video.paused) video.play().catch(sync)
-      sync()
+    if (!silent && muteBtn) {
+      muteBtn.onclick = () => {
+        video.muted = !video.muted
+        if (!video.muted && video.paused) video.play().catch(sync)
+        sync()
+      }
     }
     if (!reduceMotion.matches) video.play().catch(sync)
     sync()

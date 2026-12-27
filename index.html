@@ -16,13 +16,13 @@
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
 <link rel="preload" href="fonts/inter-medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=25">
-<link rel="stylesheet" href="work.css?v=26">
+<link rel="stylesheet" href="work.css?v=27">
 <link rel="stylesheet" href="motion.css?v=2">
 <script>if(sessionStorage.getItem('zk-curtain')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('zk-curtain');document.documentElement.classList.add('zk-entering')}</script>
 <script src="scenes.js?v=7"></script>
 <script type="module" src="coast.js?v=2"></script>
 <script type="module" src="sea.js?v=3"></script>
-<script type="module" src="work.js?v=16"></script>
+<script type="module" src="work.js?v=17"></script>
 <script type="module" src="transition.js?v=3"></script>
 <main>
   <section id="home" aria-label="Introduction">
@@ -396,8 +396,10 @@
           <span class="caption">img2ascii</span><span class="medium">Image to text converter</span><span class="arrow"></span>
         </button>
         <div hidden>
-          <span class="cover frame-cover" style="background:#ece8e3">
-            <img src="images/img2ascii.webp" alt="img2ascii split-pane interface converting a photo into Braille ASCII art" width="1344" height="756" loading="lazy" decoding="async">
+          <span class="cover video-cover">
+            <span class="video-stage wide" data-silent>
+              <video src="media/img2ascii-showcase.mp4" data-poster="media/img2ascii-poster.webp" width="1600" height="900" playsinline muted loop preload="none" aria-label="img2ascii walkthrough showing image drop, all five ASCII modes, live density scrub, dark void invert, and copy"></video>
+            </span>
           </span>
           <p class="role">Personal project · Web tool</p>
           <p class="lead">Put an image in, get ASCII out—without uploading it anywhere.</p>
