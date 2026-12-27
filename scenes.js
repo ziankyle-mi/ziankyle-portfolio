@@ -69,6 +69,18 @@ document.documentElement.dataset.scene = solarScene(new Date(), visitor.lat, vis
 document.addEventListener('DOMContentLoaded', () => {
   const root = document.documentElement
   const home = document.querySelector('#home')
+  // Freeze the crossing in place while the visitor is elsewhere.
+  const landscape = home.querySelector('.landscape')
+  let onScreen = true
+  function syncMotion() {
+    landscape.toggleAttribute('data-paused', !onScreen || document.hidden)
+  }
+  new IntersectionObserver(([entry]) => {
+    onScreen = entry.isIntersecting
+    syncMotion()
+  }).observe(landscape)
+  document.addEventListener('visibilitychange', syncMotion)
+
   const menu = home.querySelector('.lighting')
   const options = [...menu.querySelectorAll('input')]
   const scenes = options.slice(1).map(option => option.value)

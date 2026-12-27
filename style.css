@@ -21,20 +21,88 @@ button{background:none;cursor:pointer;border:none;padding:0;font:inherit}
   width:var(--scene-width);
   left:clamp(100% - var(--scene-width),90% - 138cqh,0px)
 }
-.landscape image{opacity:0;transition:opacity 240ms var(--ease)}
-:root:not([data-scene]) .mist,[data-scene="mist"] .mist,[data-scene="bluehour"] .bluehour,[data-scene="lastlight"] .lastlight,[data-scene="daylight"] .daylight{opacity:1}
+/* Pass the active lighting through to all the SVG use instances. */
+[data-scene="lastlight"] .landscape{--lastlight:1}
+[data-scene="bluehour"] .landscape{--bluehour:1}
+[data-scene="daylight"] .landscape{--daylight:1}
+#coast{isolation:isolate}
+#coast image{transition:opacity 240ms var(--ease)}
+#coast .lastlight{opacity:var(--lastlight,0)}
+#coast .bluehour{opacity:var(--bluehour,0)}
+#coast .daylight{opacity:var(--daylight,0)}
 
-.grass-breeze{fill:#162c2f;opacity:.86}
-[data-scene="mist"] .grass-breeze{fill:#1b292a;opacity:.82}
-[data-scene="lastlight"] .grass-breeze{fill:#171c22;opacity:.86}
-[data-scene="bluehour"] .grass-breeze{fill:#0c151d;opacity:.92}
-.reed{transform-box:fill-box;transform-origin:35% 100%;will-change:transform}
-.reed.r1{animation:sway-a 3.1s ease-in-out infinite}
-.reed.r2{animation:sway-b 3.7s ease-in-out -1.1s infinite}
-.reed.r3{animation:sway-a 2.7s ease-in-out -1.9s infinite}
-.reed.r4{animation:sway-b 4.1s ease-in-out -2.6s infinite}
-@keyframes sway-a{0%,100%{transform:rotate(-2.8deg) skewX(-2.2deg)}42%{transform:rotate(4.6deg) skewX(3.4deg)}72%{transform:rotate(1.4deg) skewX(1deg)}}
-@keyframes sway-b{0%,100%{transform:rotate(-2.2deg) skewX(-1.6deg)}50%{transform:rotate(5.2deg) skewX(3.8deg)}}
+.coast-motion{display:none}
+#sea-haze{color:#b8cfdc;transition:color 240ms var(--ease)}
+[data-scene="mist"] #sea-haze{color:#a1a29b}
+[data-scene="lastlight"] #sea-haze{color:#9a818a}
+[data-scene="bluehour"] #sea-haze{color:#6c7e9b}
+@media(prefers-reduced-motion:no-preference){
+  .coast-motion{display:inline;--silhouette:#162736;--glint:#fffce6;--shine:.88}
+  [data-scene="mist"] .coast-motion{--silhouette:#232728;--glint:#eff1e0;--shine:.4}
+  [data-scene="lastlight"] .coast-motion{--silhouette:#18151e;--glint:#ffceab;--shine:.62}
+  [data-scene="bluehour"] .coast-motion{--silhouette:#081527;--glint:#b6d5ff;--shine:.44}
+  .landscape[data-paused] .coast-motion *{animation-play-state:paused}
+  .railing{stroke:var(--silhouette)}
+  /* The first frame matches the original painting. Both ends of the loop are off stage. */
+  .train{animation:crossing 50s linear -14s infinite}
+  @keyframes crossing{
+    0%{transform:translate(700px,1px)}
+    28%{transform:translate(0,0)}
+    52%{transform:translate(-600px,1px)}
+    82%,100%{transform:translate(-1350px,6px)}
+  }
+  .bough{transform-origin:1585px 682px;animation:rustle 8.6s ease-in-out -2s infinite}
+  .grass-west,.grass-east{transform-origin:0 988px;animation:gust 8.6s ease-in-out -.4s infinite}
+  .grass-east{animation-delay:-1.35s}
+  @keyframes rustle{
+    0%,100%{transform:rotate(.4deg)}
+    24%{transform:rotate(-1.3deg)}
+    36%{transform:rotate(-.8deg)}
+    52%{transform:rotate(-2deg)}
+    80%{transform:rotate(.7deg)}
+  }
+  @keyframes gust{
+    0%,100%{transform:skewX(-.45deg)}
+    23%{transform:skewX(1.35deg)}
+    38%{transform:skewX(.55deg)}
+    53%{transform:skewX(1.9deg)}
+    78%{transform:skewX(-.8deg)}
+  }
+  .glints{stroke:var(--glint);stroke-width:1.6;opacity:var(--shine)}
+  .glints path{animation:glimmer 3.8s ease-in-out infinite}
+  .glints path:nth-child(2){animation-duration:4.3s;animation-delay:-1.2s}
+  .glints path:nth-child(3){animation-duration:3.2s;animation-delay:-2s}
+  .glints path:nth-child(4){animation-duration:5.1s;animation-delay:-3.4s}
+  @keyframes glimmer{
+    0%{opacity:0;transform:translateX(4px)}
+    24%{opacity:.9}
+    48%{opacity:.26}
+    65%,100%{opacity:0;transform:translateX(-5px)}
+  }
+  .sky{animation:passage 37s linear 1s infinite both}
+  .flock{fill:var(--silhouette);opacity:.72;animation:glide 37s ease-in-out 1s infinite both}
+  @keyframes passage{
+    0%{transform:translate(1610px,var(--flight-offset,0px))}
+    53%,100%{transform:translate(-145px,var(--flight-offset,0px))}
+  }
+  @keyframes glide{
+    0%{transform:translateY(557px)}
+    16%{transform:translateY(526px)}
+    32%{transform:translateY(588px)}
+    53%,100%{transform:translateY(566px)}
+  }
+  .wings{animation:soar 4.8s ease-in-out infinite}
+  .flock g:nth-child(2) .wings{animation-duration:4.1s;animation-delay:-.6s}
+  .flock g:nth-child(3) .wings{animation-duration:4.55s;animation-delay:-2s}
+  @keyframes soar{
+    0%,36%,100%{transform:scaleY(.58)}
+    45%,63%{transform:scaleY(1)}
+    54%,72%{transform:scaleY(-.68)}
+    82%{transform:scaleY(.73)}
+  }
+}
+@media(max-aspect-ratio:3/5){.train{animation-delay:-12.3s}}
+@media(min-aspect-ratio:19/10){.sky{--flight-offset:78px}}
 .landscape::after{content:"";background:linear-gradient(transparent 80%,#050b135c 91%,#050b135c)}
 [data-scene="bluehour"] #home{background:#253a57;color:#faf7ef}
 [data-scene="bluehour"] .landscape::after{background:linear-gradient(#0e172326 49%,transparent 69%,transparent 81%,#060e163d 92%)}
@@ -124,4 +192,4 @@ footer{padding:38px 0;border:0}
 @media(max-width:340px){output{position:absolute;bottom:49px;right:0}}
 .zk-curtain{position:fixed;inset:0;z-index:9999;background:var(--paper);pointer-events:none;transform:scaleY(0);will-change:transform}
 html.zk-entering body{opacity:0}
-@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{transition:none!important}.reed,.lighting[open] fieldset{animation:none!important;transform:none!important}.zk-curtain{display:none!important}html.zk-entering body{opacity:1}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{transition:none!important}.lighting[open] fieldset{animation:none!important;transform:none!important}.zk-curtain{display:none!important}html.zk-entering body{opacity:1}}

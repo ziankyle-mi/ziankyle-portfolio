@@ -14,44 +14,112 @@
 <meta name="twitter:description" content="Computer science student and AI-native developer at De La Salle Araneta University. Selected web applications, mobile apps, and software projects.">
 <meta name="twitter:image" content="images/bluehour.webp">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=20">
 <link rel="stylesheet" href="work.css?v=22">
 <link rel="stylesheet" href="motion.css?v=2">
 <script>if(sessionStorage.getItem('zk-curtain')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('zk-curtain');document.documentElement.classList.add('zk-entering')}</script>
-<script src="scenes.js?v=5"></script>
+<script src="scenes.js?v=6"></script>
 <script type="module" src="work.js?v=15"></script>
 <script type="module" src="transition.js?v=2"></script>
 <main>
   <section id="home" aria-label="Introduction">
     <div class="landscape" role="img" aria-label="A small train crosses a bridge over the sea.">
       <svg class="scene-stage" viewBox="0 0 1585 992" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-        <image class="mist" href="images/mist.webp?v=3" width="1585" height="992" preserveAspectRatio="none"/>
-        <image class="lastlight" href="images/lastlight.webp?v=3" width="1585" height="992" preserveAspectRatio="none"/>
-        <image class="bluehour" href="images/bluehour.webp?v=3" width="1585" height="992" preserveAspectRatio="none"/>
-        <image class="daylight" href="images/daylight.webp?v=3" width="1585" height="992" preserveAspectRatio="none"/>
-        <g class="grass-breeze" aria-hidden="true">
-          <path class="reed r1" d="M4 992Q18 892 64 812Q34 898 22 992Z"/>
-          <path class="reed r2" d="M38 992Q54 904 102 838Q68 912 56 992Z"/>
-          <path class="reed r3" d="M86 992Q100 914 146 856Q114 922 104 992Z"/>
-          <path class="reed r4" d="M142 992Q160 908 214 846Q174 918 160 992Z"/>
-          <path class="reed r1" d="M204 992Q218 920 264 868Q230 928 220 992Z"/>
-          <path class="reed r2" d="M266 992Q284 912 336 852Q298 922 284 992Z"/>
-          <path class="reed r3" d="M338 992Q354 922 404 866Q368 930 356 992Z"/>
-          <path class="reed r4" d="M412 992Q428 906 482 844Q444 918 430 992Z"/>
-          <path class="reed r1" d="M488 992Q504 924 552 872Q518 932 504 992Z"/>
-          <path class="reed r2" d="M564 992Q582 910 632 850Q596 922 582 992Z"/>
-          <path class="reed r3" d="M640 992Q656 916 706 858Q670 926 658 992Z"/>
-          <path class="reed r4" d="M718 992Q734 902 788 836Q748 914 736 992Z"/>
-          <path class="reed r1" d="M796 992Q812 918 860 862Q826 926 814 992Z"/>
-          <path class="reed r2" d="M874 992Q892 898 946 828Q908 912 892 992Z"/>
-          <path class="reed r3" d="M952 992Q968 912 1020 848Q984 922 970 992Z"/>
-          <path class="reed r4" d="M1030 992Q1048 906 1100 842Q1062 918 1048 992Z"/>
-          <path class="reed r1" d="M1112 992Q1128 914 1178 854Q1142 924 1130 992Z"/>
-          <path class="reed r2" d="M1194 992Q1212 900 1266 832Q1226 914 1212 992Z"/>
-          <path class="reed r3" d="M1278 992Q1296 894 1352 822Q1312 908 1296 992Z"/>
-          <path class="reed r4" d="M1364 992Q1380 906 1432 840Q1394 916 1382 992Z"/>
-          <path class="reed r1" d="M1448 992Q1466 890 1522 814Q1482 904 1466 992Z"/>
-          <path class="reed r2" d="M1516 992Q1534 898 1582 826Q1548 910 1534 992Z"/>
+        <g id="coast">
+          <image class="mist" href="images/mist.webp?v=3" width="1585" height="992" preserveAspectRatio="none"/>
+          <image class="lastlight" href="images/lastlight.webp?v=3" width="1585" height="992" preserveAspectRatio="none"/>
+          <image class="bluehour" href="images/bluehour.webp?v=3" width="1585" height="992" preserveAspectRatio="none"/>
+          <image class="daylight" href="images/daylight.webp?v=3" width="1585" height="992" preserveAspectRatio="none"/>
+        </g>
+        <defs>
+          <!-- Reuse the active painting for the moving layers, in the same coordinates in every light. -->
+          <clipPath id="carriages">
+            <path transform="scale(.41276 .41265) translate(2110 1620)" d="
+              M72 218V92 Q72 63 149 63 L217 64 V60 Q217 52 232 52 H279 Q290 52 290 60 V66 L359 69
+              Q359 58 371 58 L455 60 Q469 61 469 68 V73 H496 Q497 65 514 65 L547 67 Q555 68 552 77
+              L645 82 L659 85 L746 87 L752 80 H782 Q787 80 786 88 L806 89 Q804 77 821 77 L903 80 Q915 82 913 92
+              L933 93 Q933 85 940 85 L968 86 Q975 86 972 95 L1050 101 Q1084 104 1083 123 V230 H1075 V252 H1045
+              Q1033 272 1015 254 H991 Q981 272 967 254 H948 Q934 273 917 252 L801 249 Q795 272 769 255
+              H735 Q723 271 707 253 L690 253 Q675 271 657 249 H623 Q605 272 588 255 H561 Q547 271 527 253 H508
+              Q494 271 476 251 L303 251 Q287 271 267 254 H232 Q216 272 197 252 H180 Q166 272 148 253 L101 252
+              L82 243 V221Z"/>
+          </clipPath>
+          <linearGradient id="sky-edges">
+            <stop stop-opacity="0" stop-color="white"/>
+            <stop offset=".14" stop-color="white"/>
+            <stop offset=".93" stop-color="white"/>
+            <stop offset="1" stop-opacity="0" stop-color="white"/>
+          </linearGradient>
+          <linearGradient id="sky-top" x2="0" y2="1">
+            <stop offset=".24" stop-color="white" stop-opacity="0"/>
+            <stop offset=".45" stop-color="white"/>
+          </linearGradient>
+          <linearGradient id="sea-haze" x2="0" y2="1">
+            <stop stop-color="currentColor" stop-opacity="0"/>
+            <stop offset=".84" stop-color="currentColor" stop-opacity=".95"/>
+            <stop offset="1" stop-color="currentColor"/>
+          </linearGradient>
+          <mask id="horizon" maskUnits="userSpaceOnUse" x="820" y="614" width="540" height="163">
+            <rect x="820" y="614" width="540" height="163" fill="url(#sky-edges)"/>
+          </mask>
+          <mask id="clouds" maskUnits="userSpaceOnUse" x="820" y="614" width="540" height="163">
+            <rect x="820" y="614" width="540" height="163" fill="url(#sky-top)"/>
+          </mask>
+          <clipPath id="near-side">
+            <!-- Telegraph pole, leaves and the seed head at the left edge sit in front of the track. -->
+            <path d="M1360.7 460H1376L1379 785H1360.7Z M7 805 Q31 747 67 746 L49 755 L25 781 L15 800Z"/>
+            <path clip-rule="evenodd" transform="scale(.41276 .41265) translate(3270 1480)" d="
+              M434 155L457 158Q449 181 439 192Q466 178 471 160L554 161L570 174V215L557 230L570 227V430H225
+              Q236 356 285 355L321 348Q310 334 306 328Q301 319 273 332L211 342L167 362
+              Q227 254 303 318L295 276L247 280Q296 242 333 286Q291 268 312 324L321 338
+              Q324 305 361 305Q431 243 477 291L511 297L502 277L512 297L519 298L547 287L568 294
+              L547 250L511 280L505 254L526 216Q471 242 446 258Q451 215 470 196Q415 204 404 227Z
+              M416 326L438 354L447 349L456 364L471 366L489 344Q477 335 505 307L478 300Z
+              M394 330L377 369L408 373L415 365L431 355L410 330Z"/>
+          </clipPath>
+          <clipPath id="bough">
+            <path d="M1466 615H1596V681L1466 688Z"/>
+          </clipPath>
+          <clipPath id="grass-west">
+            <path d="M0 817H166L189 923L252 907V822H510V988H0Z"/>
+          </clipPath>
+          <clipPath id="grass-east">
+            <path d="M580 820H838V988H580Z M908 815H1130V988H908Z M1191 833H1345V988H1191Z"/>
+          </clipPath>
+          <path id="gull" d="M-13 -4Q-6 -6 0 -1Q5 -8 13 -7Q6 -5 1 1L-1 1Q-6 -3 -13 -4Z"/>
+        </defs>
+        <g class="coast-motion">
+          <!-- Extend the sky down to the deck and join the existing railings. -->
+          <g mask="url(#horizon)">
+            <g mask="url(#clouds)">
+              <use href="#coast" transform="translate(-510 -126) scale(1.38 1.324)"/>
+              <rect x="820" y="679" width="540" height="98" fill="url(#sea-haze)"/>
+            </g>
+            <g class="railing" fill="none" stroke-width="1.5">
+              <path d="M820 762.2L1360 765.7M820 769.4L1360 771.6M820 776.4H1360"/>
+              <path d="M838 762v15m28-15v15m32-15v15m24-14v14m28-14v14m29-14v14m24-14v14m26-14v14m27-13v13m27-13v13m25-13v13m24-13v13m26-13v13m27-13v13m26-12v12m25-12v12m24-12v12m25-12v12m24-12v12m16-12v12m17-12v12"/>
+            </g>
+          </g>
+          <g class="bough"><use href="#coast" clip-path="url(#bough)"/></g>
+          <g class="train">
+            <use href="#coast" clip-path="url(#carriages)"/>
+          </g>
+          <g class="sky">
+            <g class="flock">
+              <g><ellipse rx="2.6" ry="1"/><use class="wings" href="#gull"/></g>
+              <g transform="translate(43 -18) scale(.72)"><ellipse rx="2.6" ry="1"/><use class="wings" href="#gull"/></g>
+              <g transform="translate(78 9) scale(.54)"><ellipse rx="2.6" ry="1"/><use class="wings" href="#gull"/></g>
+            </g>
+          </g>
+          <use href="#coast" clip-path="url(#near-side)"/>
+          <g class="grass-west"><use href="#coast" clip-path="url(#grass-west)"/></g>
+          <g class="grass-east"><use href="#coast" clip-path="url(#grass-east)"/></g>
+          <g class="glints" stroke-linecap="round" fill="none">
+            <path d="M88 831h7m3-1h2 M287 827h4m16 25h9 M379 841h3m4 0h8 M455 824h7 M586 836h4m5 0h11 M690 825h9 M755 839h6 M814 833h4 M938 819h6m4 1h3 M1020 835h8 M1113 822h4 M1238 818h8"/>
+            <path d="M137 824h5 M267 843h7 M343 854h10m4 0h2 M448 832h4 M487 825h3 M616 821h6 M684 844h12m5-1h4 M765 828h7 M917 835h4 M1008 826h5m4-1h9 M1102 818h7 M1200 824h4 M1294 810h5"/>
+            <path d="M69 819h5 M309 821h8 M365 830h6 M402 847h10 M483 857h4 M600 844h10 M651 830h4m3 0h6 M731 834h8 M785 822h7 M949 829h4 M988 817h9 M1063 821h5 M1217 816h9 M1264 824h4"/>
+            <path d="M111 838h3 M254 826h5 M332 833h8 M430 821h4m6 0h7 M470 843h9 M634 825h7 M672 837h6 M725 818h5 M816 841h6 M920 822h9 M1018 819h4 M1091 830h7 M1208 833h4 M1273 815h6"/>
+          </g>
         </g>
       </svg>
     </div>
