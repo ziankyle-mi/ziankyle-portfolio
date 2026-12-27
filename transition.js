@@ -3,10 +3,10 @@ import { settle } from './interactions.js'
 // Keep the portfolio's curtain local so navigation never waits for a CDN.
 const root = document.documentElement
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)')
-const ease = getComputedStyle(root).getPropertyValue('--ease').trim()
 let leaving = false
 
 function wipe(entering) {
+  const ease = getComputedStyle(root).getPropertyValue('--ease').trim() || 'cubic-bezier(.22, 1, .36, 1)'
   const curtain = document.createElement('div')
   curtain.className = 'zk-curtain'
   curtain.setAttribute('aria-hidden', 'true')

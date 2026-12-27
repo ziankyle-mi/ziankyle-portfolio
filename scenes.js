@@ -22,6 +22,14 @@ const TZ_COORDS = {
   'Africa/Johannesburg': [-26.2, 28.05], 'Africa/Lagos': [6.52, 3.38]
 }
 
+const SCENE_SRC = {
+  mist: 'images/mist.webp?v=3',
+  lastlight: 'images/lastlight.webp?v=3',
+  bluehour: 'images/bluehour.webp?v=3',
+  daylight: 'images/daylight.webp?v=3'
+}
+const SVG_NS = 'http://www.w3.org/2000/svg'
+
 function cityFromZone(tz) {
   if (!tz || !tz.includes('/')) return ''
   return tz.split('/').pop().replace(/_/g, ' ')
@@ -63,12 +71,44 @@ function solarScene(date, lat, lon) {
   return alt < 13 ? 'lastlight' : 'daylight'
 }
 
+function createSceneImage(scene, active) {
+  const img = document.createElementNS(SVG_NS, 'image')
+  img.setAttribute('class', active ? scene + ' is-active' : scene)
+  img.setAttribute('href', SCENE_SRC[scene])
+  img.setAttribute('width', '1585')
+  img.setAttribute('height', '992')
+  img.setAttribute('preserveAspectRatio', 'none')
+  return img
+}
+
 let visitor = defaultLocation()
-document.documentElement.dataset.scene = solarScene(new Date(), visitor.lat, visitor.lon)
+const initialScene = solarScene(new Date(), visitor.lat, visitor.lon)
+document.documentElement.dataset.scene = initialScene
+
+// Preload ONLY the initial active scene image immediately with high priority.
+if (document.head && SCENE_SRC[initialScene]) {
+  const preload = document.createElement('link')
+  preload.rel = 'preload'
+  preload.as = 'image'
+  preload.href = SCENE_SRC[initialScene]
+  preload.fetchPriority = 'high'
+  document.head.appendChild(preload)
+}
+
+let mountedScene = null
+window.__mountCoast = function mountInitialCoast() {
+  const coast = document.getElementById('coast')
+  if (!coast || coast.firstElementChild) return
+  coast.appendChild(createSceneImage(initialScene, true))
+  mountedScene = initialScene
+}
 
 document.addEventListener('DOMContentLoaded', () => {
   const root = document.documentElement
   const home = document.querySelector('#home')
+  const coast = document.getElementById('coast')
+  if (coast && !coast.firstElementChild) window.__mountCoast()
+
   // Freeze the crossing in place while the visitor is elsewhere.
   const landscape = home.querySelector('.landscape')
   let onScreen = true
@@ -82,6 +122,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('visibilitychange', syncMotion)
 
   const menu = home.querySelector('.lighting')
+  const pager = home.querySelector('.pager')
   const options = [...menu.querySelectorAll('input')]
   const scenes = options.slice(1).map(option => option.value)
   const count = home.querySelector('output')
@@ -89,6 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const clock = menu.querySelector('time')
   const favicon = document.querySelector('link[rel="icon"]')
   const themeColor = document.querySelector('meta[name="theme-color"]')
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
   // A favicon is a separate document, so it cannot inherit the header's ink.
   const icon = home.querySelector('.mark svg').cloneNode(true)
   icon.setAttribute('width', '64')
@@ -96,13 +138,127 @@ document.addEventListener('DOMContentLoaded', () => {
   let scheduled = root.dataset.scene
   let mode = 'auto'
 
+  const imageCache = new Map()
+  if (mountedScene) imageCache.set(mountedScene, { loaded: true, promise: Promise.resolve() })
+
+  function ensureSceneImage(scene, priority) {
+    if (imageCache.has(scene)) return imageCache.get(scene)
+    const entry = { loaded: false, promise: null }
+    const im = new Image()
+    im.decoding = 'async'
+    if (priority) im.fetchPriority = priority
+    im.src = SCENE_SRC[scene]
+    entry.promise = (im.decode ? im.decode() : new Promise((resolve, reject) => {
+      im.onload = resolve
+      im.onerror = reject
+    })).then(() => {
+      entry.loaded = true
+    }).catch(() => {
+      entry.loaded = true
+    })
+    imageCache.set(scene, entry)
+    return entry
+  }
+
+  let preloadedAll = false
+  function preloadRemainingScenes() {
+    if (preloadedAll) return
+    preloadedAll = true
+    const idx = scenes.indexOf(root.dataset.scene)
+    // Order adjacent scenes first and chain sequentially to avoid parallel decode contention.
+    const queue = [
+      scenes[(idx + 1) % scenes.length],
+      scenes[(idx - 1 + scenes.length) % scenes.length],
+      ...scenes
+    ].filter((name, i, arr) => name && name !== root.dataset.scene && arr.indexOf(name) === i)
+    let chain = Promise.resolve()
+    for (const name of queue) {
+      chain = chain.then(() => ensureSceneImage(name, 'low').promise)
+    }
+  }
+
+  // Warm the remaining 3 scenes lazily well after initial load, or on lighting/pager intent.
+  function scheduleIdlePreload() {
+    if (navigator.connection && navigator.connection.saveData) return
+    const run = () => {
+      if ('requestIdleCallback' in window) requestIdleCallback(preloadRemainingScenes, { timeout: 3000 })
+      else setTimeout(preloadRemainingScenes, 400)
+    }
+    const arm = () => setTimeout(run, 2500)
+    if (document.readyState === 'complete') arm()
+    else window.addEventListener('load', arm, { once: true })
+  }
+  scheduleIdlePreload()
+
+  for (const el of [menu, pager]) {
+    if (!el) continue
+    el.addEventListener('pointerenter', preloadRemainingScenes, { once: true, passive: true })
+    el.addEventListener('focusin', preloadRemainingScenes, { once: true })
+    el.addEventListener('touchstart', preloadRemainingScenes, { once: true, passive: true })
+  }
+
+  let switchToken = 0
+  let cleanupTimer = 0
+
+  function pruneCoast(keep) {
+    if (!coast) return
+    for (const child of [...coast.children]) {
+      if (child !== keep) child.remove()
+    }
+  }
+
+  function mountScene(scene) {
+    if (!coast || !SCENE_SRC[scene]) return
+    const token = ++switchToken
+    clearTimeout(cleanupTimer)
+    if (mountedScene === scene && coast.children.length === 1) return
+
+    const apply = () => {
+      if (token !== switchToken) return
+      mountedScene = scene
+
+      if (!coast.firstElementChild || reducedMotion.matches || document.hidden) {
+        coast.replaceChildren(createSceneImage(scene, true))
+        return
+      }
+
+      const existing = [...coast.children]
+      if (existing.length > 1) {
+        const top = existing[existing.length - 1]
+        for (const node of existing) {
+          if (node !== top) node.remove()
+        }
+        top.classList.add('is-active')
+      }
+
+      const next = createSceneImage(scene, false)
+      coast.appendChild(next)
+
+      requestAnimationFrame(() => {
+        if (token !== switchToken) return
+        requestAnimationFrame(() => {
+          if (token !== switchToken) return
+          next.classList.add('is-active')
+          cleanupTimer = setTimeout(() => {
+            if (token === switchToken) pruneCoast(next)
+          }, 280)
+        })
+      })
+    }
+
+    const cached = ensureSceneImage(scene, 'high')
+    if (cached.loaded) apply()
+    else cached.promise.then(apply)
+  }
+
   function show(choice) {
     mode = choice
     const scene = choice === 'auto' ? scheduled : choice
     const number = scenes.indexOf(scene) + 1
     root.dataset.scene = scene
+    mountScene(scene)
     if (themeColor) themeColor.content = scene === 'bluehour' ? '#0e1114' : '#f7f6f2'
-    const ink = getComputedStyle(home).color
+    const ink = scene === 'bluehour' ? '#faf7ef' : '#0c1012'
     if (icon.getAttribute('fill') !== ink) {
       icon.setAttribute('fill', ink)
       favicon.href = 'data:image/svg+xml,' + encodeURIComponent(icon.outerHTML)
@@ -199,11 +355,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const next = scenes[(current + direction + scenes.length) % scenes.length]
     show(next === scheduled ? 'auto' : next)
   }
-  home.querySelector('.pager button:first-of-type').onclick = () => step(-1)
-  home.querySelector('.pager button:last-of-type').onclick = () => step(1)
+  pager.querySelector('button:first-of-type').onclick = () => step(-1)
+  pager.querySelector('button:last-of-type').onclick = () => step(1)
   document.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
     if (menu.open || document.querySelector('dialog[open]') || home.getBoundingClientRect().bottom < innerHeight / 2) return
-    if (event.key === 'ArrowLeft') step(-1)
-    if (event.key === 'ArrowRight') step(1)
+    preloadRemainingScenes()
+    step(event.key === 'ArrowLeft' ? -1 : 1)
   })
 })

@@ -74,11 +74,13 @@ function createSea(gl) {
   const sunlight = gl.getUniformLocation(program, 'sunlight')
   gl.bindTexture(gl.TEXTURE_2D, gl.createTexture())
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
   const strip = document.createElement('canvas')
-  strip.width = canvas.width
-  strip.height = canvas.height
+  strip.width = 1585
+  strip.height = 100
   const ctx = strip.getContext('2d')
-  ctx.scale(strip.width / 1585, strip.height / 100)
   ctx.fill(waterline)
   ctx.globalCompositeOperation = 'destination-out'
   ctx.lineJoin = 'round'
@@ -90,6 +92,18 @@ function createSea(gl) {
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, strip)
 
   let frame, last = 0, clock = 0
+
+  function sizeTo(cssWidth, cssHeight) {
+    if (cssWidth <= 0 || cssHeight <= 0) return false
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
+    const width = Math.max(1, Math.min(2378, Math.round(cssWidth * dpr)))
+    const height = Math.max(1, Math.min(150, Math.round(cssHeight * dpr)))
+    if (canvas.width === width && canvas.height === height) return false
+    canvas.width = width
+    canvas.height = height
+    gl.viewport(0, 0, width, height)
+    return true
+  }
 
   function draw(now) {
     if (last) clock += Math.min(64, now - last) / 1000
@@ -107,6 +121,20 @@ function createSea(gl) {
     if (!active || landscape.hasAttribute('data-paused')) return
     gl.uniform4fv(sunlight, reflections[root.dataset.scene] || reflections.daylight)
     frame = requestAnimationFrame(draw)
+  }
+
+  const initial = canvas.getBoundingClientRect()
+  sizeTo(initial.width, initial.height)
+
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(entries => {
+      const box = entries[0]?.contentRect
+      if (!box) return
+      if (sizeTo(box.width, box.height) && !reduced.matches && !gl.isContextLost() && !landscape.hasAttribute('data-paused')) {
+        gl.uniform1f(time, clock)
+        gl.drawArrays(gl.TRIANGLES, 0, 3)
+      }
+    }).observe(canvas)
   }
 
   const observer = new MutationObserver(sync)
