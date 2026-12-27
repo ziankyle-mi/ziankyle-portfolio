@@ -76,7 +76,7 @@ function openDetail(app, trigger) {
     animate(sheet, { opacity: [0, 1] }, { duration: 0.2, ease: easeOut })
     animate(sheetBar, { opacity: [0, 1], y: [-12, 0] }, { duration: 0.28, ease: easeOut })
 
-    if (shot && fromRect && fromRect.width > 0) {
+    if (shot && trigger && fromRect?.width > 0) {
       const toRect = shot.getBoundingClientRect()
       const dx = (fromRect.left + fromRect.width / 2) - (toRect.left + toRect.width / 2)
       const dy = (fromRect.top + fromRect.height / 2) - (toRect.top + toRect.height / 2)

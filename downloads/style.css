@@ -151,6 +151,17 @@ html:has(dialog[open]){overflow:hidden}
 #sheet[open],#sheet[open]>.sheet-wrap{animation:none}
 .poster img,.poster .poster-phone{transition:transform 320ms var(--ease)}
 .poster:hover img,.poster:hover .poster-phone{transform:translateY(-4px) scale(1.015)}
+/* 08 Afterhours — the same window at two times of day */
+.poster-afterhours{background:#16141e;color:#fff1de}
+.poster-afterhours .poster-top{color:#cbbcc9}
+.poster-afterhours .poster-title{position:absolute;left:22px;top:15%;font-size:clamp(32px,3.2vw,48px)}
+.poster.poster-afterhours img{
+  position:absolute;bottom:0;left:0;width:100%;height:62%;object-fit:cover;object-position:79% center;
+  transform:none;transition:opacity 700ms var(--ease)
+}
+.poster-afterhours .day{opacity:0}
+.poster-afterhours:focus-visible .day{opacity:1}
+@media(hover:hover){.poster-afterhours:hover .day{opacity:1}}
 .sheet-wrap{width:100%;padding:0 0 80px}
 .sheet-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:clamp(14px,2.2vh,26px) var(--edge);background:var(--ground);border-bottom:1px solid var(--rule)}
 #sheet-close{min-height:44px;font-size:16px}
@@ -160,6 +171,8 @@ html:has(dialog[open]){overflow:hidden}
 #sheet-body .shot{width:100%;border-inline:0;border-top:0}
 #sheet-body .shot.wide img{width:100%;height:min(78dvh,780px);object-fit:cover}
 #sheet-body .shot.desktop{display:flex;justify-content:center;align-items:center;padding:clamp(24px,4vh,52px) var(--edge);height:min(74dvh,720px)}
+@media(min-width:641px){#sheet-body .shot.afterhours{height:min(57dvh,640px)}}
+.afterhours + .notes .links{margin:-.6em 0 1.5em}
 #sheet-body .shot.desktop img{width:auto;height:auto;max-width:min(1040px,86vw);max-height:100%;object-fit:contain;border-radius:12px;border:1px solid var(--rule);box-shadow:0 16px 40px #00000024}
 #sheet-body .shot.phones{aspect-ratio:auto;height:min(80dvh,780px);padding:clamp(18px,3vh,36px) var(--edge);gap:clamp(16px,2.4vw,32px)}
 #sheet-body .shot.phones.flowstate{height:min(68dvh,560px);align-items:center}

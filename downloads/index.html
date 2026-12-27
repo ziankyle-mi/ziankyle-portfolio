@@ -9,11 +9,11 @@
 <meta property="og:image" content="images/lowfreq.webp">
 <meta name="theme-color" content="#0b0b0c">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=26">
+<link rel="stylesheet" href="style.css?v=27">
 <link rel="stylesheet" href="../motion.css?v=1">
 <script>document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'paper':'void');if(sessionStorage.getItem('zk-curtain')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('zk-curtain');document.documentElement.classList.add('zk-entering')}</script>
 <script src="horizon.js?v=2" defer></script>
-<script type="module" src="app.js?v=13"></script>
+<script type="module" src="app.js?v=14"></script>
 <script type="module" src="../transition.js?v=3"></script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -53,10 +53,10 @@
       <h2 id="index-title">Projects</h2>
       <div class="controls">
         <div class="filter" role="group" aria-label="Filter by platform">
-          <button type="button" data-filter="all" aria-pressed="true">All <sup>07</sup></button>
+          <button type="button" data-filter="all" aria-pressed="true">All <sup>08</sup></button>
           <button type="button" data-filter="android" aria-pressed="false">Android <sup>04</sup></button>
           <button type="button" data-filter="desktop" aria-pressed="false">Desktop <sup>02</sup></button>
-          <button type="button" data-filter="web" aria-pressed="false">Web <sup>01</sup></button>
+          <button type="button" data-filter="web" aria-pressed="false">Web <sup>02</sup></button>
         </div>
         <div class="view-switch" role="group" aria-label="Layout view">
           <button type="button" data-view-btn="gallery" aria-pressed="true">Gallery</button>
@@ -417,6 +417,53 @@
                 <a class="get" href="files/flowstate-source.zip" download>Download ZIP<svg aria-hidden="true"><use href="#i-down"/></svg></a>
                 <a href="https://github.com/ziankyle-mi/flowstate" target="_blank" rel="noopener">GitHub<svg aria-hidden="true"><use href="#i-out"/></svg></a>
               </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="app" id="afterhours" data-platform="web">
+      <button class="poster poster-afterhours" type="button" aria-label="Details for Afterhours">
+        <span class="poster-top"><span>№ 08</span><span>Study timer</span></span>
+        <span class="poster-title">Afterhours</span>
+        <img src="images/afterhours-night.png" width="922" height="330" alt="" loading="lazy">
+        <img class="day" src="images/afterhours-day.png" width="922" height="330" alt="" loading="lazy">
+      </button>
+      <div class="row">
+        <span class="no">08</span>
+        <button class="name" type="button" aria-expanded="false" aria-controls="afterhours-panel">
+          <strong>Afterhours</strong>
+          <span>Pixel art study timer</span>
+        </button>
+        <span class="metas"><span class="meta platform">Web · ZIP</span>
+        <span class="meta version">1.0.0</span>
+        <span class="meta size">1.5 MB</span></span>
+        <a class="get" href="https://ziankyle-mi.github.io/afterhours-site/" target="_blank" rel="noopener">Visit<svg aria-hidden="true"><use href="#i-out"/></svg></a>
+      </div>
+      <div class="panel" id="afterhours-panel" inert>
+        <div class="panel-inner">
+          <figure class="shot desktop afterhours">
+            <img src="images/afterhours.png" width="1440" height="900" alt="Afterhours set to 25 minutes beside a rainy Tokyo window, a desk lamp and a sleeping cat" loading="lazy">
+          </figure>
+          <div class="notes">
+            <div class="story">
+              <p class="lead">Study by a rainy window, take the last train or grow a tiny garden.</p>
+              <p class="links">
+                <a class="get" href="https://ziankyle-mi.github.io/afterhours-site/" target="_blank" rel="noopener">Open Afterhours<svg aria-hidden="true"><use href="#i-out"/></svg></a>
+                <a href="files/afterhours-v1.0.0.zip" download>Download ZIP · 1.5 MB<svg aria-hidden="true"><use href="#i-down"/></svg></a>
+              </p>
+              <h3>How it works</h3>
+              <p class="why">Start a 25-minute session or tap the clock to set your own pace. In the garden, your first sprout appears after 15 minutes of focus. You can switch scenes anytime and the clock keeps running.</p>
+            </div>
+            <div class="details">
+              <h3>Features</h3>
+              <ul class="features">
+                <li>Three pixel art scenes that follow your local daylight</li>
+                <li>Optional rain, train and garden sounds</li>
+                <li>A notebook, settings and focus time saved in your browser</li>
+              </ul>
+              <p class="note-line">To use it offline, unzip the download and open Afterhours.html in your browser.</p>
             </div>
           </div>
         </div>
