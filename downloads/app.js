@@ -24,6 +24,7 @@ const sheet = document.getElementById('sheet')
 const sheetBar = sheet.querySelector('.sheet-bar')
 const sheetTitle = document.getElementById('sheet-title')
 const sheetBody = document.getElementById('sheet-body')
+const videoControls = document.getElementById('video-controls')
 const apps = [...document.querySelectorAll('.app')]
 
 function animateCards() {
@@ -56,16 +57,17 @@ function stopVideos(scope) {
   for (const video of scope.querySelectorAll('video')) {
     video.pause()
     video.muted = true
-    video.currentTime = 0
+    if (video.currentTime) video.currentTime = 0
   }
 }
 
 function wireVideos(scope) {
   for (const stage of scope.querySelectorAll('.video-stage')) {
     const video = stage.querySelector('video')
+    if (!video) continue
+    if (!stage.querySelector('[data-vid-play]')) stage.append(videoControls.content.cloneNode(true))
     const playBtn = stage.querySelector('[data-vid-play]')
     const muteBtn = stage.querySelector('[data-vid-mute]')
-    if (!video) continue
 
     const sync = () => {
       const paused = video.paused
@@ -83,12 +85,14 @@ function wireVideos(scope) {
 
     video.preload = 'metadata'
     video.muted = true
-    if (!stage.dataset.wired) {
-      stage.dataset.wired = '1'
-      video.addEventListener('play', sync)
-      video.addEventListener('pause', sync)
-      video.addEventListener('volumechange', sync)
+    video.onplay = () => {
+      if (video.paused) return
+      for (const other of document.querySelectorAll('.video-stage video')) {
+        if (other !== video && !other.paused) other.pause()
+      }
+      sync()
     }
+    video.onpause = video.onvolumechange = sync
 
     if (playBtn) {
       playBtn.onclick = e => {
@@ -247,7 +251,8 @@ document.querySelectorAll('[data-filter]').forEach(button => button.onclick = ()
   let shown = 0
   for (const app of apps) {
     app.hidden = filter !== 'all' && app.dataset.platform !== filter
-    if (!app.hidden) shown++
+    if (app.hidden) stopVideos(app)
+    else shown++
   }
   empty.hidden = shown > 0
   animateCards()

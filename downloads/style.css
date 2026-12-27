@@ -164,7 +164,6 @@ html:has(dialog[open]){overflow:hidden}
 #sheet-body .shot.phones{aspect-ratio:auto;height:min(80dvh,780px);padding:clamp(18px,3vh,36px) var(--edge);gap:clamp(16px,2.4vw,32px)}
 #sheet-body .shot.phones.flowstate{height:min(68dvh,560px);align-items:center}
 #sheet-body .shot.phones.flowstate img{height:100%;max-height:520px;box-shadow:0 14px 36px #00000028}
-#sheet-body .shot.phones.quad{height:min(70dvh,640px);overflow-x:auto;justify-content:safe center;gap:clamp(12px,1.8vw,22px)}
 #sheet-body .notes{max-width:none;padding:0 var(--edge);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px clamp(32px,5vw,96px);align-items:start}
 
 /* Expanding panel */
@@ -178,8 +177,8 @@ html:has(dialog[open]){overflow:hidden}
 .shot.desktop img{display:block;max-width:100%;max-height:min(70dvh,640px);width:auto;height:auto;object-fit:contain;border-radius:12px;border:1px solid var(--rule);box-shadow:0 14px 36px #0000001f}
 .shot.phones{display:flex;justify-content:center;gap:clamp(14px,3vw,36px);padding:clamp(18px,3vw,36px);height:min(74dvh,680px)}
 .shot.phones img{height:100%;width:auto;max-width:100%;object-fit:contain;border-radius:12px;border:1px solid var(--rule)}
-.shot.phones.still-media{align-items:center;gap:clamp(14px,2.2vw,28px)}
-.shot.phones.still-media img{height:94%}
+.shot.phones.showcase{align-items:center;gap:clamp(14px,2.2vw,28px)}
+.shot.phones.showcase img{min-width:0;height:auto;max-height:94%}
 .video-stage{position:relative;flex:none;height:100%;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#090a0a;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);box-shadow:0 16px 40px #00000038}
 .video-stage video{display:block;width:100%;height:100%;object-fit:cover}
 .vid-toggle{position:absolute;inset:0;z-index:1;display:grid;place-items:center;background:transparent;transition:background-color 160ms var(--ease)}
@@ -191,8 +190,9 @@ html:has(dialog[open]){overflow:hidden}
 .vid-mute .i-on,.vid-mute[aria-pressed="true"] .i-off{display:none}
 .vid-mute[aria-pressed="true"] .i-on{display:block}
 .vid-mute[aria-pressed="true"],.vid-mute:hover,.vid-mute:focus-visible{color:#eceae3}
+.video-stage.light .vid-mute{color:#161614b3}
+.video-stage.light .vid-mute:is(:hover,:focus-visible,[aria-pressed="true"]){color:#161614}
 .vid-mute:active{transform:scale(.92)}
-.shot.phones.lowfreq img{align-self:center;min-width:0;height:auto;max-height:100%}
 .notes{max-width:60ch}
 .notes p,.notes li{color:var(--muted);font-size:clamp(15px,1.08vw,18px);line-height:1.55;letter-spacing:-.01em}
 .notes .lead{color:var(--ink);font-size:clamp(22px,2vw,36px);line-height:1.22;letter-spacing:-.035em;margin-bottom:1.1em;text-wrap:balance}
@@ -251,6 +251,10 @@ footer a{display:flex;align-items:center;min-height:44px}
 @media(max-width:850px){
   #sheet-body .notes{grid-template-columns:1fr;gap:20px}
 }
+@media(min-width:641px){
+  .shot.phones.showcase{max-height:80vw}
+  .shot.phones.showcase:has(img:nth-of-type(4)){max-height:54vw}
+}
 @media(max-width:640px){
   :root{--edge:6vw}
   .view-switch{padding-left:0;border-left:0}
@@ -264,10 +268,15 @@ footer a{display:flex;align-items:center;min-height:44px}
   .get,.soon{justify-self:start;margin-top:6px}
   .panel-inner{padding-left:0}
   .shot.phones,#sheet-body .shot.phones{height:min(68dvh,520px);padding:16px}
-  .shot.phones.still-media,#sheet-body .shot.phones.still-media{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 14%;gap:16px;scrollbar-width:none}
-  .shot.phones.still-media::-webkit-scrollbar,#sheet-body .shot.phones.still-media::-webkit-scrollbar{display:none}
-  .shot.phones.still-media .video-stage{order:-1;scroll-snap-align:center}
-  .shot.phones.still-media img{scroll-snap-align:center}
+  .shot.phones.showcase,#sheet-body .shot.phones.showcase{
+    --rail-height:min(68dvh,520px,145vw);
+    height:var(--rail-height);justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none;
+    /* Center the first 9:16 video inside the padded rail. */
+    padding:16px max(16px,calc(50% - (var(--rail-height) - 34px) * 9 / 32))
+  }
+  .shot.phones.showcase::-webkit-scrollbar,#sheet-body .shot.phones.showcase::-webkit-scrollbar{display:none}
+  .shot.phones.showcase .video-stage{order:-1;scroll-snap-align:center}
+  .shot.phones.showcase img{flex:none;scroll-snap-align:center}
   #sheet-body .shot.wide img,#sheet-body .shot.desktop img{height:auto;max-height:60dvh}
   #sheet-body .shot.desktop{height:auto;padding:16px}
   .guide{grid-template-columns:1fr}
