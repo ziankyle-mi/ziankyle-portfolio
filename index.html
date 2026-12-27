@@ -14,11 +14,12 @@
 <meta name="twitter:description" content="Computer science student and AI-native developer at De La Salle Araneta University. Selected web applications, mobile apps, and software projects.">
 <meta name="twitter:image" content="images/bluehour.webp">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="style.css?v=21">
 <link rel="stylesheet" href="work.css?v=22">
 <link rel="stylesheet" href="motion.css?v=2">
 <script>if(sessionStorage.getItem('zk-curtain')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('zk-curtain');document.documentElement.classList.add('zk-entering')}</script>
 <script src="scenes.js?v=6"></script>
+<script type="module" src="coast.js?v=1"></script>
 <script type="module" src="work.js?v=15"></script>
 <script type="module" src="transition.js?v=2"></script>
 <main>
@@ -86,6 +87,18 @@
           <clipPath id="grass-east">
             <path d="M580 820H838V988H580Z M908 815H1130V988H908Z M1191 833H1345V988H1191Z"/>
           </clipPath>
+          <!-- Feather two strips of open water between the bridge piers and reeds. -->
+          <linearGradient id="wave-edge" x2="0" y2="1">
+            <stop stop-color="white" stop-opacity="0"/>
+            <stop offset=".46" stop-color="white"/>
+            <stop offset="1" stop-color="white" stop-opacity="0"/>
+          </linearGradient>
+          <mask id="far-water" maskUnits="userSpaceOnUse" x="0" y="806" width="1585" height="26">
+            <path fill="url(#wave-edge)" d="M123 817H168V830H118Z M252 813H508V831H252Z M579 811H839V831H579Z M907 811H1128V831H907Z M1196 807H1285L1259 831H1196Z"/>
+          </mask>
+          <mask id="near-water" maskUnits="userSpaceOnUse" x="0" y="826" width="1585" height="36">
+            <path fill="url(#wave-edge)" d="M258 829H505V859H311L284 839H258Z M582 828H652L620 857H582Z M679 829H838V856H762L743 843H686Z M909 830H952L928 858H910Z M1007 827H1128V840H1072L1020 846Z M1193 828H1252L1242 837H1193Z"/>
+          </mask>
           <path id="gull" d="M-13 -4Q-6 -6 0 -1Q5 -8 13 -7Q6 -5 1 1L-1 1Q-6 -3 -13 -4Z"/>
         </defs>
         <g class="coast-motion">
@@ -114,6 +127,8 @@
           <use href="#coast" clip-path="url(#near-side)"/>
           <g class="grass-west"><use href="#coast" clip-path="url(#grass-west)"/></g>
           <g class="grass-east"><use href="#coast" clip-path="url(#grass-east)"/></g>
+          <g mask="url(#far-water)"><use class="swell far" href="#coast"/></g>
+          <g mask="url(#near-water)"><use class="swell near" href="#coast"/></g>
           <g class="glints" stroke-linecap="round" fill="none">
             <path d="M88 831h7m3-1h2 M287 827h4m16 25h9 M379 841h3m4 0h8 M455 824h7 M586 836h4m5 0h11 M690 825h9 M755 839h6 M814 833h4 M938 819h6m4 1h3 M1020 835h8 M1113 822h4 M1238 818h8"/>
             <path d="M137 824h5 M267 843h7 M343 854h10m4 0h2 M448 832h4 M487 825h3 M616 821h6 M684 844h12m5-1h4 M765 828h7 M917 835h4 M1008 826h5m4-1h9 M1102 818h7 M1200 824h4 M1294 810h5"/>
@@ -155,6 +170,14 @@
     <div class="intro"><h1>Ziankyle</h1><p>Designer &amp; Full-stack Developer</p></div>
     <div class="controls">
       <a href="#work"><span class="arrow down"></span>Selected work</a>
+      <button id="coast-sound" type="button" hidden aria-label="Coastal sounds" aria-pressed="false" data-tip="Play coastal sounds">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 9h4l5-4v14l-5-4H3Z"/>
+          <path class="muted" d="m16 10 5 5m0-5-5 5"/>
+          <path class="audible" d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/>
+        </svg>
+      </button>
+      <span id="sound-status" class="sr-only" role="status"></span>
       <div class="pager">
         <output aria-live="polite" aria-atomic="true">03 / 04</output>
         <button aria-label="Previous scene" data-tip="Previous scene">

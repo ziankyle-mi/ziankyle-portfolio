@@ -68,6 +68,14 @@ button{background:none;cursor:pointer;border:none;padding:0;font:inherit}
     53%{transform:skewX(1.9deg)}
     78%{transform:skewX(-.8deg)}
   }
+  .swell{animation:swell 8s ease-in-out infinite;transform-origin:0 820px}
+  .swell.far{animation-duration:10.5s;animation-delay:-4s;opacity:.54}
+  .swell.near{animation-delay:-1s;opacity:.68}
+  @keyframes swell{
+    0%,100%{transform:translate(-3px,.7px) scaleY(.97)}
+    45%{transform:translate(4px,-1.1px) scaleY(1.09)}
+    68%{transform:translate(1px,.2px) scaleY(1.03)}
+  }
   .glints{stroke:var(--glint);stroke-width:1.6;opacity:var(--shine)}
   .glints path{animation:glimmer 3.8s ease-in-out infinite}
   .glints path:nth-child(2){animation-duration:4.3s;animation-delay:-1.2s}
@@ -142,6 +150,10 @@ h1{font-size:min(15.2vw,22svh);line-height:1;letter-spacing:-.065em;margin-left:
 .intro p{font-size:clamp(18px,min(1.85vw,3vh),38px);margin-top:2.3vh;letter-spacing:-.025em}
 .controls{position:absolute;bottom:5%;left:var(--edge);right:var(--edge);color:#fffef7}
 .controls a{gap:14px;min-height:44px}
+#coast-sound:not([hidden]){display:grid;place-items:center;flex:none;width:44px;height:44px;margin-left:auto;margin-right:clamp(2px,1.2vw,24px);border-radius:50%;transition:background-color .16s}
+#coast-sound:is(:hover,:focus-visible){background:#ffffff25}
+#coast-sound svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#coast-sound[aria-pressed="false"] .audible,#coast-sound[aria-pressed="true"] .muted{display:none}
 .pager{gap:10px}
 output{font:14px monospace;margin-right:14px;white-space:pre}
 .pager button{flex:none;border:1px solid #ffffffa0;transition:background-color .16s,color .16s,border-color .16s}
@@ -189,7 +201,7 @@ footer{padding:38px 0;border:0}
 [data-tip]:is([data-tip-align="start"],[data-tip-align="end"]):is(:hover,:focus-visible)::after{transform:translate(0,0)}
 .lighting[open] #theme::after{opacity:0!important}
 @media(hover:none){[data-tip]::after{display:none}}
-@media(max-width:340px){output{position:absolute;bottom:49px;right:0}}
+@media(max-width:380px){.controls output{position:absolute;bottom:49px;right:0}}
 .zk-curtain{position:fixed;inset:0;z-index:9999;background:var(--paper);pointer-events:none;transform:scaleY(0);will-change:transform}
 html.zk-entering body{opacity:0}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{transition:none!important}.lighting[open] fieldset{animation:none!important;transform:none!important}.zk-curtain{display:none!important}html.zk-entering body{opacity:1}}
