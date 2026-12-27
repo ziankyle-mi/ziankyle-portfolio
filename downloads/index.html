@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="../motion.css?v=1">
 <script>document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'paper':'void');if(sessionStorage.getItem('zk-curtain')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('zk-curtain');document.documentElement.classList.add('zk-entering')}</script>
 <script src="horizon.js?v=2" defer></script>
-<script type="module" src="app.js?v=12"></script>
+<script type="module" src="app.js?v=13"></script>
 <script type="module" src="../transition.js?v=3"></script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -450,16 +450,6 @@
     <a href="#title">Back to top</a>
   </div>
 </footer>
-
-<template id="video-controls">
-  <button class="vid-toggle" type="button" data-vid-play aria-label="Pause video" aria-pressed="false">
-    <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="8,5 19,12 8,19"/></svg>
-  </button>
-  <button class="vid-mute" type="button" data-vid-mute aria-label="Unmute video" aria-pressed="false">
-    <svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
-    <svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
-  </button>
-</template>
 
 <dialog id="sheet" aria-labelledby="sheet-title">
   <div class="sheet-wrap">

@@ -1,3 +1,4 @@
+import { stopVideos, wireVideos } from '../showcase.js?v=1'
 import { animate, stagger } from '../vendor/motion.mjs'
 
 const root = document.documentElement
@@ -24,7 +25,6 @@ const sheet = document.getElementById('sheet')
 const sheetBar = sheet.querySelector('.sheet-bar')
 const sheetTitle = document.getElementById('sheet-title')
 const sheetBody = document.getElementById('sheet-body')
-const videoControls = document.getElementById('video-controls')
 const apps = [...document.querySelectorAll('.app')]
 
 function animateCards() {
@@ -52,73 +52,6 @@ document.querySelectorAll('[data-view-btn]').forEach(button => button.onclick = 
 
 let activeOrigin = null
 let closing = false
-
-function stopVideos(scope) {
-  for (const video of scope.querySelectorAll('video')) {
-    video.pause()
-    video.muted = true
-    if (video.currentTime) video.currentTime = 0
-  }
-}
-
-function wireVideos(scope) {
-  for (const stage of scope.querySelectorAll('.video-stage')) {
-    const video = stage.querySelector('video')
-    if (!video) continue
-    if (!stage.querySelector('[data-vid-play]')) stage.append(videoControls.content.cloneNode(true))
-    const playBtn = stage.querySelector('[data-vid-play]')
-    const muteBtn = stage.querySelector('[data-vid-mute]')
-
-    const sync = () => {
-      const paused = video.paused
-      stage.classList.toggle('is-paused', paused)
-      if (playBtn) {
-        playBtn.setAttribute('aria-pressed', String(paused))
-        playBtn.setAttribute('aria-label', paused ? 'Play video' : 'Pause video')
-      }
-      if (muteBtn) {
-        const unmuted = !video.muted
-        muteBtn.setAttribute('aria-pressed', String(unmuted))
-        muteBtn.setAttribute('aria-label', unmuted ? 'Mute video' : 'Unmute video')
-      }
-    }
-
-    video.preload = 'metadata'
-    video.muted = true
-    video.onplay = () => {
-      if (video.paused) return
-      for (const other of document.querySelectorAll('.video-stage video')) {
-        if (other !== video && !other.paused) other.pause()
-      }
-      sync()
-    }
-    video.onpause = video.onvolumechange = sync
-
-    if (playBtn) {
-      playBtn.onclick = e => {
-        e.stopPropagation()
-        if (video.paused) video.play().catch(() => {})
-        else video.pause()
-      }
-    }
-    if (muteBtn) {
-      muteBtn.onclick = e => {
-        e.stopPropagation()
-        video.muted = !video.muted
-        if (!video.muted && video.paused) video.play().catch(() => {})
-        sync()
-      }
-    }
-
-    if (reduceMotion.matches) {
-      sync()
-    } else {
-      const p = video.play()
-      if (p && p.catch) p.catch(sync)
-      sync()
-    }
-  }
-}
 
 function openDetail(app, trigger) {
   if (indexSection.dataset.view === 'gallery') {
