@@ -27,16 +27,16 @@ function passTrain() {
   const rect = stage.getBoundingClientRect()
   const centre = (landscape.clientWidth / 2 - rect.left) * 1585 / rect.width
   const elapsed = animation ? animation.effect.getComputedTiming().progress * 50 : 0
-  const delay = (1810 - centre) / 50 - buffers.crossing.duration / 2 - elapsed
+  const delay = (1810 - centre) / 50 - buffers.ibaraki.duration / 2 - elapsed
   crossing?.stop()
-  if (delay > -buffers.crossing.duration) {
-    crossing = play(buffers.crossing, Math.max(0, delay), Math.max(0, -delay))
+  if (delay > -buffers.ibaraki.duration) {
+    crossing = play(buffers.ibaraki, Math.max(0, delay), Math.max(0, -delay))
   }
 }
 
-function ring(delay) {
-  const chime = play(buffers.furin, delay)
-  chime.onended = () => ring(22 + Math.random() * 17)
+function birdsong(delay) {
+  const call = play(buffers.uguisu, delay)
+  call.onended = () => birdsong(36 + Math.random() * 22)
 }
 
 function sync() {
@@ -50,7 +50,7 @@ function sync() {
       listening = true
       passTrain()
     }
-    master.gain.setTargetAtTime(1, context.currentTime, .32)
+    master.gain.setTargetAtTime(1, context.currentTime, .52)
   } else {
     master.gain.setTargetAtTime(0, context.currentTime, .055)
     const suspend = () => {
@@ -70,15 +70,15 @@ async function loadCoast() {
   master.gain.value = 0
   master.connect(context.destination)
   const awake = context.resume()
-  const tracks = ['shore', 'crossing', 'furin'].map(async name => {
+  const tracks = ['kanagawa', 'ibaraki', 'uguisu'].map(async name => {
     const response = await fetch(`media/coast/${name}.mp3`)
     if (!response.ok) throw new Error(name)
     return [name, await context.decodeAudioData(await response.arrayBuffer())]
   })
   const [, decoded] = await Promise.all([awake, Promise.all(tracks)])
   buffers = Object.fromEntries(decoded)
-  play(buffers.shore, 0, 0, true)
-  ring(12)
+  play(buffers.kanagawa, 0, 0, true)
+  birdsong(1.7)
   sync()
 }
 
