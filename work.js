@@ -69,7 +69,6 @@ function wireVideos(root) {
         const unmuted = !video.muted
         muteBtn.setAttribute('aria-pressed', String(unmuted))
         muteBtn.setAttribute('aria-label', unmuted ? 'Mute video' : 'Unmute video')
-        muteBtn.textContent = unmuted ? 'Sound on' : 'Sound'
       }
     }
 
