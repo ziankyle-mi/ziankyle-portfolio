@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#0b0b0c">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="preload" href="../fonts/inter-medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=30">
+<link rel="stylesheet" href="style.css?v=31">
 <link rel="stylesheet" href="../motion.css?v=1">
 <script>document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'paper':'void');if(sessionStorage.getItem('zk-curtain')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('zk-curtain');document.documentElement.classList.add('zk-entering')}</script>
 <script src="horizon.js?v=3" defer></script>
@@ -54,10 +54,10 @@
       <h2 id="index-title">Projects</h2>
       <div class="controls">
         <div class="filter" role="group" aria-label="Filter by platform">
-          <button type="button" data-filter="all" aria-pressed="true">All <sup>09</sup></button>
+          <button type="button" data-filter="all" aria-pressed="true">All <sup>10</sup></button>
           <button type="button" data-filter="android" aria-pressed="false">Android <sup>05</sup></button>
           <button type="button" data-filter="desktop" aria-pressed="false">Desktop <sup>02</sup></button>
-          <button type="button" data-filter="web" aria-pressed="false">Web <sup>02</sup></button>
+          <button type="button" data-filter="web" aria-pressed="false">Web <sup>03</sup></button>
         </div>
         <div class="view-switch" role="group" aria-label="Layout view">
           <button type="button" data-view-btn="gallery" aria-pressed="true">Gallery</button>
@@ -512,6 +512,52 @@
                 <a class="get" href="https://github.com/ziankyle-mi/cartman/releases/download/v1.1.0/cartman-v1.1.0.apk" download>Download<svg aria-hidden="true"><use href="#i-down"/></svg></a>
                 <a href="https://github.com/ziankyle-mi/cartman/releases/latest" target="_blank" rel="noopener">Releases<svg aria-hidden="true"><use href="#i-out"/></svg></a>
                 <a href="https://github.com/ziankyle-mi/cartman" target="_blank" rel="noopener">GitHub<svg aria-hidden="true"><use href="#i-out"/></svg></a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="app" id="find-my-taste" data-platform="web">
+      <button class="poster poster-fmt" type="button" aria-label="Details for Find My Taste">
+        <span class="poster-top"><span>№ 10</span><span>Wallpapers</span></span>
+        <span class="poster-title">Find My<br>Taste</span>
+        <img class="poster-window" src="images/find-my-taste.webp" width="1440" height="900" alt="" loading="lazy" decoding="async">
+      </button>
+      <div class="row">
+        <span class="no">10</span>
+        <button class="name" type="button" aria-expanded="false" aria-controls="find-my-taste-panel">
+          <strong>Find My Taste</strong>
+          <span>Personal wallpaper gallery</span>
+        </button>
+        <span class="metas"><span class="meta platform">Web</span>
+        <span class="meta version">Live</span>
+        <span class="meta size none">—</span></span>
+        <a class="get" href="https://find-my-taste.pages.dev/" target="_blank" rel="noopener">Visit<svg aria-hidden="true"><use href="#i-out"/></svg></a>
+      </div>
+      <div class="panel" id="find-my-taste-panel" inert>
+        <div class="panel-inner">
+          <figure class="shot desktop">
+            <img src="images/find-my-taste.webp" width="1440" height="900" alt="Find My Taste wallpaper gallery showing Last Light in desktop format with thumbnail strip and download control" loading="lazy" decoding="async">
+          </figure>
+          <div class="notes">
+            <div class="story">
+              <p class="lead">Wallpapers I made and collected for my own screens.</p>
+              <h3>Why I built it</h3>
+              <p class="why">Most wallpaper sites are full of ads, tiny previews, and random crops that fall apart on a phone. I wanted one quiet place to keep the wallpapers I made and gathered for myself, ready to browse and grab in the right size whenever I switch setups.</p>
+            </div>
+            <div class="details">
+              <h3>Features</h3>
+              <ul class="features">
+                <li>25 wallpapers available in both desktop and phone formats</li>
+                <li>Dedicated portrait crops for tall phone screens instead of lazy center trims</li>
+                <li>Browse with keyboard arrows, swipe gestures, thumbnail strip, or the full index</li>
+                <li>Direct one-click downloads matching the format on screen</li>
+              </ul>
+              <p class="note-line">Opens straight in your browser. Nothing to download or install.</p>
+              <p class="links">
+                <a class="get" href="https://find-my-taste.pages.dev/" target="_blank" rel="noopener">Visit<svg aria-hidden="true"><use href="#i-out"/></svg></a>
               </p>
             </div>
           </div>
