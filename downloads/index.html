@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="../motion.css?v=1">
 <script>document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'paper':'void');if(sessionStorage.getItem('zk-curtain')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('zk-curtain');document.documentElement.classList.add('zk-entering')}</script>
 <script src="horizon.js?v=3" defer></script>
-<script type="module" src="app.js?v=15"></script>
+<script type="module" src="app.js?v=16"></script>
 <script type="module" src="../transition.js?v=3"></script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -183,14 +183,51 @@
       </div>
     </article>
 
+    <article class="app" id="aftertaste" data-platform="web">
+      <button class="poster poster-fmt" type="button" aria-label="Details for Aftertaste">
+        <span class="poster-top"><span>№ 03</span><span>Wallpapers</span></span>
+        <span class="poster-title">Aftertaste</span>
+        <img class="poster-window" src="images/find-my-taste.webp" width="1440" height="900" alt="" loading="lazy" decoding="async">
+      </button>
+      <div class="row">
+        <span class="no">03</span>
+        <button class="name" type="button" aria-expanded="false" aria-controls="aftertaste-panel">
+          <strong>Aftertaste</strong>
+          <span>Wallpaper library</span>
+        </button>
+        <span class="metas"><span class="meta platform">Web</span>
+        <span class="meta version">Live</span>
+        <span class="meta size none">—</span></span>
+        <a class="get" href="https://find-my-taste.pages.dev/" target="_blank" rel="noopener">Visit<svg aria-hidden="true"><use href="#i-out"/></svg></a>
+      </div>
+      <div class="panel" id="aftertaste-panel" inert>
+        <div class="panel-inner">
+          <figure class="shot desktop">
+            <img src="images/find-my-taste.webp" width="1440" height="900" alt="Last Light in desktop format with a strip of wallpaper previews" loading="lazy" decoding="async">
+          </figure>
+          <div class="notes">
+            <div class="story">
+              <p class="lead">A wallpaper library for desktop and phone.</p>
+            </div>
+            <div class="details">
+              <p>Browse the collection, switch between desktop and phone previews, and download the version you like.</p>
+              <p class="links">
+                <a class="get" href="https://find-my-taste.pages.dev/" target="_blank" rel="noopener">Open Aftertaste<svg aria-hidden="true"><use href="#i-out"/></svg></a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
     <article class="app" id="lowstream" data-platform="android">
       <button class="poster poster-lowstream" type="button" aria-label="Details for lowstream">
-        <span class="poster-top"><span>№ 03</span><span>Video player</span></span>
+        <span class="poster-top"><span>№ 04</span><span>Video player</span></span>
         <span class="poster-title">lowstream<i class="poster-dot" aria-hidden="true"></i></span>
         <img class="poster-phone" src="images/lowstream-feed-dark.webp" width="720" height="1600" alt="" loading="lazy" decoding="async">
       </button>
       <div class="row">
-        <span class="no">03</span>
+        <span class="no">04</span>
         <button class="name" type="button" aria-expanded="false" aria-controls="lowstream-panel">
           <strong>lowstream</strong>
           <span>Ad-free video player</span>
@@ -237,12 +274,12 @@
 
     <article class="app" id="tryingtoreadagain" data-platform="desktop">
       <button class="poster poster-reader" type="button" aria-label="Details for tryingtoreadagain">
-        <span class="poster-top"><span>№ 04</span><span>Book reader</span></span>
+        <span class="poster-top"><span>№ 05</span><span>Book reader</span></span>
         <span class="poster-title">tryingto<br>readagain</span>
         <img class="poster-window" src="images/library.webp" width="1500" height="945" alt="" loading="lazy" decoding="async">
       </button>
       <div class="row">
-        <span class="no">04</span>
+        <span class="no">05</span>
         <button class="name" type="button" aria-expanded="false" aria-controls="reader-panel">
           <strong>tryingtoreadagain</strong>
           <span>Offline book reader</span>
@@ -285,12 +322,12 @@
 
     <article class="app" id="hackaph" data-platform="web">
       <button class="poster poster-hackaph" type="button" aria-label="Details for HackaPH">
-        <span class="poster-top"><span>№ 05</span><span>Hackathon index</span></span>
+        <span class="poster-top"><span>№ 06</span><span>Hackathon index</span></span>
         <span class="poster-title">HackaPH</span>
         <img class="poster-window" src="images/hackaph.webp?v=2" width="1440" height="900" alt="" loading="lazy" decoding="async">
       </button>
       <div class="row">
-        <span class="no">05</span>
+        <span class="no">06</span>
         <button class="name" type="button" aria-expanded="false" aria-controls="hackaph-panel">
           <strong>HackaPH</strong>
           <span>PH &amp; global hackathon index</span>
@@ -332,12 +369,12 @@
 
     <article class="app" id="lowindex" data-platform="android">
       <button class="poster poster-lowindex" type="button" aria-label="Details for lowindex">
-        <span class="poster-top"><span>№ 06</span><span>Encyclopedia</span></span>
+        <span class="poster-top"><span>№ 07</span><span>Encyclopedia</span></span>
         <span class="poster-title">lowindex</span>
         <img class="poster-phone" src="images/lowindex-phone.webp" width="390" height="862" alt="" loading="lazy" decoding="async">
       </button>
       <div class="row">
-        <span class="no">06</span>
+        <span class="no">07</span>
         <button class="name" type="button" aria-expanded="false" aria-controls="lowindex-panel">
           <strong>lowindex</strong>
           <span>Offline encyclopedia</span>
@@ -378,12 +415,12 @@
 
     <article class="app" id="flowstate" data-platform="desktop">
       <button class="poster poster-flowstate" type="button" aria-label="Details for FlowState">
-        <span class="poster-top"><span>№ 07</span><span>Focus timer</span></span>
+        <span class="poster-top"><span>№ 08</span><span>Focus timer</span></span>
         <span class="poster-title">FlowState</span>
         <img class="poster-phone" src="images/flowstate.webp" width="760" height="1040" alt="" loading="lazy" decoding="async">
       </button>
       <div class="row">
-        <span class="no">07</span>
+        <span class="no">08</span>
         <button class="name" type="button" aria-expanded="false" aria-controls="flowstate-panel">
           <strong>FlowState</strong>
           <span>Pomodoro &amp; task desktop app</span>
@@ -426,13 +463,13 @@
 
     <article class="app" id="afterhours" data-platform="web">
       <button class="poster poster-afterhours" type="button" aria-label="Details for Afterhours">
-        <span class="poster-top"><span>№ 08</span><span>Study timer</span></span>
+        <span class="poster-top"><span>№ 09</span><span>Study timer</span></span>
         <span class="poster-title">Afterhours</span>
         <img src="images/afterhours-night.webp" width="922" height="330" alt="" loading="lazy" decoding="async">
         <img class="day" src="images/afterhours-day.webp" width="922" height="330" alt="" loading="lazy" decoding="async">
       </button>
       <div class="row">
-        <span class="no">08</span>
+        <span class="no">09</span>
         <button class="name" type="button" aria-expanded="false" aria-controls="afterhours-panel">
           <strong>Afterhours</strong>
           <span>Pixel art study timer</span>
@@ -473,12 +510,12 @@
 
     <article class="app" id="cartman" data-platform="android">
       <button class="poster poster-cartman" type="button" aria-label="Details for Cartman">
-        <span class="poster-top"><span>№ 09</span><span>Price scanner</span></span>
+        <span class="poster-top"><span>№ 10</span><span>Price scanner</span></span>
         <span class="poster-title">Cartman<i class="poster-dot poster-dot-cartman" aria-hidden="true"></i></span>
         <img class="poster-icon" src="images/cartman-icon.webp" width="512" height="512" alt="" loading="lazy" decoding="async">
       </button>
       <div class="row">
-        <span class="no">09</span>
+        <span class="no">10</span>
         <button class="name" type="button" aria-expanded="false" aria-controls="cartman-panel">
           <strong>Cartman</strong>
           <span>Offline price scanner</span>
@@ -512,52 +549,6 @@
                 <a class="get" href="https://github.com/ziankyle-mi/cartman/releases/download/v1.1.0/cartman-v1.1.0.apk" download>Download<svg aria-hidden="true"><use href="#i-down"/></svg></a>
                 <a href="https://github.com/ziankyle-mi/cartman/releases/latest" target="_blank" rel="noopener">Releases<svg aria-hidden="true"><use href="#i-out"/></svg></a>
                 <a href="https://github.com/ziankyle-mi/cartman" target="_blank" rel="noopener">GitHub<svg aria-hidden="true"><use href="#i-out"/></svg></a>
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <article class="app" id="find-my-taste" data-platform="web">
-      <button class="poster poster-fmt" type="button" aria-label="Details for Find My Taste">
-        <span class="poster-top"><span>№ 10</span><span>Wallpapers</span></span>
-        <span class="poster-title">Find My<br>Taste</span>
-        <img class="poster-window" src="images/find-my-taste.webp" width="1440" height="900" alt="" loading="lazy" decoding="async">
-      </button>
-      <div class="row">
-        <span class="no">10</span>
-        <button class="name" type="button" aria-expanded="false" aria-controls="find-my-taste-panel">
-          <strong>Find My Taste</strong>
-          <span>Personal wallpaper gallery</span>
-        </button>
-        <span class="metas"><span class="meta platform">Web</span>
-        <span class="meta version">Live</span>
-        <span class="meta size none">—</span></span>
-        <a class="get" href="https://find-my-taste.pages.dev/" target="_blank" rel="noopener">Visit<svg aria-hidden="true"><use href="#i-out"/></svg></a>
-      </div>
-      <div class="panel" id="find-my-taste-panel" inert>
-        <div class="panel-inner">
-          <figure class="shot desktop">
-            <img src="images/find-my-taste.webp" width="1440" height="900" alt="Find My Taste wallpaper gallery showing Last Light in desktop format with thumbnail strip and download control" loading="lazy" decoding="async">
-          </figure>
-          <div class="notes">
-            <div class="story">
-              <p class="lead">Wallpapers I made and collected for my own screens.</p>
-              <h3>Why I built it</h3>
-              <p class="why">Most wallpaper sites are full of ads, tiny previews, and random crops that fall apart on a phone. I wanted one quiet place to keep the wallpapers I made and gathered for myself, ready to browse and grab in the right size whenever I switch setups.</p>
-            </div>
-            <div class="details">
-              <h3>Features</h3>
-              <ul class="features">
-                <li>25 wallpapers available in both desktop and phone formats</li>
-                <li>Dedicated portrait crops for tall phone screens instead of lazy center trims</li>
-                <li>Browse with keyboard arrows, swipe gestures, thumbnail strip, or the full index</li>
-                <li>Direct one-click downloads matching the format on screen</li>
-              </ul>
-              <p class="note-line">Opens straight in your browser. Nothing to download or install.</p>
-              <p class="links">
-                <a class="get" href="https://find-my-taste.pages.dev/" target="_blank" rel="noopener">Visit<svg aria-hidden="true"><use href="#i-out"/></svg></a>
               </p>
             </div>
           </div>

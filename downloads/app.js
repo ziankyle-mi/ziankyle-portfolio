@@ -209,7 +209,8 @@ sheet.addEventListener('cancel', event => {
 sheet.onclick = e => { if (e.target === sheet) closeSheet() }
 
 function openFromHash() {
-  const app = document.getElementById(location.hash.slice(1))
+  const id = location.hash.slice(1)
+  const app = document.getElementById(id === 'find-my-taste' ? 'aftertaste' : id)
   if (app && app.classList.contains('app')) openDetail(app)
 }
 openFromHash()
