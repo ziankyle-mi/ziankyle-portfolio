@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#0b0b0c">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="preload" href="../fonts/inter-medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=31">
+<link rel="stylesheet" href="style.css?v=32">
 <link rel="stylesheet" href="../motion.css?v=1">
 <script>document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'paper':'void');if(sessionStorage.getItem('zk-curtain')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('zk-curtain');document.documentElement.classList.add('zk-entering')}</script>
 <script src="horizon.js?v=3" defer></script>
@@ -54,8 +54,8 @@
       <h2 id="index-title">Projects</h2>
       <div class="controls">
         <div class="filter" role="group" aria-label="Filter by platform">
-          <button type="button" data-filter="all" aria-pressed="true">All <sup>10</sup></button>
-          <button type="button" data-filter="android" aria-pressed="false">Android <sup>05</sup></button>
+          <button type="button" data-filter="all" aria-pressed="true">All <sup>11</sup></button>
+          <button type="button" data-filter="android" aria-pressed="false">Android <sup>06</sup></button>
           <button type="button" data-filter="desktop" aria-pressed="false">Desktop <sup>02</sup></button>
           <button type="button" data-filter="web" aria-pressed="false">Web <sup>03</sup></button>
         </div>
@@ -548,6 +548,56 @@
                 <a class="get" href="https://github.com/ziankyle-mi/cartman/releases/download/v1.1.0/cartman-v1.1.0.apk" download>Download<svg aria-hidden="true"><use href="#i-down"/></svg></a>
                 <a href="https://github.com/ziankyle-mi/cartman/releases/latest" target="_blank" rel="noopener">Releases<svg aria-hidden="true"><use href="#i-out"/></svg></a>
                 <a href="https://github.com/ziankyle-mi/cartman" target="_blank" rel="noopener">GitHub<svg aria-hidden="true"><use href="#i-out"/></svg></a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="app" id="scribble" data-platform="android">
+      <button class="poster poster-lowindex" type="button" aria-label="Details for Scribble">
+        <span class="poster-top"><span>№ 11</span><span>Notebook</span></span>
+        <span class="poster-title">Scribble</span>
+        <img class="poster-phone" src="images/scribble-phone.png" width="1080" height="2400" alt="" loading="lazy" decoding="async">
+      </button>
+      <div class="row">
+        <span class="no">11</span>
+        <button class="name" type="button" aria-expanded="false" aria-controls="scribble-panel">
+          <strong>Scribble</strong>
+          <span>Offline Android notebook</span>
+        </button>
+        <span class="metas"><span class="meta platform">Android</span>
+        <span class="meta version">1.0.0</span>
+        <span class="meta size">1.8 MB</span></span>
+        <a class="get" href="files/scribble-v1.0.0.apk" download>Download<svg aria-hidden="true"><use href="#i-down"/></svg></a>
+      </div>
+      <div class="panel" id="scribble-panel" inert>
+        <div class="panel-inner">
+          <figure class="shot scribble">
+            <div class="video-stage light">
+              <video src="../media/scribble-showcase.mp4" data-poster="../media/scribble-poster.png" width="1920" height="1080" playsinline muted loop preload="none" aria-label="Scribble notebook showcase video"></video>
+            </div>
+            <img src="images/scribble-tablet.png" width="2560" height="1600" alt="Scribble tablet notebook with handwritten notes, highlighted words and hand-drawn arrows" loading="lazy" decoding="async">
+          </figure>
+          <div class="notes">
+            <div class="story">
+              <p class="lead">A notebook for notes that look like your notes.</p>
+              <h3>Why I built it</h3>
+              <p class="why">I like writing my notes with little arrows, highlights and random doodles. Typing everything out never felt quite the same. I wanted a notebook that lets me write freely, type in handwriting when I'm in a rush, and keep my notes a little messy. Everything stays on my device.</p>
+            </div>
+            <div class="details">
+              <h3>Features</h3>
+              <ul class="features">
+                <li>Write by hand or type in three different handwriting styles</li>
+                <li>Highlight, fill shapes and move parts of your notes with the lasso</li>
+                <li>Import PDFs and images, then study with split view on tablets</li>
+                <li>Export notes as PDF or PNG and back up notebooks offline</li>
+              </ul>
+              <p class="note-line">For Android 8.0 and above. Signed for sideloading, not Play Store distribution.</p>
+              <p class="links">
+                <a class="get" href="files/scribble-v1.0.0.apk" download>Download<svg aria-hidden="true"><use href="#i-down"/></svg></a>
+                <a href="https://github.com/ziankyle-mi/scribble" target="_blank" rel="noopener">GitHub<svg aria-hidden="true"><use href="#i-out"/></svg></a>
               </p>
             </div>
           </div>
