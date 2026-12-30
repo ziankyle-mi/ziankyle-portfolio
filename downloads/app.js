@@ -1,4 +1,4 @@
-import { stopVideos, wireVideos } from '../showcase.js?v=1'
+import { stopVideos, wireVideos } from '../showcase.js?v=2'
 
 const root = document.documentElement
 const themeButton = document.getElementById('theme')

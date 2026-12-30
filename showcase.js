@@ -60,7 +60,7 @@ export function wireVideos(scope) {
         sync()
       }
     }
-    if (!reduceMotion.matches) video.play().catch(sync)
+    if (!reduceMotion.matches && !stage.hasAttribute('data-manual')) video.play().catch(sync)
     sync()
   }
 }

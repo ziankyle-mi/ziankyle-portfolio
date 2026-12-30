@@ -205,6 +205,25 @@ html:has(dialog[open]){overflow:hidden}
 .shot.phones.showcase img{min-width:0;height:auto;max-height:94%}
 .video-stage{position:relative;flex:none;height:100%;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#090a0a;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);box-shadow:0 16px 40px #00000038}
 .video-stage video{display:block;width:100%;height:100%;object-fit:cover}
+/* still. — two film editions and phone captures, each at its native aspect. */
+.shot.still-films{display:grid;grid-template-columns:minmax(0,1.7778fr) minmax(0,.5625fr) minmax(0,.45fr) minmax(0,.45fr);align-items:start;gap:clamp(10px,1.4vw,24px);padding:clamp(18px,3vw,36px)}
+.still-film{min-width:0;display:grid;gap:10px}
+.still-caption{font:400 12px var(--mono);display:flex;justify-content:space-between;gap:8px;color:var(--muted);white-space:nowrap}
+.still-caption span{font-variant-numeric:tabular-nums;opacity:.75}
+.shot.still-films .video-stage{width:100%;height:auto}
+.shot.still-films .still-featured .video-stage{aspect-ratio:16/9}
+.shot.still-films .still-original .video-stage{aspect-ratio:9/16}
+.shot.still-films .video-stage video{object-fit:contain}
+.still-screen img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--rule)}
+@media(max-width:1100px){
+  .shot.still-films{grid-template-columns:minmax(0,.5625fr) minmax(0,.45fr) minmax(0,.45fr)}
+  .still-featured{grid-column:1/-1}
+}
+@media(max-width:640px){
+  .shot.still-films{grid-template-columns:repeat(2,minmax(0,1fr));padding:16px}
+  .still-original{grid-column:1/-1;width:min(100%,260px);justify-self:center}
+  .still-screen{width:min(100%,160px);justify-self:center}
+}
 /* Scribble — landscape film and tablet capture, without portrait cropping. */
 .shot.scribble{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:clamp(14px,2.2vw,32px);padding:clamp(18px,3vw,36px)}
 .shot.scribble .video-stage{width:100%;height:auto;aspect-ratio:16/9}
