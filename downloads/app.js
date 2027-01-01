@@ -22,6 +22,8 @@ function hydrateVideos(scope) {
   for (const video of scope.querySelectorAll('video[data-poster]')) {
     if (!video.poster) video.poster = video.dataset.poster
   }
+  const demo = scope.querySelector('.slop-demo')
+  if (demo) demo.muted = false
   wireVideos(scope)
 }
 

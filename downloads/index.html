@@ -10,11 +10,11 @@
 <meta name="theme-color" content="#0b0b0c">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="preload" href="../fonts/inter-medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=34">
+<link rel="stylesheet" href="style.css?v=35">
 <link rel="stylesheet" href="../motion.css?v=1">
 <script>document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'paper':'void');if(sessionStorage.getItem('zk-curtain')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('zk-curtain');document.documentElement.classList.add('zk-entering')}</script>
 <script src="horizon.js?v=4" defer></script>
-<script type="module" src="app.js?v=17"></script>
+<script type="module" src="app.js?v=18"></script>
 <script type="module" src="../transition.js?v=3"></script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -677,6 +677,9 @@
       </div>
       <div class="panel" id="slop-on-it-panel" inert>
         <div class="panel-inner">
+          <video class="slop-demo" src="../media/slop-on-it.mp4" poster="../media/slop-on-it-poster.webp"
+            width="1280" height="720" controls playsinline preload="none"
+            aria-label="slop on it. A 34-second walkthrough with captions"></video>
           <figure class="shot slop-shots" tabindex="0" aria-label="slop on it screenshots">
             <img src="images/slop-on-it-preview.webp" width="1440" height="900" alt="A photo card between the Slop and Legit choices" loading="lazy" decoding="async">
             <img src="images/slop-on-it-text.webp" width="1440" height="900" alt="A short story excerpt with three confidence levels below the card" loading="lazy" decoding="async">

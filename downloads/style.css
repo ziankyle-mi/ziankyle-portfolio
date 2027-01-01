@@ -355,3 +355,9 @@ html.zk-entering body{opacity:0}
   }
   .slop-shots img{scroll-snap-align:start}
 }
+
+.slop-demo{
+  display:block;width:min(100%,960px,125dvh);height:auto;aspect-ratio:16/9;
+  justify-self:center;background:#0b0b0c;border-radius:12px
+}
+#sheet-body .slop-demo{width:min(calc(100% - 2 * var(--edge)),960px,125dvh);margin-top:clamp(16px,3vw,36px)}
