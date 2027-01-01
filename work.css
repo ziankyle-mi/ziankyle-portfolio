@@ -58,8 +58,8 @@
 #work :is(button,a):is(:hover,:focus-visible) .arrow,.email:hover .arrow {transform:translate(3px,-3px) rotate(-45deg)}
 .more {margin-top:clamp(60px,8vw,150px)}
 .more :is(a,button) {display:grid;grid-template-columns:1fr 1fr auto;align-items:center;padding:1.5em 0;border-top:1px solid color-mix(in srgb,currentColor 24%,transparent);transition:border-color 180ms var(--ease),opacity 140ms var(--ease)}
-.more :is(a,button)>span:first-child {margin:0;font-size:clamp(24px,2.25vw,54px);letter-spacing:-.045em;transition:transform 220ms var(--ease)}
-.more :is(a,button)>span:nth-child(2) {color:var(--muted);font-size:clamp(16px,1.3vw,26px);padding-left:2vw;transition:color 180ms var(--ease)}
+.more :is(a,button)>span:first-child {margin:0;font-size:clamp(20px,2.25vw,54px);text-transform:lowercase;text-wrap:balance;letter-spacing:-.045em;transition:transform 220ms var(--ease)}
+.more :is(a,button)>span:nth-child(2) {padding-right:1em;color:var(--muted);font-size:clamp(16px,1.3vw,26px);padding-left:2vw;transition:color 180ms var(--ease)}
 .more :is(a,button):is(:hover,:focus-visible) {border-top-color:color-mix(in srgb,currentColor 62%,transparent)}
 .more :is(a,button):is(:hover,:focus-visible)>span:first-child {transform:translateX(6px)}
 .more :is(a,button):is(:hover,:focus-visible)>span:nth-child(2) {color:var(--ink)}
