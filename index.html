@@ -16,7 +16,7 @@
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" sizes="any">
 <link rel="preload" href="fonts/inter-medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=25">
-<link rel="stylesheet" href="work.css?v=27">
+<link rel="stylesheet" href="work.css?v=28">
 <link rel="stylesheet" href="motion.css?v=2">
 <script>if(sessionStorage.getItem('zk-curtain')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('zk-curtain');document.documentElement.classList.add('zk-entering')}</script>
 <script src="scenes.js?v=7"></script>
@@ -333,16 +333,19 @@
         </div>
       </article>
       <article>
-        <button class="project" aria-haspopup="dialog" aria-label="Read the ALIW case study">
-          <span class="caption">ALIW</span><span class="medium">University library portal</span><span class="arrow"></span>
+        <button class="project" aria-haspopup="dialog" aria-label="Read the Araneta Library Information System case study">
+          <span class="caption">Araneta Library Information System</span><span class="medium">University library portal</span><span class="arrow"></span>
         </button>
         <div hidden>
-          <span class="cover">
-            <img src="images/aliw.webp" alt="ALIW library management portal emblem for De La Salle Araneta University" width="1600" height="1000" loading="lazy" decoding="async">
+          <span class="cover library-screens">
+            <img src="images/araneta-welcome.webp" alt="Araneta Library Information System welcome screen" width="1439" height="899" loading="lazy" decoding="async">
+            <img src="images/araneta-sign-in.webp" alt="Library sign-in form with username and password fields" width="1438" height="899" loading="lazy" decoding="async">
+            <img src="images/araneta-dashboard.webp" alt="Student dashboard with the library catalog, borrowings, fines and account settings" width="1423" height="897" loading="lazy" decoding="async">
+            <img src="images/araneta-inventory.webp" alt="Staff inventory search and book record editor" width="1439" height="899" loading="lazy" decoding="async">
           </span>
           <p class="role">Campus project · DLSAU</p>
           <p class="lead">Borrowing a campus library book shouldn’t mean filling out paper slips at the counter.</p>
-          <p>ALIW is a full-stack web portal built for De La Salle Araneta University’s library. Students search 500+ books with cached cover art, add up to five titles to a borrow cart, and generate an encrypted QR pass to check out at the counter while tracking due dates and ₱5/day overdue balances.</p>
+          <p>We built the Araneta Library Information System for De La Salle Araneta University’s library. Students search 500+ books with cached cover art, add up to five titles to a borrow cart, and generate an encrypted QR pass to check out at the counter while tracking due dates and ₱5/day overdue balances.</p>
           <p>On the staff side, librarians scan QR passes to approve loans in under a second, manage catalog inventory and user accounts, verify fine payments, and export live borrowing analytics and statements to PDF.</p>
           <p class="stack">Next.js · TypeScript · Prisma · SQLite · Tailwind CSS</p>
           <a href="https://github.com/ziankyle-mi/alis-web">GitHub</a>
