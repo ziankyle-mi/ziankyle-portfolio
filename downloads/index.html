@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#0b0b0c">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="preload" href="../fonts/inter-medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=33">
+<link rel="stylesheet" href="style.css?v=34">
 <link rel="stylesheet" href="../motion.css?v=1">
 <script>document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'paper':'void');if(sessionStorage.getItem('zk-curtain')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('zk-curtain');document.documentElement.classList.add('zk-entering')}</script>
 <script src="horizon.js?v=4" defer></script>
@@ -639,15 +639,16 @@
             <div class="story">
               <p class="lead">Wake up the barangay in 10 seconds.</p>
               <h3>Why I built it</h3>
-              <p class="why">I saw the challenge post way too late. I made Paputok in 30 minutes and I’m still hoping I win.</p>
+              <p class="why">I saw the challenge post way too late, so I made Paputok in 30 minutes. I wanted to see how much noise I could fit into ten seconds. You pick a paputok, take it out to the street, and try to hit the bonus stars while the whole screen shakes. I named one of them Goodbye 2027. Still hoping I win.</p>
             </div>
             <div class="details">
               <h3>Features</h3>
               <ul class="features">
-                <li>Pick one of five paputok</li>
-                <li>Tap Hagis! or hit Space to throw</li>
-                <li>Download your score and try to beat it</li>
+                <li>Choose from five paputok, each with its own fuse and blast</li>
+                <li>Tap Hagis! or press Space to throw. Drag to aim.</li>
+                <li>Hit bonus stars in a row to build a streak</li>
               </ul>
+              <p class="note-line">You get ten seconds per round. Once the timer runs out, you can save your score as an image or try again.</p>
               <p class="links">
                 <a class="get" href="../paputok/">Play Paputok<svg aria-hidden="true"><use href="#i-out"/></svg></a>
               </p>
@@ -676,22 +677,25 @@
       </div>
       <div class="panel" id="slop-on-it-panel" inert>
         <div class="panel-inner">
-          <figure class="shot desktop">
+          <figure class="shot slop-shots" tabindex="0" aria-label="slop on it screenshots">
             <img src="images/slop-on-it-preview.webp" width="1440" height="900" alt="A photo card between the Slop and Legit choices" loading="lazy" decoding="async">
+            <img src="images/slop-on-it-text.webp" width="1440" height="900" alt="A short story excerpt with three confidence levels below the card" loading="lazy" decoding="async">
+            <img src="images/slop-on-it-results.webp" width="1440" height="900" alt="A score of 5 out of 10 and a contact sheet showing each guess" loading="lazy" decoding="async">
           </figure>
           <div class="notes">
             <div class="story">
               <p class="lead">AI or human? Take a guess.</p>
               <h3>Why I built it</h3>
-              <p class="why">I wanted to see how often I’d get it wrong. So I made a game out of it.</p>
+              <p class="why">I can usually tell when a photo looks AI-generated. Or at least I think I can. I made slop on it to see how often I’d call something fake and then find out a real person made it. The part I like most is going back through the answers and seeing which ones I was 100% sure about.</p>
             </div>
             <div class="details">
               <h3>Features</h3>
               <ul class="features">
-                <li>Play 10 rounds with photos, audio, or text</li>
-                <li>Swipe left for Slop or right for Legit</li>
-                <li>Save your results as a card</li>
+                <li>Play 10 rounds with photos, audio, or text. You can mix all three.</li>
+                <li>Swipe left for Slop if you think it’s AI, right for Legit if you think it’s human</li>
+                <li>Rate how sure you are before each guess</li>
               </ul>
+              <p class="note-line">You get the answers at the end. Open any card to check its source, then save your score as an image.</p>
               <p class="links">
                 <a class="get" href="../slop-on-it/">Play slop on it<svg aria-hidden="true"><use href="#i-out"/></svg></a>
               </p>
