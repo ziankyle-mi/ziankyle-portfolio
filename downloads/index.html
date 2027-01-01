@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#0b0b0c">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="preload" href="../fonts/inter-medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=35">
+<link rel="stylesheet" href="style.css?v=36">
 <link rel="stylesheet" href="../motion.css?v=1">
 <script>document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'paper':'void');if(sessionStorage.getItem('zk-curtain')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('zk-curtain');document.documentElement.classList.add('zk-entering')}</script>
 <script src="horizon.js?v=4" defer></script>
@@ -191,7 +191,7 @@
       <button class="poster poster-fmt" type="button" aria-label="Details for find my taste">
         <span class="poster-top"><span>№ 03</span><span>Wallpapers</span></span>
         <span class="poster-title">find my taste</span>
-        <img class="poster-window" src="images/aftertaste-card.webp" width="1440" height="900" alt="" loading="lazy" decoding="async">
+        <img class="poster-window" src="images/find-my-taste-card.webp" width="800" height="500" alt="" loading="lazy" decoding="async">
       </button>
       <div class="row">
         <span class="no">03</span>
@@ -206,8 +206,10 @@
       </div>
       <div class="panel" id="aftertaste-panel" inert>
         <div class="panel-inner">
-          <figure class="shot desktop">
-            <img src="images/aftertaste-preview.webp" width="1780" height="1004" alt="find my taste wallpaper library showing Last Light on desktop and Kingfisher cropped for phone" loading="lazy" decoding="async">
+          <figure class="shot web-shots" tabindex="0" aria-label="find my taste screenshots">
+            <img src="images/find-my-taste-desktop.webp" width="1440" height="900" alt="Kingfisher in the desktop wallpaper preview" loading="lazy" decoding="async">
+            <img src="images/find-my-taste-phone.webp" width="1440" height="900" alt="Kingfisher framed for a phone screen" loading="lazy" decoding="async">
+            <img src="images/find-my-taste-gallery.webp" width="1440" height="900" alt="All works gallery with Landing, Last Light, Spin Cycle, Kingfisher, Bivouac and Persimmon" loading="lazy" decoding="async">
           </figure>
           <div class="notes">
             <div class="story">
@@ -680,7 +682,7 @@
           <video class="slop-demo" src="../media/slop-on-it.mp4" poster="../media/slop-on-it-poster.webp"
             width="1280" height="720" controls playsinline preload="none"
             aria-label="slop on it. A 34-second walkthrough with captions"></video>
-          <figure class="shot slop-shots" tabindex="0" aria-label="slop on it screenshots">
+          <figure class="shot web-shots" tabindex="0" aria-label="slop on it screenshots">
             <img src="images/slop-on-it-preview.webp" width="1440" height="900" alt="A photo card between the Slop and Legit choices" loading="lazy" decoding="async">
             <img src="images/slop-on-it-text.webp" width="1440" height="900" alt="A short story excerpt with three confidence levels below the card" loading="lazy" decoding="async">
             <img src="images/slop-on-it-results.webp" width="1440" height="900" alt="A score of 5 out of 10 and a contact sheet showing each guess" loading="lazy" decoding="async">

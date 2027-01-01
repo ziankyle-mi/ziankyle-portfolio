@@ -343,17 +343,17 @@ html.zk-entering body{opacity:0}
   .poster,.get,.name{touch-action:manipulation}
 }
 
-.shot.slop-shots{
+.shot.web-shots{
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
   gap:clamp(12px,1.6vw,24px);padding:clamp(16px,3vw,36px)
 }
-.slop-shots img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--rule)}
+.web-shots img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--rule)}
 @media(max-width:850px){
-  .shot.slop-shots{
+  .shot.web-shots{
     grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:88%;
     overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;padding:16px
   }
-  .slop-shots img{scroll-snap-align:start}
+  .web-shots img{scroll-snap-align:start}
 }
 
 .slop-demo{
