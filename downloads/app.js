@@ -1,8 +1,9 @@
-import { stopVideos, wireVideos } from '../showcase.js?v=2'
+import { stopVideos, wireVideos } from '../showcase.js?v=4'
 
 const root = document.documentElement
 const themeButton = document.getElementById('theme')
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)')
+const touch = matchMedia('(pointer: coarse)')
 const spring = { type: 'spring', visualDuration: 0.42, bounce: 0.06 }
 const easeOut = [0.22, 1, 0.36, 1]
 
@@ -47,7 +48,7 @@ const apps = [...document.querySelectorAll('.app')]
 // Defer loading 135 KB vendor/motion.mjs until first interaction with project controls.
 const interactiveSelector = '.poster, .name, [data-view-btn], [data-filter]'
 function warmMotion(event) {
-  if (reduceMotion.matches || !event.target.closest(interactiveSelector)) return
+  if (touch.matches || reduceMotion.matches || !event.target.closest(interactiveSelector)) return
   loadMotion()
   indexSection.removeEventListener('pointerover', warmMotion)
   indexSection.removeEventListener('focusin', warmMotion)
@@ -60,6 +61,15 @@ indexSection.addEventListener('click', warmMotion, { capture: true })
 async function animateCards() {
   if (reduceMotion.matches) return
   const visible = apps.filter(a => !a.hidden)
+  if (touch.matches) {
+    for (const card of visible) {
+      const rect = card.getBoundingClientRect()
+      if (rect.bottom > 0 && rect.top < innerHeight) {
+        card.animate([{ opacity: 0.6 }, { opacity: 1 }], { duration: 150 })
+      }
+    }
+    return
+  }
   if (!visible.length) return
   const { animate, stagger } = motionMod || await loadMotion()
   animate(visible, { opacity: [0, 1], y: [18, 0] }, { duration: 0.32, delay: stagger(0.035), ease: easeOut })
@@ -92,7 +102,7 @@ async function openDetail(app, trigger) {
     activeOrigin = poster
     const seq = ++openSeq
 
-    const motion = reduceMotion.matches ? null : (motionMod || await loadMotion())
+    const motion = touch.matches || reduceMotion.matches ? null : (motionMod || await loadMotion())
     if (seq !== openSeq) return
 
     stopVideos(sheetBody)
@@ -104,6 +114,11 @@ async function openDetail(app, trigger) {
     sheet.scrollTop = 0
     hydrateVideos(sheetBody)
 
+    if (touch.matches && !reduceMotion.matches) {
+      sheet.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], {
+        duration: 180, easing: 'ease-out'
+      })
+    }
     if (!motion) return
     const { animate, stagger } = motion
 
@@ -144,8 +159,13 @@ async function openDetail(app, trigger) {
 async function closeSheet() {
   if (!sheet.open || closing) return
   stopVideos(sheetBody)
-  if (reduceMotion.matches) {
+  if (touch.matches || reduceMotion.matches) {
+    closing = true
+    if (!reduceMotion.matches) {
+      await sheet.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 110 }).finished
+    }
     sheet.close()
+    closing = false
     return
   }
   closing = true
@@ -186,7 +206,7 @@ async function toggle(app, open = !app.classList.contains('open')) {
   app.querySelector('.panel').inert = !open
   if (open) {
     hydrateVideos(app.querySelector('.panel'))
-    if (!reduceMotion.matches) {
+    if (!touch.matches && !reduceMotion.matches) {
       const { animate } = motionMod || await loadMotion()
       if (!app.classList.contains('open')) return
       const inner = app.querySelector('.panel-inner')

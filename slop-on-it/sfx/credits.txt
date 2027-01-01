@@ -1,0 +1,28 @@
+slop on it. — Audio Credits
+
+All external recordings used under CC0 1.0 Universal (Public Domain).
+https://creativecommons.org/publicdomain/zero/1.0/
+
+shuffle-1.wav, shuffle-2.wav, shuffle-3.wav
+“Casino Audio (1.1) — card-slide-1, card-slide-4, card-slide-7” by Kenney Vleugels (Kenney.nl)
+https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+License: CC0 1.0 Universal
+Edits: Decoded to 44.1 kHz mono 16-bit PCM, DC offset removed, trimmed to 2 ms pre-transient onset, 2 ms fade-in / 10 ms fade-out, peak normalized to -4.5 dBFS.
+
+stamp-1.wav, stamp-2.wav, stamp-3.wav
+“Casino Audio (1.1) — card-place-1, card-place-2, card-place-3” by Kenney Vleugels (Kenney.nl)
+https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+License: CC0 1.0 Universal
+Edits: Decoded to 44.1 kHz mono 16-bit PCM, DC offset removed, trimmed to 2 ms pre-transient onset, 2 ms fade-in / 10 ms fade-out, peak normalized to -3.5 dBFS.
+
+tap.wav
+“Casino Audio (1.1) — chip-lay-1” by Kenney Vleugels (Kenney.nl)
+https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+License: CC0 1.0 Universal
+Edits: Decoded to 44.1 kHz mono 16-bit PCM, DC offset removed, trimmed to 2 ms pre-transient onset, 2 ms fade-in / 10 ms fade-out, peak normalized to -6.5 dBFS.
+
+flip-1.wav, flip-2.wav
+“10 Book Page Flips — book_flip.1, book_flip.4” by StarNinjas
+https://opengameart.org/content/10-book-page-flips
+License: CC0 1.0 Universal
+Edits: Decoded to 44.1 kHz mono 16-bit PCM, DC offset removed, trimmed to 2 ms pre-transient onset, 2 ms fade-in / 10 ms fade-out, peak normalized to -5.5 dBFS.

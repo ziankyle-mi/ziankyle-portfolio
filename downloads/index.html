@@ -10,11 +10,11 @@
 <meta name="theme-color" content="#0b0b0c">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="preload" href="../fonts/inter-medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=32">
+<link rel="stylesheet" href="style.css?v=33">
 <link rel="stylesheet" href="../motion.css?v=1">
 <script>document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'paper':'void');if(sessionStorage.getItem('zk-curtain')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.removeItem('zk-curtain');document.documentElement.classList.add('zk-entering')}</script>
-<script src="horizon.js?v=3" defer></script>
-<script type="module" src="app.js?v=16"></script>
+<script src="horizon.js?v=4" defer></script>
+<script type="module" src="app.js?v=17"></script>
 <script type="module" src="../transition.js?v=3"></script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -54,10 +54,10 @@
       <h2 id="index-title">Projects</h2>
       <div class="controls">
         <div class="filter" role="group" aria-label="Filter by platform">
-          <button type="button" data-filter="all" aria-pressed="true">All <sup>11</sup></button>
+          <button type="button" data-filter="all" aria-pressed="true">All <sup>13</sup></button>
           <button type="button" data-filter="android" aria-pressed="false">Android <sup>06</sup></button>
           <button type="button" data-filter="desktop" aria-pressed="false">Desktop <sup>02</sup></button>
-          <button type="button" data-filter="web" aria-pressed="false">Web <sup>03</sup></button>
+          <button type="button" data-filter="web" aria-pressed="false">Web <sup>05</sup></button>
         </div>
         <div class="view-switch" role="group" aria-label="Layout view">
           <button type="button" data-view-btn="gallery" aria-pressed="true">Gallery</button>
@@ -115,7 +115,6 @@
               <p class="links">
                 <a class="get" href="files/lowfreq-1.4.0.apk" download>Download<svg aria-hidden="true"><use href="#i-down"/></svg></a>
                 <a href="https://lowfreq-mi.pages.dev/">Website<svg aria-hidden="true"><use href="#i-out"/></svg></a>
-                <a href="https://github.com/ziankyle-mi/lowfreq">GitHub<svg aria-hidden="true"><use href="#i-out"/></svg></a>
               </p>
             </div>
           </div>
@@ -247,9 +246,9 @@
           <span>Ad-free video player</span>
         </button>
         <span class="metas"><span class="meta platform">Android</span>
-        <span class="meta version">Source</span>
-        <span class="meta size none">—</span></span>
-        <a class="get" href="https://github.com/ziankyle-mi/lowstream" target="_blank" rel="noopener">GitHub<svg aria-hidden="true"><use href="#i-out"/></svg></a>
+        <span class="meta version">v0.2.0</span>
+        <span class="meta size">21.4 MB</span></span>
+        <a class="get" href="https://github.com/ziankyle-mi/lowstream/releases/download/v0.2.0/lowstream-v0.2.0-debug.apk" download>Download<svg aria-hidden="true"><use href="#i-down"/></svg></a>
       </div>
       <div class="panel" id="lowstream-panel" inert>
         <div class="panel-inner">
@@ -276,9 +275,9 @@
                 <li>Keeps playing in the background or in a small floating window</li>
                 <li>Plays the original audio instead of auto-dubbed tracks</li>
               </ul>
-              <p class="note-line">Source available on GitHub; build with Gradle or watch releases.</p>
+              <p class="note-line">Android APK · v0.2.0 debug build.</p>
               <p class="links">
-                <a href="https://github.com/ziankyle-mi/lowstream" target="_blank" rel="noopener">GitHub<svg aria-hidden="true"><use href="#i-out"/></svg></a>
+                <a class="get" href="https://github.com/ziankyle-mi/lowstream/releases/download/v0.2.0/lowstream-v0.2.0-debug.apk" download>Download<svg aria-hidden="true"><use href="#i-down"/></svg></a>
               </p>
             </div>
           </div>
@@ -326,7 +325,6 @@
               <p class="note-line">Requires macOS 13 or later, or Windows 10 or 11.</p>
               <p class="links">
                 <a class="get" href="https://tryingtoreadagain.pages.dev/" target="_blank" rel="noopener">Download<svg aria-hidden="true"><use href="#i-out"/></svg></a>
-                <a href="https://github.com/ziankyle-mi/tryingtoreadagain">GitHub<svg aria-hidden="true"><use href="#i-out"/></svg></a>
               </p>
             </div>
           </div>
@@ -367,13 +365,12 @@
               <ul class="features">
                 <li>Switch between Philippines and International competitions in one toggle</li>
                 <li>Highlights closing-soon deadlines ahead of upcoming events</li>
-                <li>Automated Python scrapers refresh listings daily via GitHub Actions</li>
+                <li>Listings refresh daily</li>
                 <li>No account, no ads, runs straight in the browser</li>
               </ul>
               <p class="note-line">Opens straight in your browser. Nothing to download or install.</p>
               <p class="links">
                 <a class="get" href="https://hackaph.pages.dev/" target="_blank" rel="noopener">Visit<svg aria-hidden="true"><use href="#i-out"/></svg></a>
-                <a href="https://github.com/ziankyle-mi/HackaPH" target="_blank" rel="noopener">GitHub<svg aria-hidden="true"><use href="#i-out"/></svg></a>
               </p>
             </div>
           </div>
@@ -419,7 +416,6 @@
               </ul>
               <p class="links">
                 <a class="get" href="files/lowindex-v1.0.0.apk" download>Download<svg aria-hidden="true"><use href="#i-down"/></svg></a>
-                <a href="https://github.com/ziankyle-mi/lowindex" target="_blank" rel="noopener">GitHub<svg aria-hidden="true"><use href="#i-out"/></svg></a>
               </p>
             </div>
           </div>
@@ -454,7 +450,7 @@
             <div class="story">
               <p class="lead">My first project: a quiet focus timer and task list.</p>
               <h3>Why I built it</h3>
-              <p class="why">FlowState was the first app I ever put on GitHub. I wanted a plain desktop timer paired with a short task list so I could study without opening five browser tabs. It is an older build now, so I keep the full codebase here as a zip archive.</p>
+              <p class="why">FlowState was the first app I shared online. I wanted a plain desktop timer paired with a short task list so I could study without opening five browser tabs. It is an older build now, so I keep the full codebase here as a zip archive.</p>
             </div>
             <div class="details">
               <h3>Features</h3>
@@ -467,7 +463,6 @@
               <p class="note-line">Archived source zip from my first project.</p>
               <p class="links">
                 <a class="get" href="files/flowstate-source.zip" download>Download ZIP<svg aria-hidden="true"><use href="#i-down"/></svg></a>
-                <a href="https://github.com/ziankyle-mi/flowstate" target="_blank" rel="noopener">GitHub<svg aria-hidden="true"><use href="#i-out"/></svg></a>
               </p>
             </div>
           </div>
@@ -558,11 +553,10 @@
                 <li>One-handed controls with a quantity stepper and quick undo toast</li>
                 <li>Optional budget cap, manual keypad fallback, and local trip history</li>
               </ul>
-              <p class="note-line">Hosted on GitHub Releases. Tap Download to get the latest Android APK.</p>
+              <p class="note-line">Tap Download to get the Android APK.</p>
               <p class="links">
                 <a class="get" href="https://github.com/ziankyle-mi/cartman/releases/download/v1.1.0/cartman-v1.1.0.apk" download>Download<svg aria-hidden="true"><use href="#i-down"/></svg></a>
                 <a href="https://github.com/ziankyle-mi/cartman/releases/latest" target="_blank" rel="noopener">Releases<svg aria-hidden="true"><use href="#i-out"/></svg></a>
-                <a href="https://github.com/ziankyle-mi/cartman" target="_blank" rel="noopener">GitHub<svg aria-hidden="true"><use href="#i-out"/></svg></a>
               </p>
             </div>
           </div>
@@ -612,7 +606,94 @@
               <p class="note-line">For Android 8.0 and above. Signed for sideloading, not Play Store distribution.</p>
               <p class="links">
                 <a class="get" href="files/scribble-v1.0.0.apk" download>Download<svg aria-hidden="true"><use href="#i-down"/></svg></a>
-                <a href="https://github.com/ziankyle-mi/scribble" target="_blank" rel="noopener">GitHub<svg aria-hidden="true"><use href="#i-out"/></svg></a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="app" id="paputok" data-platform="web">
+      <button class="poster poster-fmt" type="button" aria-label="Details for HOY! PAPUTOK!">
+        <span class="poster-top"><span>№ 12</span><span>Web game</span></span>
+        <span class="poster-title">HOY! PAPUTOK!</span>
+        <img class="poster-window" src="images/paputok-card.webp" width="640" height="400" alt="" loading="lazy" decoding="async">
+      </button>
+      <div class="row">
+        <span class="no">12</span>
+        <button class="name" type="button" aria-expanded="false" aria-controls="paputok-panel">
+          <strong>HOY! PAPUTOK!</strong>
+          <span>Firecracker game</span>
+        </button>
+        <span class="metas"><span class="meta platform">Web</span>
+        <span class="meta version">Live</span>
+        <span class="meta size none">—</span></span>
+        <a class="get" href="../paputok/">Visit<svg aria-hidden="true"><use href="#i-out"/></svg></a>
+      </div>
+      <div class="panel" id="paputok-panel" inert>
+        <div class="panel-inner">
+          <figure class="shot desktop">
+            <img src="images/paputok-preview.webp" width="1440" height="900" alt="Paputok’s firecracker selection screen" loading="lazy" decoding="async">
+          </figure>
+          <div class="notes">
+            <div class="story">
+              <p class="lead">Wake up the barangay in 10 seconds.</p>
+              <h3>Why I built it</h3>
+              <p class="why">I saw the challenge post way too late. I made Paputok in 30 minutes and I’m still hoping I win.</p>
+            </div>
+            <div class="details">
+              <h3>Features</h3>
+              <ul class="features">
+                <li>Pick one of five paputok</li>
+                <li>Tap Hagis! or hit Space to throw</li>
+                <li>Download your score and try to beat it</li>
+              </ul>
+              <p class="links">
+                <a class="get" href="../paputok/">Play Paputok<svg aria-hidden="true"><use href="#i-out"/></svg></a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="app" id="slop-on-it" data-platform="web">
+      <button class="poster poster-fmt" type="button" aria-label="Details for slop on it.">
+        <span class="poster-top"><span>№ 13</span><span>Web game</span></span>
+        <span class="poster-title">slop on it.</span>
+        <img class="poster-window" src="images/slop-on-it-card.webp" width="640" height="400" alt="" loading="lazy" decoding="async">
+      </button>
+      <div class="row">
+        <span class="no">13</span>
+        <button class="name" type="button" aria-expanded="false" aria-controls="slop-on-it-panel">
+          <strong>slop on it.</strong>
+          <span>AI guessing game</span>
+        </button>
+        <span class="metas"><span class="meta platform">Web</span>
+        <span class="meta version">Live</span>
+        <span class="meta size none">—</span></span>
+        <a class="get" href="../slop-on-it/">Visit<svg aria-hidden="true"><use href="#i-out"/></svg></a>
+      </div>
+      <div class="panel" id="slop-on-it-panel" inert>
+        <div class="panel-inner">
+          <figure class="shot desktop">
+            <img src="images/slop-on-it-preview.webp" width="1440" height="900" alt="A photo card between the Slop and Legit choices" loading="lazy" decoding="async">
+          </figure>
+          <div class="notes">
+            <div class="story">
+              <p class="lead">AI or human? Take a guess.</p>
+              <h3>Why I built it</h3>
+              <p class="why">I wanted to see how often I’d get it wrong. So I made a game out of it.</p>
+            </div>
+            <div class="details">
+              <h3>Features</h3>
+              <ul class="features">
+                <li>Play 10 rounds with photos, audio, or text</li>
+                <li>Swipe left for Slop or right for Legit</li>
+                <li>Save your results as a card</li>
+              </ul>
+              <p class="links">
+                <a class="get" href="../slop-on-it/">Play slop on it<svg aria-hidden="true"><use href="#i-out"/></svg></a>
               </p>
             </div>
           </div>

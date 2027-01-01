@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>slop on it. — AI vs. Human Media Test</title>
+  <meta name="description" content="Spot AI in photos, audio and text. Play ten rounds, then review your calls and their sources.">
+  <meta name="theme-color" content="#233BE8">
+  <meta property="og:title" content="slop on it.">
+  <meta property="og:description" content="Can you spot AI in photos, audio and text? Ten rounds, then the reveal.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=18">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="identity">
+        <a href="#top" class="wordmark" id="brand-link" aria-label="slop on it. home">slop on it<i>.</i></a>
+
+        <div class="round-readout" aria-live="polite">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="round-count">01 / 10</span>
+        </div>
+      </div>
+      <div class="topbar-center">
+        <div class="mode-switch" role="tablist" aria-label="Media mode">
+          <button type="button" class="mode-tab" role="tab" data-mode="all" aria-selected="true">All</button>
+          <button type="button" class="mode-tab" role="tab" data-mode="image" aria-selected="false">Pics</button>
+          <button type="button" class="mode-tab" role="tab" data-mode="audio" aria-selected="false">Audio</button>
+          <button type="button" class="mode-tab" role="tab" data-mode="text" aria-selected="false">Text</button>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="text-btn" id="sound-toggle" aria-pressed="true" aria-label="Toggle sound effects" title="Toggle sound (M)">
+          <svg class="icon" viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <path d="M2.5 6.5H5.8L9.8 3.2V14.8L5.8 11.5H2.5V6.5Z"/>
+            <path class="wave-on" d="M12.6 6.2C13.6 7.1 14.1 8 14.1 9C14.1 10 13.6 10.9 12.6 11.8"/>
+            <path class="wave-on" d="M14.7 4.2C16.2 5.6 16.9 7.2 16.9 9C16.9 10.8 16.2 12.4 14.7 13.8"/>
+            <path class="wave-off" d="M12.3 6.5L16.3 11.5M16.3 6.5L12.3 11.5"/>
+          </svg>
+          <span class="btn-label" id="sound-label">Sound</span>
+        </button>
+        <button type="button" class="text-btn" id="restart-btn" title="Restart deck (R)">
+          <span class="btn-label">Restart</span>
+          <svg class="icon" viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true">
+            <path d="M14.5 9A5.5 5.5 0 1 1 12.8 5"/>
+            <path d="M13 2.2V5.3H9.9"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="play-view" class="stage" aria-label="AI detection game">
+      <div class="deck-wrap">
+        <h1 class="backdrop-word" aria-hidden="true">Real?</h1>
+        <div class="deck" id="deck">
+          <div class="sheet sheet-back" aria-hidden="true"></div>
+
+          <figure class="sheet sheet-next" id="next-card" aria-hidden="true">
+            <div class="photo-box" id="next-media-box">
+              <img id="next-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" draggable="false" decoding="async">
+              <div class="card-audio-preview" id="next-audio-preview" hidden>
+                <span class="media-kicker">AUDIO CLIP</span>
+                <div class="wave-bars wave-bars-static" id="next-wave"></div>
+              </div>
+              <div class="card-text-preview" id="next-text-preview" hidden>
+                <span class="media-kicker">TEXT EXCERPT</span>
+                <p class="text-excerpt" id="next-text"></p>
+              </div>
+            </div>
+            <figcaption class="print-chin">
+              <span class="print-num" id="next-num">№ 02</span>
+            </figcaption>
+          </figure>
+
+          <figure class="sheet sheet-top" id="active-card" tabindex="0" aria-label="Current challenge item. Drag left for Slop, drag right for Legit, or activate to inspect.">
+            <div class="photo-box" id="active-media-box">
+              <img id="active-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Challenge photograph to inspect" draggable="false" decoding="async" fetchpriority="high">
+
+              <div class="card-audio" id="active-audio-panel" hidden>
+                <div class="audio-top">
+                  <span class="media-kicker">AUDIO EXCERPT</span>
+                  <span class="audio-time" id="audio-time">0:00 / 0:11</span>
+                </div>
+                <div class="wave-bars" id="audio-wave" role="slider" tabindex="0" aria-label="Audio playback progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+                <button type="button" class="audio-play-btn" id="audio-play-btn" aria-label="Play audio clip (Space)">
+                  <svg class="icon-play" viewBox="0 0 18 18" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M5 3.5L14.5 9L5 14.5V3.5Z"/></svg>
+                  <svg class="icon-pause" viewBox="0 0 18 18" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="4" y="3.5" width="3.5" height="11"/><rect x="10.5" y="3.5" width="3.5" height="11"/></svg>
+                  <span id="audio-play-label">Play clip</span>
+                </button>
+              </div>
+
+              <div class="card-text" id="active-text-panel" hidden>
+                <span class="media-kicker">TEXT EXCERPT</span>
+                <p class="text-excerpt" id="active-text"></p>
+              </div>
+
+              <div class="stamp stamp-slop" id="stamp-slop" aria-hidden="true">SLOP</div>
+              <div class="stamp stamp-legit" id="stamp-legit" aria-hidden="true">LEGIT</div>
+              <span class="inspect-cue" id="inspect-cue" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <circle cx="7" cy="7" r="4.5"/>
+                  <path d="M10.4 10.4L14 14"/>
+                </svg>
+                Inspect
+              </span>
+            </div>
+            <figcaption class="print-chin">
+              <span class="print-num" id="active-num">№ 01</span>
+              <span class="print-hint" id="active-hint">Tap to inspect</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="controls-band">
+        <button type="button" class="vote-btn vote-slop" id="btn-slop" aria-label="Vote Slop: AI-generated (Left Arrow)">
+          <span class="vote-arrow" aria-hidden="true">←</span>
+          <span class="vote-word">Slop</span>
+          <span class="vote-sub">AI-generated</span>
+        </button>
+
+        <div class="center-controls">
+          <div class="difficulty-bar" role="tablist" aria-label="Difficulty level">
+            <button type="button" class="diff-btn" role="tab" data-difficulty="easy" aria-selected="false">Easy</button>
+            <button type="button" class="diff-btn" role="tab" data-difficulty="medium" aria-selected="true">Medium</button>
+            <button type="button" class="diff-btn" role="tab" data-difficulty="hard" aria-selected="false">Hard</button>
+          </div>
+          <div class="confidence-bar" role="group" aria-label="Optional confidence level">
+            <span class="conf-label">Sure?</span>
+            <div class="conf-options">
+              <button type="button" class="conf-btn" data-confidence="50" aria-pressed="false" title="Guess — 50% (Key 1)">50%</button>
+              <button type="button" class="conf-btn" data-confidence="75" aria-pressed="false" title="Likely — 75% (Key 2)">75%</button>
+              <button type="button" class="conf-btn" data-confidence="100" aria-pressed="false" title="Certain — 100% (Key 3)">100%</button>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="vote-btn vote-legit" id="btn-legit" aria-label="Vote Legit: Human-made (Right Arrow)">
+          <span class="vote-arrow" aria-hidden="true">→</span>
+          <span class="vote-word">Legit</span>
+          <span class="vote-sub">Human-made</span>
+        </button>
+      </div>
+    </main>
+
+    <section id="results-view" class="results" hidden aria-label="Round results and source contact sheet">
+      <div class="results-head">
+        <div class="results-score-block">
+          <h1 class="score-display" id="score-display">0 <i>/ 10</i></h1>
+          <p class="score-summary" id="score-summary"></p>
+          <div id="score-breakdown"></div>
+          <p class="score-stats" id="score-stats"></p>
+          <details id="picture-stats" hidden>
+            <summary>Picture accuracy by difficulty</summary>
+            <div id="tier-results"></div>
+            <p>First guesses since tracking began, saved only in this browser.</p>
+          </details>
+          <p class="demo-banner" id="demo-banner" hidden>Demo mode — unverified sample images. Scoring is disabled.</p>
+        </div>
+
+        <div class="results-actions">
+          <button type="button" class="action-primary" id="download-btn">
+            <svg class="icon" viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
+              <path d="M9 2.5V11.8M5.5 8.5L9 12L12.5 8.5M3 14.8H15"/>
+            </svg>
+            <span id="download-label">Save result PNG</span>
+          </button>
+          <button type="button" class="action-secondary" id="copy-score">Copy score</button>
+          <button type="button" class="action-secondary" id="replay-btn">
+            <span>Play again</span>
+            <svg class="icon" viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" aria-hidden="true">
+              <path d="M14.5 9A5.5 5.5 0 1 1 12.8 5"/>
+              <path d="M13 2.2V5.3H9.9"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="sheet-toolbar">
+        <h2 class="sheet-heading">Contact sheet</h2>
+        <div class="filter-tabs" role="tablist" aria-label="Filter reviewed images">
+          <button type="button" class="filter-tab" role="tab" data-filter="all" aria-selected="true">All <span id="f-all">10</span></button>
+          <button type="button" class="filter-tab" role="tab" data-filter="missed" aria-selected="false">Missed <span id="f-missed">0</span></button>
+          <button type="button" class="filter-tab" role="tab" data-filter="ai" aria-selected="false">AI <span id="f-ai">0</span></button>
+          <button type="button" class="filter-tab" role="tab" data-filter="human" aria-selected="false">Human <span id="f-human">0</span></button>
+        </div>
+      </div>
+
+      <ol class="contact-sheet" id="contact-sheet"></ol>
+    </section>
+
+    <footer class="bottombar" id="bottombar">
+      <span class="foot-hint" id="foot-hint">Swipe or use ← →</span>
+      <div class="progress-bars" id="progress-bars" aria-label="Round progress"></div>
+      <span class="foot-mode" id="mode-indicator">Loading deck…</span>
+    </footer>
+  </div>
+
+  <dialog id="lightbox" class="lightbox" closedby="any" aria-label="Enlarged photograph inspection">
+    <div class="lightbox-frame">
+      <div class="lightbox-bar">
+        <span class="lightbox-meta" id="lightbox-meta">Inspect</span>
+        <div class="lightbox-controls">
+          <button type="button" class="text-btn lightbox-btn" id="zoom-toggle" aria-pressed="false">2× Zoom</button>
+          <form method="dialog">
+            <button type="submit" class="text-btn lightbox-btn" id="lightbox-close" autofocus>Close ×</button>
+          </form>
+        </div>
+      </div>
+      <div class="lightbox-viewport" id="lightbox-viewport">
+        <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Enlarged challenge photograph">
+        <div class="lightbox-text" id="lightbox-text" hidden></div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="sr-only" id="live-status" aria-live="polite" aria-atomic="true"></div>
+  <script type="module" src="app.js?v=18"></script>
+</body>
+</html>

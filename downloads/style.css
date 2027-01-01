@@ -337,3 +337,8 @@ footer a{display:flex;align-items:center;min-height:44px}
 .zk-curtain{position:fixed;inset:0;z-index:9999;background:var(--ground);pointer-events:none;transform:scaleY(0);will-change:transform}
 html.zk-entering body{opacity:0}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{transition:none!important}.zk-curtain{display:none!important}html.zk-entering body{opacity:1}}
+
+@media(pointer:coarse){
+  [data-view="gallery"] .get,.notes .links .get{min-height:44px}
+  .poster,.get,.name{touch-action:manipulation}
+}

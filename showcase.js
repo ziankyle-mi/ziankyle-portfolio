@@ -1,4 +1,10 @@
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)')
+const touch = matchMedia('(pointer: coarse)')
+const visibility = new IntersectionObserver(entries => {
+  for (const { target, isIntersecting } of entries) {
+    if (!isIntersecting) target.pause()
+  }
+})
 const videoControls = document.createElement('template')
 videoControls.innerHTML = `
   <button class="vid-toggle" type="button" data-vid-play aria-label="Pause video" aria-pressed="false">
@@ -12,6 +18,7 @@ videoControls.innerHTML = `
 
 export function stopVideos(scope) {
   for (const video of scope.querySelectorAll('video')) {
+    visibility.unobserve(video)
     video.pause()
     video.muted = true
     if (video.currentTime) video.currentTime = 0
@@ -38,7 +45,8 @@ export function wireVideos(scope) {
     }
 
     if (video.dataset.poster && !video.poster) video.poster = video.dataset.poster
-    video.preload = 'metadata'
+    if (touch.matches) visibility.observe(video)
+    else video.preload = 'metadata'
     video.muted = true
     video.onplay = () => {
       if (video.paused) return
@@ -60,7 +68,7 @@ export function wireVideos(scope) {
         sync()
       }
     }
-    if (!reduceMotion.matches && !stage.hasAttribute('data-manual')) video.play().catch(sync)
+    if (!touch.matches && !reduceMotion.matches && !stage.hasAttribute('data-manual')) video.play().catch(sync)
     sync()
   }
 }

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffd21f" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,2 40,20 58,12 46,28 62,36 44,40 48,58 32,46 16,58 20,40 2,36 18,28 6,12 24,20' fill='%23e63322' stroke='%231b120c' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23ffd21f' stroke='%231b120c' stroke-width='3'/%3E%3C/svg%3E" />
+  <title>HOY! PAPUTOK! — Gisingin ang Barangay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Patrick+Hand&family=Rubik:ital,wght@0,500;0,700;0,800;0,900;1,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="street.css" />
+</head>
+<body>
+  <!-- Comic Loading Intro: Fuse → Starburst BOOM! -->
+  <div id="intro-splash" class="intro-splash" aria-hidden="true">
+    <div class="intro-rays"></div>
+    <div class="intro-halftone"></div>
+    <div class="intro-center">
+      <div class="intro-fuse-wrap">
+        <svg class="intro-fuse" viewBox="0 0 220 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path class="intro-fuse-track" d="M12 24 C 58 6, 112 32, 162 14 C 180 8, 194 12, 204 18" stroke="#1b120c" stroke-width="5" stroke-linecap="round"/>
+          <path class="intro-fuse-burn" d="M12 24 C 58 6, 112 32, 162 14 C 180 8, 194 12, 204 18" stroke="#ffd21f" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="220" stroke-dashoffset="0"/>
+        </svg>
+        <span class="intro-spark">✦</span>
+      </div>
+      <div class="intro-blast">
+        <span class="intro-star intro-star-ink"></span>
+        <span class="intro-star intro-star-red"></span>
+        <div class="intro-wordmark">
+          <span class="intro-hoy">HOY!</span>
+          <span class="intro-paputok">PAPUTOK!</span>
+        </div>
+        <span class="intro-chip">GISINGIN ANG BARANGAY!</span>
+      </div>
+    </div>
+    <div class="intro-music-pill" id="intro-music-pill">
+      <span class="intro-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="intro-music-lbl">♪ FIESTA MODE · TAP FOR SOUND</span>
+    </div>
+  </div>
+
+  <!-- Hidden MP3 Upload Input & Embedded Reaction Audio -->
+  <!-- Background Music: "Beachfront Celebration" by Kevin MacLeod (incompetech.com), CC BY 4.0 -->
+  <input type="file" id="rene-audio-input" accept="audio/*" hidden />
+  <audio id="bgm-song" preload="none" loop src="assets/bg_fiesta.mp3"></audio>
+  <audio id="tiktok-song" preload="auto" src="assets/tiktok_song.mp3"></audio>
+  <audio id="clip-walang-kanin" preload="auto" src="assets/walang_kanin.m4a"></audio>
+  <audio id="clip-magluluto-na" preload="auto" src="assets/magluluto_na.m4a"></audio>
+  <audio id="clip-xqc" preload="auto" src="assets/swarm_everything.wav"></audio>
+  <audio id="clip-ebriwan" preload="auto" src="assets/manny_hny.mp3"></audio>
+
+  <!-- ============================================================
+       SCREEN 1: ARSENAL (BARANGAY TINDAHAN CAROUSEL)
+  ============================================================ -->
+  <section id="screen-arsenal" class="screen">
+    <div class="sunburst-bg" aria-hidden="true"></div>
+    <div class="halftone-bg" aria-hidden="true"></div>
+
+    <header class="arsenal-nav">
+      <div class="brand" id="brand-home" title="HOY! PAPUTOK! — Gisingin ang Barangay">
+        <span class="brand-burst" aria-hidden="true">💥</span>
+        <span class="brand-text"><b>HOY! PAPUTOK!</b><small>Gisingin ang Barangay!</small></span>
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" class="comic-btn mono-btn" id="arsenal-upload-btn" aria-label="Swap song (upload MP3)" title="Swap song (upload MP3)">
+          <span class="ico" aria-hidden="true">🎵</span>
+          <span class="lbl" id="arsenal-upload-lbl">5 SOUNDS: READY</span>
+        </button>
+        <button type="button" class="comic-btn" id="open-index-btn" aria-label="Open arsenal index" title="Open arsenal index">
+          <span class="ico" aria-hidden="true">🗂️</span>
+          <span class="lbl">INDEX (05)</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="carousel-stage">
+      <div class="sticker sticker-onehour" aria-hidden="true"><span>10-SECOND<br>CHALLENGE!</span></div>
+      <div class="sticker sticker-pasabog" aria-hidden="true">100% PASABOG</div>
+      <div class="sticker sticker-bawal" aria-hidden="true">BAWAL SA MAHINA ANG LOOB!</div>
+      <div class="sticker sticker-mama" aria-hidden="true">MAMA!!</div>
+
+      <div class="carousel-track">
+        <div class="cracker-slot side prev" id="slot-prev" role="button" tabindex="0" aria-label="Previous paputok"></div>
+        <div class="cracker-slot active" id="slot-active" role="button" tabindex="0" aria-label="Selected paputok. Press Enter to take it to the street."></div>
+        <div class="cracker-slot side next" id="slot-next" role="button" tabindex="0" aria-label="Next paputok"></div>
+      </div>
+
+      <div class="cracker-meta">
+        <h1 class="cracker-title" id="active-title">Goodbye 2027</h1>
+        <p class="cracker-tagline" id="active-tagline"></p>
+        <div class="cracker-specs" id="active-specs"></div>
+        <button type="button" class="enter-street-btn" id="take-to-street-btn">
+          <span class="enter-main">SA KALYE!</span>
+          <span class="enter-sub">Magpaputok na</span>
+          <span class="enter-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <div class="howto-strip" aria-hidden="true">
+        <span class="howto-tag">PAANO LARUIN</span>
+        <span>1. Pumili ng paputok</span>
+        <span>2. Aim sa BONUS stars para sa extra points!</span>
+        <span>3. Maka-GOAT sa loob ng 10s!</span>
+      </div>
+    </main>
+
+    <footer class="ruler-bar">
+      <button type="button" class="arrow-btn" id="prev-btn" aria-label="Previous paputok">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+      </button>
+
+      <div class="ruler-ticks" id="ruler-ticks"></div>
+
+      <button type="button" class="arrow-btn" id="next-btn" aria-label="Next paputok">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </footer>
+  </section>
+
+  <!-- Index Quick-Pick Overlay -->
+  <div id="index-overlay" class="index-overlay hidden" role="dialog" aria-modal="true" aria-label="Arsenal index">
+    <header class="index-head">
+      <div class="brand">
+        <span class="brand-burst" aria-hidden="true">🗂️</span>
+        <span class="brand-text"><b>ARSENAL INDEX</b><small>5 kandidatong pasabog</small></span>
+      </div>
+      <button type="button" class="comic-btn" id="close-index-btn">CLOSE ✕</button>
+    </header>
+    <div class="index-grid" id="index-grid"></div>
+  </div>
+
+  <!-- ============================================================
+       SCREEN 2: THROW STAGE (SIMPLE COMIC POP)
+  ============================================================ -->
+  <section id="screen-street" class="screen hidden">
+    <div class="comic-stage-bg" id="street-bg" aria-hidden="true">
+      <div class="stage-rays"></div>
+      <div class="stage-halftone"></div>
+      <div class="stage-floor"></div>
+    </div>
+    <div class="stage-vignette" aria-hidden="true"></div>
+
+    <canvas id="street-canvas" aria-label="Comic stage — aim for bonus stars and tap or drag to throw"></canvas>
+    <div class="meme-fade-layer" id="meme-fade-layer"></div>
+    <div class="blast-flash" id="blast-flash"></div>
+
+    <!-- Simple Top HUD: Back/Brand + Putok Counter + 3 Quick Controls -->
+    <div class="street-top">
+      <div class="hud-top">
+        <button type="button" class="brand-sticker" id="street-home-btn" title="Back to arsenal (Esc)" aria-label="Back to arsenal">
+          <span class="brand-burst" aria-hidden="true">←</span>
+          <span class="brand-text"><b>HOY! PAPUTOK!</b><small>Palit paputok</small></span>
+        </button>
+
+        <div class="pop-counter" id="pop-counter" aria-label="Throw count and timer">
+          <div class="counter-seg">
+            <span class="pop-counter-lbl">HAGIS</span>
+            <b id="throw-count-val">0</b>
+          </div>
+          <span class="counter-div" aria-hidden="true"></span>
+          <div class="counter-seg timer-seg" id="timer-seg">
+            <span class="pop-counter-lbl">ORAS</span>
+            <b id="timer-val">10.0s</b>
+          </div>
+        </div>
+
+        <div class="hud-nav">
+          <button type="button" class="pill-btn" id="toggle-audio-btn" aria-label="Toggle audio" title="Toggle audio">
+            <span class="ico" id="audio-ico" aria-hidden="true">🔊</span><span class="lbl" id="audio-lbl">ON</span>
+          </button>
+          <button type="button" class="pill-btn" id="street-upload-btn" aria-label="Swap song (upload MP3)" title="Swap song (upload MP3)">
+            <span class="ico" aria-hidden="true">🎵</span><span class="lbl" id="street-upload-lbl">MP3</span>
+          </button>
+          <button type="button" class="pill-btn danger" id="reset-street-btn" aria-label="Clear stage" title="Clear stage">
+            <span class="ico" aria-hidden="true">↺</span><span class="lbl">CLEAR</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="reaction-bubble" id="reaction-bubble" role="status" aria-live="polite">
+        <span id="reaction-text"></span>
+      </div>
+
+      <div class="heat-wrap" id="heat-wrap" aria-label="Sabog Mode heat meter">
+        <span class="heat-lbl" id="heat-lbl">HEAT</span>
+        <div class="heat-track"><div class="heat-fill" id="heat-fill"></div></div>
+      </div>
+    </div>
+
+    <!-- 10-Second Score Result Poster -->
+    <div class="score-overlay hidden" id="score-overlay" role="dialog" aria-modal="true" aria-label="10-second score result">
+      <div class="score-poster">
+        <div class="score-ribbon">TAPOS NA! · 10.0s</div>
+        <div class="score-big-num" id="score-big-num">0</div>
+        <div class="score-big-lbl">POINTS</div>
+        <p class="score-quote" id="score-quote">Hit bonus stars to build a streak!</p>
+        <div class="score-mini-stats">
+          <div class="s-stat"><b id="score-cps">0</b><span>Throws</span></div>
+          <div class="s-stat"><b id="score-best">0</b><span>Best</span></div>
+        </div>
+        <div class="score-actions">
+          <button type="button" class="comic-btn red big" id="replay-btn">ULITIN! (REPLAY)</button>
+          <button type="button" class="comic-btn yellow" id="copy-score-btn">DOWNLOAD SCORE</button>
+          <button type="button" class="comic-btn plain" id="score-arsenal-btn">PALIT PAPUTOK</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clean Bottom Controls -->
+    <div class="street-dock">
+      <div class="dock-controls">
+        <button type="button" class="quick-swap-btn" id="street-prev-btn" aria-label="Previous paputok" title="Previous paputok (←)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+
+        <button type="button" class="throw-pill" id="throw-btn" aria-label="Hagis! Throw paputok (Space)">
+          <span class="throw-code" id="street-active-code">02</span>
+          <span class="throw-main">HAGIS!</span>
+          <span class="throw-name" id="street-active-label">Goodbye 2027</span>
+          <span class="throw-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <button type="button" class="quick-swap-btn" id="street-next-btn" aria-label="Next paputok" title="Next paputok (→)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+      <div class="street-hint" id="street-hint">I-TAP KAHIT SAAN O PINDUTIN ANG HAGIS!</div>
+    </div>
+  </section>
+
+  <script src="game.js" defer></script>
+</body>
+</html>

@@ -3,6 +3,7 @@
   const canvas = document.getElementById('horizon')
   const ctx = canvas.getContext('2d')
   const still = matchMedia('(prefers-reduced-motion: reduce)')
+  const touch = matchMedia('(pointer: coarse)')
   const copy = document.querySelector('.hero-copy')
   const TAU = Math.PI * 2
   const ROW_STRIDE = 14
@@ -142,7 +143,7 @@
       frame = 0
     }
     if (!visible || document.hidden || !w || !h) return
-    if (still.matches) {
+    if (still.matches || touch.matches) {
       draw(last)
     } else {
       frame = requestAnimationFrame(loop)
@@ -159,4 +160,5 @@
   document.addEventListener('visibilitychange', sync)
   document.addEventListener('themechange', onThemeChange)
   still.addEventListener('change', sync)
+  touch.addEventListener('change', sync)
 })()
